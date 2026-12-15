@@ -1,0 +1,278 @@
+Ruta_Actual,Nombre_Visible,Menu_Actual,Subgrupo_Actual,Submodulo_ID,Naturaleza,Clasificacion,Nivel_UX,Accion_UX_Propuesta,Duplicado_o_Solape_Con,Estado_Ruta
+/,Inicio,Cabecera,Logo / Inicio,PLAT-INICIO,Dashboard,Core PyME,N1,Conservar,,Mantener URL exacta
+/analisis-inteligente,Análisis Inteligente,Cabecera,Utilidades,PLAT-INICIO,Reporte / IA,Core PyME,N1,Conservar,,Mantener URL exacta
+/tienda,Tienda Negocio360+,Cabecera / Cuenta,Utilidades,PLAT-INICIO,Plataforma,Core PyME,N2,Conservar (eje activación verticales),,Mantener URL exacta
+/asistente-voz,Asistente de voz,Cuenta / Inicio,Utilidades,PLAT-INICIO,Asistente IA,Core PyME,N2,Conservar,,Mantener URL exacta
+/seguridad/dos-pasos,Verificación en dos pasos,Cuenta,Seguridad,CORE-MULTI,Configuración,Núcleo Compartido,N3,Conservar en perfil,,Mantener URL exacta
+/contactos,Contactos,Configuración,Contactos,CAT-CONT,Maestro Diario,Core PyME,N1,Reubicar fuera de Configuración,,Mantener URL exacta
+/grupos-contactos,Grupos de Contactos,Configuración,Contactos,CAT-CONT,Configuración,Core PyME,N3,Mantener en sub-config Contactos,,Mantener URL exacta
+/links-suscripciones,Links de Subscripciones,Configuración,Contactos,CAT-CONT,Operación / Marketing,Vertical / Add-on,N2,Agrupar con Captación / Suscripciones,,Mantener URL exacta
+/encuestas,Encuestas,Configuración,Contactos,CAT-CONT,Operación / Marketing,Vertical / Add-on,N2,Ocultar por vertical CRM,,Mantener URL exacta
+/contactos/referentes,Referers,Configuración,Contactos,CAT-CONT,Configuración,Core PyME,N3,Auditar y fusionar duplicado,/referentes,Mantener URL o alias
+/productos,Productos,Configuración,Productos y gastos,CAT-PROD,Maestro Diario,Core PyME,N1,Reubicar fuera de Configuración,,Mantener URL exacta
+/categorias-productos,Categorías de Productos,Configuración,Productos y gastos,CAT-PROD,Configuración,Core PyME,N2,Mantener dentro de Productos,,Mantener URL exacta
+/marcas,Marcas,Configuración,Productos y gastos,CAT-PROD,Configuración,Core PyME,N3,Mantener dentro de Productos,,Mantener URL exacta
+/modelos-productos,Modelos de Productos,Configuración,Productos y gastos,CAT-PROD,Configuración,Core PyME,N3,Mantener dentro de Productos,,Mantener URL exacta
+/catalogos,Catálogos,Configuración,Productos y gastos,CAT-PROD,Configuración,Vertical / Add-on,N3,Ocultar en avanzado de Productos,,Mantener URL exacta
+/subcatalogos,Sub-Catálogos,Configuración,Productos y gastos,CAT-PROD,Configuración,Vertical / Add-on,N3,Ocultar en avanzado de Productos,,Mantener URL exacta
+/unidades-medida-alt,Unidades de Medida Alternativas,Configuración,Productos y gastos,CAT-PROD,Configuración,Core PyME,N3,Ocultar en avanzado de Productos,,Mantener URL exacta
+/cuentas-gastos,Cuentas de Gastos,Configuración,Productos y gastos,CORE-MAESTROS,Configuración,Core PyME,N3,Reubicar en Config Compras/Contabilidad,,Mantener URL exacta
+/activos-fijos,Activos Fijos,Configuración,Productos y gastos,CORE-MAESTROS,Configuración,Contable / Fiscal,N3,Reubicar en Contabilidad,,Mantener URL exacta
+/centros-costos,Centros de Costos,Configuración,Productos y gastos,CORE-MAESTROS,Configuración,Contable / Fiscal,N3,Reubicar en Finanzas/Contabilidad,,Mantener URL exacta
+/puntos-venta,Puntos de Venta,Configuración,Ventas,VEN-POS,Configuración,Core PyME,N3,Mantener en Config Ventas/POS,,Mantener URL exacta
+/formas-pago,Formas de Pago,Configuración,Ventas,VEN-FACT,Configuración,Core PyME,N3,Mantener en Config Ventas,,Mantener URL exacta
+/timbrados,Timbrados,Configuración,Ventas,VEN-FACT,Configuración Fiscal,Core PyME,N3,Destacar en Config Fiscal,,Mantener URL exacta
+/perfiles-precios,Perfiles de Precios,Configuración,Ventas,CAT-PROD,Configuración,Core PyME,N2,Reubicar junto a Productos/Precios,,Mantener URL exacta
+/comisiones-config,Comisiones,Configuración,Ventas,VEN-COMIS,Configuración,Vertical / Add-on,N3,Agrupar en Comisiones,,Mantener URL exacta
+/zonas-envio,Zonas de Envío,Configuración,Ventas,VEN-PREPED,Configuración,Vertical / Add-on,N3,Agrupar en Logística/Pedidos,,Mantener URL exacta
+/tiempos-procesamiento,Tiempos de Procesamiento,Configuración,Ventas,VEN-PREPED,Configuración,Vertical / Add-on,N3,Agrupar en Logística/Pedidos,,Mantener URL exacta
+/promociones,Promociones,Configuración,Ventas,CAT-PROD,Configuración,Core PyME,N2,Reubicar junto a Ventas/Precios,,Mantener URL exacta
+/perfiles-financiamiento,Perfiles de Financiamiento,Configuración,Ventas,VEN-FACT,Configuración,Vertical / Add-on,N3,Ocultar en avanzado de Ventas,,Mantener URL exacta
+/terminos-pago,Términos de Pago,Configuración,Ventas,VEN-FACT,Configuración,Core PyME,N3,Mantener en Config Ventas,,Mantener URL exacta
+/metas-ventas-categorias,Metas por Categorías,Configuración,Ventas,VEN-COMIS,Configuración,Vertical / Add-on,N3,Agrupar en Metas/Comisiones,,Mantener URL exacta
+/metas-ventas-vendedor,Metas por Vendedor,Configuración,Ventas,VEN-COMIS,Configuración,Vertical / Add-on,N3,Agrupar en Metas/Comisiones,,Mantener URL exacta
+/metas-ventas-sucursales,Metas por Sucursales,Configuración,Ventas,VEN-COMIS,Configuración,Vertical / Add-on,N3,Agrupar en Metas/Comisiones,,Mantener URL exacta
+/metas-cumplimiento-diario,Cumplimiento Metas Diarias,Configuración,Ventas,VEN-COMIS,Reporte,Vertical / Add-on,N2,Reubicar a Reportes Comerciales,,Mantener URL exacta
+/tipos-descuentos-tributarios,Tipos Descuentos Tributarios,Configuración,Ventas,VEN-FACT,Configuración Fiscal,Contable / Fiscal,N3,Agrupar en Config Fiscal,,Mantener URL exacta
+/referentes,Referentes,Configuración,Ventas,CAT-CONT,Configuración,Core PyME,N3,Auditar y fusionar duplicado,/contactos/referentes,Mantener URL o alias
+/canales-venta,Canales de Entrada,Configuración,Ventas,VEN-FACT,Configuración,Core PyME,N3,Mantener en Config Ventas,,Mantener URL exacta
+/motivos-devolucion,Motivos de Devoluciones,Configuración,Ventas,VEN-FACT,Configuración,Core PyME,N3,Mantener en Config Ventas,,Mantener URL exacta
+/categorias-comisionistas,Categorías Comisionistas,Configuración,Ventas,VEN-COMIS,Configuración,Vertical / Add-on,N3,Agrupar en Comisiones,,Mantener URL exacta
+/plantillas-ddjj,Plantillas de DDJJ,Configuración,Ventas,VEN-FACT,Configuración,Vertical / Add-on,N3,Agrupar en Plantillas Legales,,Mantener URL exacta
+/plantillas-pagares,Plantillas de Pagarés,Configuración,Ventas,VEN-FACT,Configuración,Vertical / Add-on,N3,Agrupar en Plantillas Legales,,Mantener URL exacta
+/usuarios,Usuarios,Configuración / Cuenta,Usuarios y Empresas,CORE-MULTI,Configuración,Núcleo Compartido,N3,Conservar en Admin,,Mantener URL exacta
+/tipos-usuario,Tipos de Usuarios y Permisos,Configuración,Usuarios y Empresas,CORE-MULTI,Configuración,Núcleo Compartido,N3,Conservar en Admin (eje RBAC UX),,Mantener URL exacta
+/empresas,Empresas,Configuración,Usuarios y Empresas,CORE-MULTI,Configuración,Núcleo Compartido,N3,Conservar en Admin,,Mantener URL exacta
+/sucursales,Sucursales,Configuración,Usuarios y Empresas,CORE-MULTI,Configuración,Núcleo Compartido,N3,Conservar en Admin,,Mantener URL exacta
+/grupos-sucursales,Grupos de Sucursales,Configuración,Usuarios y Empresas,CORE-MULTI,Configuración,Núcleo Compartido,N3,Ocultar en avanzado Admin,,Mantener URL exacta
+/centros-produccion,Centros de Producción,Configuración,Usuarios y Empresas,PRD-TALLER,Configuración,Vertical / Add-on,N3,Fusionar duplicado con Producción,/produccion/centros,Mantener URL o alias
+/categorias-proyectos,Categoria de Proyectos,Configuración,Usuarios y Empresas,PRD-PROY,Configuración,Vertical / Add-on,N3,Reubicar en Proyectos,,Mantener URL exacta
+/cuentas-fondos,Cuentas de Fondos,Configuración,Usuarios y Empresas,FIN-TES,Configuración,Core PyME,N3,Fusionar duplicado con Finanzas,/finanzas/cuentas-fondos,Mantener URL o alias
+/bancos,Bancos,Configuración,Usuarios y Empresas,FIN-TES,Configuración,Core PyME,N3,Fusionar duplicado con Finanzas,/finanzas/bancos,Mantener URL o alias
+/monedas,Monedas,Configuración,Usuarios y Empresas,CORE-MAESTROS,Configuración,Núcleo Compartido,N3,Fusionar duplicado con Finanzas,/finanzas/monedas,Mantener URL o alias
+/impuestos,Impuestos,Configuración,Usuarios y Empresas,CORE-MAESTROS,Configuración Fiscal,Núcleo Compartido,N3,Conservar en Config Fiscal,,Mantener URL exacta
+/procesadoras-pagos,Procesadoras de Pagos,Configuración,Usuarios y Empresas,FIN-TES,Configuración,Core PyME,N3,Reubicar en Config Tesorería,,Mantener URL exacta
+/billetes,Billetes,Configuración,Usuarios y Empresas,CORE-MAESTROS,Configuración,Core PyME,N3,Reubicar en Config POS/Monedas,,Mantener URL exacta
+/presupuesto-gastos,Presupuesto de Gastos,Configuración,Usuarios y Empresas,CORE-MAESTROS,Configuración,Contable / Fiscal,N3,Reubicar en Finanzas,,Mantener URL exacta
+/redes-acceso,Redes de Acceso,Configuración,Firewall backups y más,CORE-MULTI,Seguridad / IT,Admin / IT,N3,Aislar en Seguridad IT,,Mantener URL exacta
+/respaldos,Backups de la Base de Datos,Configuración,Firewall backups y más,CORE-INFRA,Infraestructura,Admin / IT,N3,Aislar en Sistema / IT,,Mantener URL exacta
+/plantillas-rfid,Plantillas RFID,Configuración,Firewall backups y más,CAT-PROD,Configuración,Vertical / Add-on,N3,Ocultar por vertical Retail/RFID,,Mantener URL exacta
+/paises,Países,Configuración,Firewall backups y más,CORE-MAESTROS,Catálogo Geo,Núcleo Compartido,N3,Agrupar en Catálogos Geográficos,,Mantener URL exacta
+/distritos,Distritos,Configuración,Firewall backups y más,CORE-MAESTROS,Catálogo Geo,Núcleo Compartido,N3,Agrupar en Catálogos Geográficos,,Mantener URL exacta
+/ciudades,Ciudades,Configuración,Firewall backups y más,CORE-MAESTROS,Catálogo Geo,Núcleo Compartido,N3,Agrupar en Catálogos Geográficos,,Mantener URL exacta
+/barrios,Barrios,Configuración,Firewall backups y más,CORE-MAESTROS,Catálogo Geo,Núcleo Compartido,N3,Agrupar en Catálogos Geográficos,,Mantener URL exacta
+/impresion-desatendida,Impresión Desatendida,Configuración,Firewall backups y más,CORE-INFRA,Infraestructura,Admin / IT,N3,Agrupar en Impresión / Hardware,,Mantener URL exacta
+/plantillas-comprobantes,Plantillas de Impresión,Configuración,Firewall backups y más,CORE-INFRA,Configuración,Core PyME,N3,Agrupar en Impresión / Hardware,,Mantener URL exacta
+/servidor-comandas,Servidor de Comandas,Configuración,Firewall backups y más,VERT-GASTRO,Configuración,Vertical / Add-on,N3,Fusionar duplicado y ocultar por rubro,/ventas/servidor-comandas,Mantener URL o alias
+/reportes-email,Reportes vía E-Mail,Configuración,Firewall backups y más,CORE-INFRA,Automatización,Admin / IT,N3,Agrupar en Automatizaciones,,Mantener URL exacta
+/asistente-inicial,Asistente Inicial,Configuración,Firewall backups y más,CORE-INFRA,Onboarding,Core PyME,N2,Promover en onboarding PyME,,Mantener URL exacta
+/tipos-recursos-servicio,Tipos Recursos de Servicio,Configuración,Firewall backups y más,PRD-SERV,Configuración,Vertical / Add-on,N3,Fusionar duplicado con Servicios,/servicios/tipos-recursos,Mantener URL o alias
+/recursos-servicio,Recursos de Servicio,Configuración,Firewall backups y más,PRD-SERV,Configuración,Vertical / Add-on,N3,Fusionar duplicado con Servicios,/servicios/recursos,Mantener URL o alias
+/carta-qr,Carta QR,Configuración,Firewall backups y más,VERT-GASTRO,Operación / Config,Vertical / Add-on,N2,Ocultar por vertical Gastronomía,,Mantener URL exacta
+/pasos-servicio,Pasos de Servicio en Mesa,Configuración,Firewall backups y más,VERT-GASTRO,Configuración,Vertical / Add-on,N3,Ocultar por vertical Gastronomía,,Mantener URL exacta
+/seguros,Seguros,Configuración,Firewall backups y más,PRD-SERV,Configuración,Vertical / Add-on,N3,Ocultar por vertical Servicios,,Mantener URL exacta
+/ventas/crear,Registrar Venta,Ventas,Ventas,VEN-FACT,Operación Diaria,Core PyME,N1,Conservar (acceso principal),,Mantener URL exacta
+/pos,Punto de venta,Ventas / Barra Módulos,Ventas,VEN-POS,Operación Diaria,Core PyME,N1,Conservar (terminal dedicado),,Mantener URL exacta
+/pos/cola-sincronizacion,Cola de Sincronización,Ventas,Ventas,VEN-POS,Operación / IT,Core PyME,N2,Mover a submenú POS,,Mantener URL exacta
+/ordenes-distribucion,Distribution Order,Ventas,Ventas,VEN-PREPED,Operación,Vertical / Add-on,N2,Traducir etiqueta y ocultar por rubro Distribución,,Mantener URL exacta
+/caja/jornadas/seleccionar,Jornadas,Ventas,Ventas,VEN-POS,Operación Diaria,Core PyME,N1,Conservar junto a POS,,Mantener URL exacta
+/ventas/facturacion-lote,Facturación en Lote,Ventas,Ventas,VEN-FACT,Operación Masiva,Vertical / Add-on,N2,Mantener en submenú Facturación,,Mantener URL exacta
+/ventas,Reportes de Ventas,Ventas,Reportes,VEN-FACT,Reporte Diario,Core PyME,N1,Conservar (simplificar filtros por defecto),,Mantener URL exacta
+/ventas/reporte-recaudacion,Reportes de Recaudación,Ventas,Reportes,VEN-FACT,Reporte,Core PyME,N2,Mantener en Reportes Ventas,,Mantener URL exacta
+/asistente/ventas,Asistente: Reportes Infinitos,Ventas,Reportes,PLAT-INICIO,Reporte / IA,Core PyME,N2,Conectar con Análisis Inteligente,,Mantener URL exacta
+/pedidos/crear,Registrar Pedido,Ventas,Pedidos para Entrega,VEN-PREPED,Operación Diaria,Core PyME,N2,Agrupar en Pedidos/Entregas,,Mantener URL exacta
+/pedidos,Listar Pedidos Pre-Venta,Ventas,Pedidos para Entrega,VEN-PREPED,Operación Diaria,Core PyME,N2,Agrupar en Pedidos/Entregas,,Mantener URL exacta
+/planes-suscripcion,Planes de Suscripción,Ventas,Subscripciones,VEN-SUSC,Configuración,Vertical / Add-on,N2,Ocultar por vertical Suscripciones,,Mantener URL exacta
+/categorias-planes,Categorias de Planes,Ventas,Subscripciones,VEN-SUSC,Configuración,Vertical / Add-on,N3,Ocultar por vertical Suscripciones,,Mantener URL exacta
+/suscripciones,Subscripciones,Ventas,Subscripciones,VEN-SUSC,Operación,Vertical / Add-on,N2,Ocultar por vertical Suscripciones,,Mantener URL exacta
+/suscripciones/pendientes,Pendientes de Facturación,Ventas,Subscripciones,VEN-SUSC,Operación,Vertical / Add-on,N2,Ocultar por vertical Suscripciones,,Mantener URL exacta
+/suscripciones/cuotas,Reporte Cuotas Suscripciones,Ventas,Subscripciones,VEN-SUSC,Reporte,Vertical / Add-on,N2,Ocultar por vertical Suscripciones,,Mantener URL exacta
+/cobros/crear,Registrar Cobro,Ventas,Clientes,FIN-CXC,Operación Diaria,Core PyME,N1,Conservar acceso rápido en Ventas y Finanzas,,Mantener URL exacta
+/cobros,Reportes de Cobros,Ventas,Clientes,FIN-CXC,Reporte,Core PyME,N2,Conservar en Cobranzas,,Mantener URL exacta
+/agendas-cobros,Agendas de Cobros,Ventas,Clientes,FIN-CXC,Operación,Core PyME,N2,Agrupar en Cobranzas,,Mantener URL exacta
+/cuentas-cobrar,Cuentas a Cobrar,Ventas,Clientes,FIN-CXC,Operación / Control,Core PyME,N1,Fusionar duplicado con Finanzas,/finanzas/cuentas-cobrar,Mantener URL o alias
+/retenciones-ventas,Notas Retención Impuestos,Ventas,Clientes,FIN-CXC,Operación Fiscal,Core PyME,N2,Aclarar diferencia vs Notas de Retención,/notas-retencion-clientes,Mantener URL exacta
+/notas-retencion-clientes,Notas de Retención,Ventas,Clientes,FIN-CXC,Operación Fiscal,Core PyME,N2,Aclarar diferencia vs Notas Retención Impuestos,/retenciones-ventas,Mantener URL exacta
+/declaraciones-clientes,Declaraciones Juradas Clientes,Ventas,Clientes,FIN-CXC,Operación Legal,Vertical / Add-on,N3,Ocultar en Créditos/Legal,,Mantener URL exacta
+/notas-credito-ventas,Devoluciones de Ventas (NC),Ventas,Clientes,VEN-FACT,Operación Diaria,Core PyME,N1,Conservar cerca de Ventas,,Mantener URL exacta
+/notas-debito-ventas,Notas de Débito,Ventas,Clientes,VEN-FACT,Operación Fiscal,Core PyME,N2,Agrupar con Comprobantes Ventas,,Mantener URL exacta
+/creditos-autorizados,Créditos Autorizados,Ventas,Clientes,FIN-CXC,Operación,Vertical / Add-on,N2,Agrupar en Cartera/Créditos,,Mantener URL exacta
+/billeteras-virtuales,Billeteras Virtuales,Ventas,Clientes,FIN-CXC,Operación,Vertical / Add-on,N2,Ocultar por vertical / activar en Tienda,,Mantener URL exacta
+/menus-programados,Menús Programados,Ventas,Clientes,VERT-GASTRO,Operación,Vertical / Add-on,N2,Reubicar y ocultar en vertical Gastronomía,,Mantener URL exacta
+/pipelines/prospectos,Prospectos desde Pipelines,Ventas,Clientes,PRD-PROY,Operación CRM,Vertical / Add-on,N2,Reubicar en CRM/Pipelines,,Mantener URL exacta
+/metas-cobros,Metas de Cobros,Ventas,Clientes,FIN-CXC,Configuración / Control,Vertical / Add-on,N3,Agrupar en Cobranzas Avanzado,,Mantener URL exacta
+/alquileres,Registrar / Listar Alquileres,Ventas,Alquileres y Remisiones,VEN-ALQ,Operación,Vertical / Add-on,N2,Ocultar por vertical Alquileres,,Mantener URL exacta
+/notas-remision/crear,Registrar Nota de Remisión,Ventas,Alquileres y Remisiones,VEN-PREPED,Operación,Core PyME,N2,Agrupar con Pedidos/Entregas,,Mantener URL exacta
+/notas-remision,Listar Notas de Remisión,Ventas,Alquileres y Remisiones,VEN-PREPED,Reporte / Listado,Core PyME,N2,Agrupar con Pedidos/Entregas,,Mantener URL exacta
+/presupuestos/crear,Crear Presupuesto de Venta,Ventas,Presupuestos,VEN-PREPED,Operación Diaria,Core PyME,N1,Conservar en Ventas,,Mantener URL exacta
+/presupuestos,Listar Presupuestos de Venta,Ventas,Presupuestos,VEN-PREPED,Listado,Core PyME,N1,Conservar en Ventas,,Mantener URL exacta
+/presupuestos/logos,Logos de Presupuesto,Ventas,Presupuestos,VEN-PREPED,Configuración,Core PyME,N3,Mover a Config de Presupuestos,,Mantener URL exacta
+/liquidaciones-comisiones,Liquidaciones de Comisiones,Ventas,Presupuestos,VEN-COMIS,Operación,Vertical / Add-on,N2,Sacar de Presupuestos hacia Comisiones,,Mantener URL exacta
+/canjes-ventas,Canjes,Ventas,Más,VEN-FACT,Operación,Vertical / Add-on,N2,Ocultar en avanzado de Ventas,,Mantener URL exacta
+/ordenes-ecommerce,Órdenes E-Commerce,Ventas,Más,VEN-ECOM,Operación,Conector,N2,Activar solo si E-Commerce está habilitado,,Mantener URL exacta
+/pantalla-ordenes-listas,Anuncio Órdenes Listas,Ventas,Más,VERT-GASTRO,Pantalla / Turnero,Vertical / Add-on,N2,Ocultar por vertical Gastronomía,,Mantener URL exacta
+/campanas,Campañas,Ventas,Más,CRM-MKT,Operación Marketing,Vertical / Add-on,N2,Reubicar en Marketing/CRM,,Mantener URL exacta
+/restricciones-ventas,Restricciones de Ventas,Ventas,Más,VEN-FACT,Configuración,Vertical / Add-on,N3,Mover a Config Ventas,,Mantener URL exacta
+/ventas/importar-edi,Importar Pedidos EDI,Ventas,Más,VEN-ECOM,Integración,Conector,N3,Ocultar por conector EDI,,Mantener URL exacta
+/ventas/servidor-comandas,Servidor de Comandas,Ventas,Más,VERT-GASTRO,Operación / Config,Vertical / Add-on,N2,Fusionar duplicado y ocultar por rubro,/servidor-comandas,Mantener URL o alias
+/integraciones/pronet,ProNET,Ventas,Más,VEN-ECOM,Integración,Conector,N3,Ocultar por conector ProNET,,Mantener URL exacta
+/ventas/estaciones-remotas,Ventas Estaciones Remotas,Ventas,Más,VEN-POS,Operación / Sync,Vertical / Add-on,N3,Agrupar en POS Avanzado,,Mantener URL exacta
+/sincronizacion-servidores,Sincronización Servidores,Ventas,Más,CORE-INFRA,Infraestructura,Admin / IT,N3,Reubicar en Sistema / IT,,Mantener URL exacta
+/pantalla-clientes,Pantalla Interactiva Clientes,Ventas,Más,VEN-POS,Pantalla POS,Vertical / Add-on,N2,Agrupar en POS,,Mantener URL exacta
+/autorizaciones-pago,Autorizaciones de Pago,Ventas,Más,VEN-FACT,Control,Vertical / Add-on,N2,Agrupar en Control Ventas,,Mantener URL exacta
+/jornadas-repartidores,Jornadas Repartidores,Ventas,Más,VEN-PREPED,Operación Reparto,Vertical / Add-on,N2,Ocultar por vertical Distribución/Delivery,,Mantener URL exacta
+/plantillas-contratos,Plantillas de Contrato,Ventas,Más,VEN-FACT,Configuración,Vertical / Add-on,N3,Agrupar en Plantillas Legales,,Mantener URL exacta
+/compras/crear,Registrar Compra,Compras,Compras,COM-OP,Operación Diaria,Core PyME,N1,Conservar (acceso principal),,Mantener URL exacta
+/ordenes-compra,Órdenes de Compra,Compras,Compras,COM-OP,Operación,Core PyME,N1,Conservar en Compras,,Mantener URL exacta
+/licitaciones-compra,Licitaciones de Compra,Compras,Compras,COM-OP,Operación,Vertical / Add-on,N2,Ocultar en Compras Avanzadas,,Mantener URL exacta
+/compras,Reportes de Compras,Compras,Reportes,COM-REP,Reporte Diario,Core PyME,N1,Conservar como entrada principal de reportes,,Mantener URL exacta
+/compras/por-productos,Compras por Productos,Compras,Reportes,COM-REP,Reporte,Core PyME,N2,Agrupar en centro de reportes Compras,,Mantener URL exacta
+/compras/por-gastos,Compras por Cuentas Gastos,Compras,Reportes,COM-REP,Reporte,Core PyME,N2,Agrupar en centro de reportes Compras,,Mantener URL exacta
+/compras/por-centros-costos,Compras por Centros Costos,Compras,Reportes,COM-REP,Reporte,Contable / Fiscal,N2,Agrupar en centro de reportes Compras,,Mantener URL exacta
+/compras/detalle-items,Detalle de Ítems Comprados,Compras,Reportes,COM-REP,Reporte,Core PyME,N2,Agrupar en centro de reportes Compras,,Mantener URL exacta
+/compras/gastos-combinado,Gastos Combinado,Compras,Reportes,COM-REP,Reporte,Contable / Fiscal,N2,Agrupar en centro de reportes Compras,,Mantener URL exacta
+/compras/pivote-centros-costos,Pivote Gastos y Centros,Compras,Reportes,COM-REP,Reporte Analítico,Contable / Fiscal,N2,Agrupar en centro de reportes Compras,,Mantener URL exacta
+/compras/por-marcas,Compras por Marcas,Compras,Reportes,COM-REP,Reporte,Core PyME,N2,Agrupar en centro de reportes Compras,,Mantener URL exacta
+/compras/por-proveedores,Compras por Proveedores,Compras,Reportes,COM-REP,Reporte,Core PyME,N2,Agrupar en centro de reportes Compras,,Mantener URL exacta
+/compras/por-campanas,Compras por Campañas,Compras,Reportes,COM-REP,Reporte,Vertical / Add-on,N3,Ocultar salvo campañas activas,,Mantener URL exacta
+/compras/por-cuentas-fondos,Compras por Cuenta Fondos,Compras,Reportes,COM-REP,Reporte,Core PyME,N2,Agrupar en centro de reportes Compras,,Mantener URL exacta
+/compras/egresos,Reportes de Egresos,Compras,Reportes,COM-REP,Reporte,Core PyME,N2,Agrupar en centro de reportes Compras,,Mantener URL exacta
+/compras/libro-compras,Libro de Compras,Compras,Reportes,COM-REP,Reporte Fiscal,Contable / Fiscal,N2,Fusionar duplicado con Contabilidad,/contabilidad/libro-compras,Mantener URL o alias
+/pagos/crear,Registrar Pago,Compras,Proveedores,FIN-CXP,Operación Diaria,Core PyME,N1,Conservar acceso rápido en Compras y Finanzas,,Mantener URL exacta
+/pagos,Listar Pagos,Compras,Proveedores,FIN-CXP,Listado,Core PyME,N2,Conservar en Pagos,,Mantener URL exacta
+/cuentas-pagar,Cuentas a Pagar,Compras,Proveedores,FIN-CXP,Operación / Control,Core PyME,N1,Fusionar duplicado con Finanzas,/finanzas/cuentas-pagar,Mantener URL o alias
+/anticipos-proveedores/crear,Registrar Anticipo,Compras,Proveedores,FIN-CXP,Operación,Core PyME,N2,Agrupar en Proveedores/Pagos,,Mantener URL exacta
+/anticipos-proveedores,Listar Anticipos,Compras,Proveedores,FIN-CXP,Listado,Core PyME,N2,Agrupar en Proveedores/Pagos,,Mantener URL exacta
+/notas-credito-proveedores,Notas de Crédito Recibidas,Compras,Proveedores,FIN-CXP,Operación Fiscal,Core PyME,N2,Conservar en Compras/Proveedores,,Mantener URL exacta
+/retenciones-compras,Notas Retención Impuestos,Compras,Proveedores,FIN-CXP,Operación Fiscal,Core PyME,N2,Conservar en Compras/Fiscal,,Mantener URL exacta
+/consignaciones-entrantes,Consignaciones Entrantes,Compras,Consignaciones y Más,COM-OP,Operación,Vertical / Add-on,N2,Ocultar en Compras Avanzadas,,Mantener URL exacta
+/importaciones,Importaciones,Compras,Consignaciones y Más,COM-OP,Operación,Vertical / Add-on,N2,Ocultar por vertical Importadores,,Mantener URL exacta
+/canjes-compras,Canjes,Compras,Consignaciones y Más,COM-OP,Operación,Vertical / Add-on,N2,Ocultar en Compras Avanzadas,,Mantener URL exacta
+/liquidaciones-procesadoras,Liquidaciones Procesadoras,Compras,Consignaciones y Más,FIN-CXP,Operación / Conciliación,Core PyME,N2,Evaluar reubicación a Tesorería/Finanzas,,Mantener URL exacta
+/stock/pivote,Pivot de Stock,Stock,Reportes,STK-INV,Reporte Analítico,Core PyME,N2,Agrupar en Reportes Stock,,Mantener URL exacta
+/stock/inventario,Inventario,Stock,Reportes,STK-INV,Operación / Reporte Diario,Core PyME,N1,Conservar (ocultar valorizaciones avanzadas por defecto),,Mantener URL exacta
+/stock/movimientos,Movimientos de Stock,Stock,Reportes,STK-INV,Reporte Diario,Core PyME,N1,Conservar en Stock,,Mantener URL exacta
+/stock/resumen-movimientos,Resumen Movimientos,Stock,Reportes,STK-INV,Reporte,Core PyME,N2,Agrupar en Reportes Stock,,Mantener URL exacta
+/stock/razon-utilizacion,Razón de Utilización,Stock,Reportes,STK-INV,Reporte Analítico,Vertical / Add-on,N2,Agrupar en Reportes Avanzados Stock,,Mantener URL exacta
+/stock/recepciones-pendientes,Recepciones Pendientes,Stock,Reportes,STK-LOG,Operación Diaria,Core PyME,N1,Conservar (enlazado desde Inicio),,Mantener URL exacta
+/stock/entregas-futuras,Entregas Pendientes Futuras,Stock,Reportes,STK-LOG,Operación,Core PyME,N2,Agrupar en Logística/Despacho,,Mantener URL exacta
+/stock/items-ajustados,Items Ajustados,Stock,Reportes,STK-INV,Reporte,Core PyME,N2,Agrupar en Reportes Stock,,Mantener URL exacta
+/stock/items-no-ajustados,Items No Ajustados,Stock,Reportes,STK-INV,Reporte,Core PyME,N2,Agrupar en Reportes Stock,,Mantener URL exacta
+/stock/items-transferidos,Items Transferidos,Stock,Reportes,STK-LOG,Reporte,Core PyME,N2,Agrupar en Reportes Stock,,Mantener URL exacta
+/stock/items-consignacion,Items en Consignación,Stock,Reportes,STK-LOG,Reporte,Vertical / Add-on,N2,Ocultar salvo consignaciones activas,,Mantener URL exacta
+/stock/items-alquilados,Items Alquilados,Stock,Reportes,STK-LOG,Reporte,Vertical / Add-on,N2,Ocultar salvo alquileres activos,,Mantener URL exacta
+/stock/comandas,Comandas Impresas Emitidas,Stock,Reportes,VERT-GASTRO,Reporte,Vertical / Add-on,N2,Reubicar y ocultar en vertical Gastronomía,,Mantener URL exacta
+/stock/sin-movimiento,Productos sin Movimiento,Stock,Reportes,STK-INV,Reporte,Core PyME,N2,Agrupar en Reportes Stock,,Mantener URL exacta
+/stock/proximos-minimo,Próximos al Stock Mínimo,Stock,Reportes,STK-INV,Alerta Diaria,Core PyME,N1,Conservar (enlazado desde Inicio),,Mantener URL exacta
+/stock/transferencias,Transferencias de Stock,Stock,Operaciones,STK-LOG,Operación Diaria,Core PyME,N1,Conservar en Stock,,Mantener URL exacta
+/stock/reposiciones,Solicitudes Reposición,Stock,Operaciones,STK-LOG,Operación,Core PyME,N2,Conservar en Stock,,Mantener URL exacta
+/stock/ajustes,Ajustes de Inventario,Stock,Operaciones,STK-INV,Operación,Core PyME,N1,Conservar en Stock,,Mantener URL exacta
+/stock/perdidas,Registro de Pérdidas,Stock,Operaciones,STK-INV,Operación,Core PyME,N2,Conservar en Stock,,Mantener URL exacta
+/stock/uso-interno,Órdenes de Uso Interno,Stock,Operaciones,STK-INV,Operación,Core PyME,N2,Conservar en Stock,,Mantener URL exacta
+/stock/despacho-ventas,Consola Despacho Ventas,Stock,Operaciones,STK-LOG,Operación Diaria,Core PyME,N2,Conservar en Logística/Despacho,,Mantener URL exacta
+/stock/despacho-comandas,Consola Despacho Comandas,Stock,Operaciones,VERT-GASTRO,Operación,Vertical / Add-on,N2,Reubicar y ocultar en vertical Gastronomía,,Mantener URL exacta
+/stock/ajustes-costos,Ajustes de Costos,Stock,Operaciones,STK-INV,Operación Sensible,Contable / Fiscal,N3,Restringir por permiso y mover a Avanzado,,Mantener URL exacta
+/stock/turismo-inventario,Inventario Régimen Turismo,Stock,Más,STK-TUR,Reporte Fiscal,Vertical / Add-on,N2,Ocultar salvo Régimen Turismo activo,,Mantener URL exacta
+/stock/turismo-movimientos,Movimientos Régimen Turismo,Stock,Más,STK-TUR,Reporte Fiscal,Vertical / Add-on,N2,Ocultar salvo Régimen Turismo activo,,Mantener URL exacta
+/almacenes,Almacenes,Stock,Más,STK-INV,Configuración,Core PyME,N3,Mantener en Config Stock,,Mantener URL exacta
+/produccion/ordenes/crear,Registrar Orden Producción,Producción,Producción,PRD-TALLER,Operación,Vertical / Add-on,N2,Activar solo en vertical Manufactura/Taller,,Mantener URL exacta
+/produccion/ordenes,Listar Órdenes Producción,Producción,Producción,PRD-TALLER,Listado,Vertical / Add-on,N2,Activar solo en vertical Manufactura/Taller,,Mantener URL exacta
+/produccion/consola,Consola de Taller,Producción,Producción,PRD-TALLER,Operación Diaria,Vertical / Add-on,N2,Activar solo en vertical Manufactura/Taller,,Mantener URL exacta
+/produccion/consola-pedidos,Consola Pedidos Producción,Producción,Producción,PRD-TALLER,Operación,Vertical / Add-on,N2,Activar solo en vertical Manufactura/Taller,,Mantener URL exacta
+/produccion/centros,Centros de Producción,Producción,Producción,PRD-TALLER,Configuración,Vertical / Add-on,N3,Fusionar duplicado con Configuración,/centros-produccion,Mantener URL o alias
+/produccion/tipos-ordenes,Tipos de Órdenes,Producción,Producción,PRD-TALLER,Configuración,Vertical / Add-on,N3,Ocultar en Config Manufactura,,Mantener URL exacta
+/produccion/lineas,Líneas de Producción,Producción,Producción,PRD-TALLER,Configuración,Vertical / Add-on,N3,Ocultar en Config Manufactura,,Mantener URL exacta
+/proyectos,Proyectos / Tipos,Producción,Proyectos y Tareas,PRD-PROY,Operación,Vertical / Add-on,N2,Separar de Producción hacia Proyectos,,Mantener URL exacta
+/pipelines,Pipelines (Kanban),Producción,Proyectos y Tareas,PRD-PROY,Operación,Vertical / Add-on,N2,Separar de Producción hacia Proyectos/CRM,,Mantener URL exacta
+/feed,Feed,Producción,Proyectos y Tareas,PRD-PROY,Colaboración,Vertical / Add-on,N2,Separar de Producción hacia Proyectos,,Mantener URL exacta
+/formularios/config,Configuración Formularios,Producción,Formularios Dinámicos,PRD-PROY,Configuración,Vertical / Add-on,N3,Separar de Producción hacia Formularios,,Mantener URL exacta
+/formularios/criterios,Criterios de Evaluación,Producción,Formularios Dinámicos,PRD-PROY,Configuración,Vertical / Add-on,N3,Separar de Producción hacia Formularios,,Mantener URL exacta
+/formularios/activos,Formularios Activos,Producción,Formularios Dinámicos,PRD-PROY,Operación,Vertical / Add-on,N2,Separar de Producción hacia Formularios,,Mantener URL exacta
+/anuncios,Anuncios,Producción,Anuncios y Campañas,CRM-MKT,Operación Marketing,Vertical / Add-on,N2,Separar de Producción hacia CRM/Marketing,,Mantener URL exacta
+/conjunto-anuncios,Conjunto de Anuncios,Producción,Anuncios y Campañas,CRM-MKT,Operación Marketing,Vertical / Add-on,N2,Separar de Producción hacia CRM/Marketing,,Mantener URL exacta
+/tipos-campanas,Tipos de Campaña,Producción,Anuncios y Campañas,CRM-MKT,Configuración,Vertical / Add-on,N3,Separar de Producción hacia CRM/Marketing,,Mantener URL exacta
+/ordenes-servicio,Órdenes de Servicio,Producción,Servicios Técnicos,PRD-SERV,Operación Diaria,Vertical / Add-on,N2,Separar de Producción hacia vertical Servicios,,Mantener URL exacta
+/servicios/calendario,Calendario de Servicios,Producción,Servicios Técnicos,PRD-SERV,Operación Diaria,Vertical / Add-on,N2,Separar de Producción hacia vertical Servicios,,Mantener URL exacta
+/servicios/tipos-ordenes,Tipos Órdenes Servicio,Producción,Servicios Técnicos,PRD-SERV,Configuración,Vertical / Add-on,N3,Separar de Producción hacia Config Servicios,,Mantener URL exacta
+/servicios/recursos,Recursos de Servicio,Producción,Servicios Técnicos,PRD-SERV,Configuración,Vertical / Add-on,N3,Fusionar duplicado con Configuración,/recursos-servicio,Mantener URL o alias
+/servicios/guias,Guías de Servicio,Producción,Servicios Técnicos,PRD-SERV,Operación,Vertical / Add-on,N2,Separar de Producción hacia vertical Servicios,,Mantener URL exacta
+/servicios/tipos-recursos,Tipos Recursos Servicio,Producción,Servicios Técnicos,PRD-SERV,Configuración,Vertical / Add-on,N3,Fusionar duplicado con Configuración,/tipos-recursos-servicio,Mantener URL o alias
+/servicios/asistencia,Control de Asistencia,Producción,Servicios Técnicos,PRD-SERV,Operación,Vertical / Add-on,N2,Aclarar diferencia vs RRHH Asistencia,/rrhh/asistencia,Mantener URL exacta
+/whatsapp/creditos,Acreditaciones WhatsApp,Producción,WhatsApp y Atención,CRM-MKT,Configuración,Vertical / Add-on,N3,Separar de Producción hacia CRM/WhatsApp,,Mantener URL exacta
+/whatsapp/mensajes,Mensajes Enviados WhatsApp,Producción,WhatsApp y Atención,CRM-MKT,Historial,Vertical / Add-on,N2,Separar de Producción hacia CRM/WhatsApp,,Mantener URL exacta
+/whatsapp/plantillas,Alertas y Plantillas WhatsApp,Producción,WhatsApp y Atención,CRM-MKT,Configuración,Vertical / Add-on,N3,Separar de Producción hacia CRM/WhatsApp,,Mantener URL exacta
+/atencion-clientes,Panel Atención a Clientes,Producción,WhatsApp y Atención,CRM-MKT,Operación Diaria,Vertical / Add-on,N2,Separar de Producción hacia CRM/Atención,,Mantener URL exacta
+/atencion-clientes/pipelines,Pipelines Atención,Producción,WhatsApp y Atención,CRM-MKT,Operación,Vertical / Add-on,N2,Separar de Producción hacia CRM/Atención,,Mantener URL exacta
+/rrhh/empleados,Empleados,RRHH,Configuración,RRHH-BASE,Maestro,Vertical / Add-on,N2,Conservar como entrada principal de RRHH,,Mantener URL exacta
+/rrhh/departamentos,Departamentos,RRHH,Configuración,RRHH-BASE,Configuración,Vertical / Add-on,N3,Agrupar en Config RRHH,,Mantener URL exacta
+/rrhh/cargos,Cargos,RRHH,Configuración,RRHH-BASE,Configuración,Vertical / Add-on,N3,Agrupar en Config RRHH,,Mantener URL exacta
+/rrhh/turnos,Turnos Laborales,RRHH,Configuración,RRHH-BASE,Configuración,Vertical / Add-on,N3,Agrupar en Config RRHH,,Mantener URL exacta
+/rrhh/bonificaciones,Bonificaciones,RRHH,Configuración,RRHH-NOM,Configuración,Vertical / Add-on,N3,Agrupar en Config Nómina,,Mantener URL exacta
+/rrhh/descuentos,Descuentos,RRHH,Configuración,RRHH-NOM,Configuración,Vertical / Add-on,N3,Agrupar en Config Nómina,,Mantener URL exacta
+/rrhh/horas-extra,Horas Extra,RRHH,Configuración,RRHH-NOM,Configuración,Vertical / Add-on,N3,Agrupar en Config Nómina,,Mantener URL exacta
+/rrhh/aportes-sociales,Aportes Sociales,RRHH,Configuración,RRHH-NOM,Configuración,Vertical / Add-on,N3,Agrupar en Config Nómina,,Mantener URL exacta
+/rrhh/situaciones,Situaciones,RRHH,Configuración,RRHH-BASE,Configuración,Vertical / Add-on,N3,Agrupar en Config RRHH,,Mantener URL exacta
+/rrhh/motivos-salida,Motivos de Salida,RRHH,Configuración,RRHH-BASE,Configuración,Vertical / Add-on,N3,Agrupar en Config RRHH,,Mantener URL exacta
+/rrhh/tarifas-horas-extra,Tarifas de Horas Extra,RRHH,Configuración,RRHH-NOM,Configuración,Vertical / Add-on,N3,Agrupar en Config Nómina,,Mantener URL exacta
+/rrhh/conceptos-salariales,Conceptos Salariales,RRHH,Configuración,RRHH-NOM,Configuración,Vertical / Add-on,N3,Agrupar en Config Nómina,,Mantener URL exacta
+/rrhh/candidatos,Candidatos,RRHH,Selección de Personal,RRHH-BASE,Operación,Vertical / Add-on,N2,Ocultar en submenú Selección,,Mantener URL exacta
+/rrhh/ternas,Ternas,RRHH,Selección de Personal,RRHH-BASE,Operación,Vertical / Add-on,N2,Ocultar en submenú Selección,,Mantener URL exacta
+/rrhh/asistencia,Registros de Asistencia,RRHH,Operaciones,RRHH-ASIST,Operación Diaria,Vertical / Add-on,N2,Conservar en RRHH Asistencia,/servicios/asistencia,Mantener URL exacta
+/rrhh/ausencias,Ausencias Programadas,RRHH,Operaciones,RRHH-ASIST,Operación,Vertical / Add-on,N2,Conservar en RRHH Asistencia,,Mantener URL exacta
+/rrhh/vacaciones,Vacaciones,RRHH,Operaciones,RRHH-ASIST,Operación,Vertical / Add-on,N2,Conservar en RRHH Asistencia,,Mantener URL exacta
+/rrhh/clock,Clock (Reloj),RRHH,Operaciones,RRHH-ASIST,Terminal Marcación,Vertical / Add-on,N2,Aislar layout tipo terminal reloj,,Mantener URL exacta
+/rrhh/salarios,Salarios,RRHH,Operaciones,RRHH-NOM,Operación Mensual,Vertical / Add-on,N2,Conservar en RRHH Nómina,,Mantener URL exacta
+/rrhh/desvinculaciones,Desvinculaciones,RRHH,Operaciones,RRHH-NOM,Operación,Vertical / Add-on,N2,Conservar en RRHH Nómina,,Mantener URL exacta
+/rrhh/reposos,Reposos Médicos,RRHH,Operaciones,RRHH-ASIST,Operación,Vertical / Add-on,N2,Conservar en RRHH Asistencia,,Mantener URL exacta
+/rrhh/reportes/asistencia,Reporte Asistencia,RRHH,Reportes,RRHH-ASIST,Reporte,Vertical / Add-on,N2,Agrupar en Reportes RRHH,,Mantener URL exacta
+/rrhh/reportes/tardanzas,Llegadas Tardías,RRHH,Reportes,RRHH-ASIST,Reporte,Vertical / Add-on,N2,Agrupar en Reportes RRHH,,Mantener URL exacta
+/rrhh/libros/empleados-obreros,Empleados y Obreros,RRHH,Reportes,RRHH-NOM,Libro Legal,Vertical / Add-on,N3,Agrupar en Libros Laborales,,Mantener URL exacta
+/rrhh/libros/personas-ocupadas,Personas Ocupadas,RRHH,Reportes,RRHH-NOM,Libro Legal,Vertical / Add-on,N3,Agrupar en Libros Laborales,,Mantener URL exacta
+/rrhh/libros/sueldos-jornales,Sueldos y Jornales,RRHH,Reportes,RRHH-NOM,Libro Legal,Vertical / Add-on,N3,Agrupar en Libros Laborales,,Mantener URL exacta
+/rrhh/libros/horas-extras,Horas Extras (Horarios),RRHH,Reportes,RRHH-NOM,Libro Legal,Vertical / Add-on,N3,Agrupar en Libros Laborales,,Mantener URL exacta
+/finanzas/estados-financieros,Resumen Estados Financieros,Finanzas,Resultados,FIN-EST,Tablero Ejecutivo,Core PyME,N1,Conservar (entrada ejecutiva principal),,Mantener URL exacta
+/finanzas/resultados-mensuales,Resultados Mes a Mes,Finanzas,Resultados,FIN-EST,Reporte Ejecutivo,Core PyME,N2,Conservar en Resultados,,Mantener URL exacta
+/finanzas/flujo-mensual,Flujo Dinero Mes a Mes,Finanzas,Resultados,FIN-EST,Reporte Ejecutivo,Core PyME,N1,Conservar en Resultados,,Mantener URL exacta
+/finanzas/flujo-por-cuenta,Flujo Dinero por Cuenta,Finanzas,Resultados,FIN-EST,Reporte,Core PyME,N2,Conservar en Resultados,,Mantener URL exacta
+/finanzas/ratios,Ratios Financieros,Finanzas,Resultados,FIN-EST,Reporte Ejecutivo,Core PyME,N2,Conservar en Resultados,,Mantener URL exacta
+/finanzas/cuentas-fondos,Cuentas de Fondos,Finanzas,Resultados,FIN-TES,Operación / Saldo,Core PyME,N1,Fusionar duplicado con Configuración,/cuentas-fondos,Mantener URL o alias
+/finanzas/cuentas-cobrar,Cuentas a Cobrar,Finanzas,Resultados,FIN-CXC,Control,Core PyME,N1,Fusionar duplicado con Ventas,/cuentas-cobrar,Mantener URL o alias
+/finanzas/cuentas-pagar,Cuentas a Pagar,Finanzas,Resultados,FIN-CXP,Control,Core PyME,N1,Fusionar duplicado con Compras,/cuentas-pagar,Mantener URL o alias
+/finanzas/cheques-emitidos,Cheques Emitidos,Finanzas,Resultados,FIN-TES,Operación / Control,Core PyME,N2,Reubicar en Operaciones Tesorería,,Mantener URL exacta
+/finanzas/cheques-recibidos,Cheques Recibidos,Finanzas,Resultados,FIN-TES,Operación / Control,Core PyME,N2,Reubicar en Operaciones Tesorería,,Mantener URL exacta
+/finanzas/transferencias-fondos,Transferencias de Fondos,Finanzas,Operaciones,FIN-TES,Operación Diaria,Core PyME,N1,Conservar en Tesorería,,Mantener URL exacta
+/finanzas/solicitudes-credito,Solicitudes de Crédito,Finanzas,Operaciones,FIN-CRED,Operación,Vertical / Add-on,N2,Ocultar por vertical Créditos/Préstamos,,Mantener URL exacta
+/finanzas/prestamos-recibidos,Préstamos Recibidos,Finanzas,Operaciones,FIN-CRED,Operación,Vertical / Add-on,N2,Ocultar por vertical Créditos/Préstamos,,Mantener URL exacta
+/finanzas/prestamos-emitidos,Préstamos Emitidos,Finanzas,Operaciones,FIN-CRED,Operación,Vertical / Add-on,N2,Ocultar por vertical Créditos/Préstamos,,Mantener URL exacta
+/finanzas/bancos,Bancos,Finanzas,Más,FIN-TES,Configuración,Core PyME,N3,Fusionar duplicado con Configuración,/bancos,Mantener URL o alias
+/finanzas/conectar-banco,Conectar con su Banco,Finanzas,Más,FIN-TES,Integración,Conector,N2,Conservar en Tesorería/Integraciones,,Mantener URL exacta
+/finanzas/monedas,Monedas,Finanzas,Más,FIN-TES,Configuración,Núcleo Compartido,N3,Fusionar duplicado con Configuración,/monedas,Mantener URL o alias
+/finanzas/gastos-credito,Gastos Admin. Créditos,Finanzas,Más,FIN-CRED,Configuración,Vertical / Add-on,N3,Ocultar en Config Créditos,,Mantener URL exacta
+/finanzas/reglas-intereses,Reglas Intereses Préstamos,Finanzas,Más,FIN-CRED,Configuración,Vertical / Add-on,N3,Ocultar en Config Créditos,,Mantener URL exacta
+/finanzas/tipos-credito,Tipos de Créditos,Finanzas,Más,FIN-CRED,Configuración,Vertical / Add-on,N3,Ocultar en Config Créditos,,Mantener URL exacta
+/finanzas/tipos-garantias,Tipos de Garantías,Finanzas,Más,FIN-CRED,Configuración,Vertical / Add-on,N3,Ocultar en Config Créditos,,Mantener URL exacta
+/finanzas/destinos-credito,Destinos de Créditos,Finanzas,Más,FIN-CRED,Configuración,Vertical / Add-on,N3,Ocultar en Config Créditos,,Mantener URL exacta
+/contabilidad/libro-ventas,Libro de Ventas,Contabilidad,IVA,CONT-IVA,Reporte Fiscal,Contable / Fiscal,N2,Conservar en IVA/Fiscal,,Mantener URL exacta
+/contabilidad/libro-compras,Libro de Compras,Contabilidad,IVA,CONT-IVA,Reporte Fiscal,Contable / Fiscal,N2,Fusionar duplicado con Compras,/compras/libro-compras,Mantener URL o alias
+/contabilidad/liquidacion-iva,Cálculo Mensual de IVA,Contabilidad,IVA,CONT-IVA,Reporte Fiscal,Contable / Fiscal,N2,Conservar en IVA/Fiscal,,Mantener URL exacta
+/contabilidad/asientos,Asientos Contables,Contabilidad,Informes Operativos,CONT-GEN,Operación Contable,Contable / Fiscal,N2,Conservar (solo rol Contador),,Mantener URL exacta
+/contabilidad/libro-mayor,Libro Mayor,Contabilidad,Informes Operativos,CONT-GEN,Informe Contable,Contable / Fiscal,N2,Conservar (solo rol Contador),,Mantener URL exacta
+/contabilidad/sumas-y-saldos,Balance Sumas y Saldos,Contabilidad,Informes Operativos,CONT-GEN,Informe Contable,Contable / Fiscal,N2,Conservar (solo rol Contador),,Mantener URL exacta
+/contabilidad/balance-general,Balance General,Contabilidad,Informes Operativos,CONT-GEN,Informe Contable,Contable / Fiscal,N2,Conservar (solo rol Contador),,Mantener URL exacta
+/contabilidad/balance-fiscal,Balance General Fiscal,Contabilidad,Informes Fiscales,CONT-GEN,Informe Fiscal,Contable / Fiscal,N2,Conservar (solo rol Contador),,Mantener URL exacta
+/contabilidad/resultados-fiscal,Estado Resultados Fiscal,Contabilidad,Informes Fiscales,CONT-GEN,Informe Fiscal,Contable / Fiscal,N2,Conservar (solo rol Contador),,Mantener URL exacta
+/contabilidad/flujo-dinero-fiscal,Flujo Dinero Fiscal,Contabilidad,Informes Fiscales,CONT-GEN,Informe Fiscal,Contable / Fiscal,N2,Conservar (solo rol Contador),,Mantener URL exacta
+/contabilidad/hechauka-ventas,Hechauka Ventas,Contabilidad,Informes Fiscales,CONT-IVA,Exportación Fiscal,Contable / Fiscal,N2,Conservar en Fiscal/SET,,Mantener URL exacta
+/contabilidad/hechauka-compras,Hechauka Compras,Contabilidad,Informes Fiscales,CONT-IVA,Exportación Fiscal,Contable / Fiscal,N2,Conservar en Fiscal/SET,,Mantener URL exacta
+/contabilidad/hechauka-retenciones,Hechauka Retenciones,Contabilidad,Informes Fiscales,CONT-IVA,Exportación Fiscal,Contable / Fiscal,N2,Conservar en Fiscal/SET,,Mantener URL exacta
+/contabilidad/hojas-calculo,Hojas de Cálculo,Contabilidad,Configuración y Más,CONT-GEN,Herramienta Contable,Contable / Fiscal,N3,Mantener en Herramientas Contables,,Mantener URL exacta
+/contabilidad/cuadro-revaluo,Cuadro de Activos y Revalúo,Contabilidad,Configuración y Más,CONT-GEN,Informe Fiscal,Contable / Fiscal,N3,Mantener en Fiscal/Activos,,Mantener URL exacta
+/contabilidad/plan-cuentas,Plan de Cuentas,Contabilidad,Configuración y Más,CONT-GEN,Configuración Contable,Contable / Fiscal,N3,Mantener en Config Contabilidad,,Mantener URL exacta
+/contabilidad/plan-cuentas-fiscal,Plan de Cuentas Fiscal,Contabilidad,Configuración y Más,CONT-GEN,Configuración Fiscal,Contable / Fiscal,N3,Mantener en Config Contabilidad,,Mantener URL exacta
+/contabilidad/relaciones-planes,Relaciones entre Planes,Contabilidad,Configuración y Más,CONT-GEN,Configuración Contable,Contable / Fiscal,N3,Mantener en Config Contabilidad,,Mantener URL exacta
+/contabilidad/asociaciones-generales,Asociaciones Generales,Contabilidad,Configuración y Más,CONT-GEN,Configuración Contable,Contable / Fiscal,N3,Mantener en Config Contabilidad,,Mantener URL exacta
+/contabilidad/asociaciones-pendientes,Asociaciones Pendientes,Contabilidad,Configuración y Más,CONT-GEN,Operación Contable,Contable / Fiscal,N2,Alertar solo a rol Contador,,Mantener URL exacta
+/contabilidad/periodos,Períodos Contables,Contabilidad,Configuración y Más,CONT-GEN,Configuración Crítica,Contable / Fiscal,N3,Restringir a Contador Senior,,Mantener URL exacta
+/contabilidad/tipos-contribuyentes,Tipos de Contribuyentes,Contabilidad,Configuración y Más,CONT-IVA,Configuración Fiscal,Contable / Fiscal,N3,Agrupar en Config Fiscal,,Mantener URL exacta
+/contabilidad/reglas-retencion,Reglas de Retención,Contabilidad,Configuración y Más,CONT-IVA,Configuración Fiscal,Contable / Fiscal,N3,Agrupar en Config Fiscal,,Mantener URL exacta
+/contabilidad/cola-sincronizacion,Cola Sincronización,Contabilidad,Configuración y Más,CONT-GEN,Operación / IT,Contable / Fiscal,N3,Aislar en Monitoreo Contable,,Mantener URL exacta

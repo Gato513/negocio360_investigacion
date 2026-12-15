@@ -1,0 +1,37 @@
+# .github/CODEOWNERS (Plantilla para Negocio360)
+#
+# Propósito: impedir que cambios generados rápido (humanos o con IA)
+# se integren en main tocando el Núcleo Compartido o el bloque de otro dev
+# sin revisión explícita del responsable.
+#
+# Paso siguiente: reemplazar @dev1, @dev2, @dev3 y las rutas de carpetas reales
+# cuando conectemos /Users/user02/Desktop/negocio360.
+
+# --- 1. Núcleo Compartido y Configuración de Arquitectura (requiere revisión cruzada) ---
+# Regla recomendada en GitHub/GitLab: Branch Protection en main con
+# "Require review from Code Owners" activado.
+/AGENTS.md                      @dev1 @dev2 @dev3
+/.github/                       @dev1 @dev2 @dev3
+# /[RUTA_CORE_AUTH_TENANT]/     @dev1 @dev2
+# /[RUTA_CORE_LAYOUT_ROUTER]/   @dev1 @dev2
+# /[RUTA_MIGRACIONES_BD]/       @dev1 @dev2 @dev3
+
+# --- 2. Bloque Dev 1 — Comercial, POS, Gastronomía y CRM ---
+# /[RUTA_VENTAS]/               @dev1
+# /[RUTA_POS]/                  @dev1
+# /[RUTA_PEDIDOS_PRESUPUESTOS]/ @dev1
+# /[RUTA_SUSCRIPCIONES_ALQ]/    @dev1
+# /[RUTA_GASTRONOMIA]/          @dev1
+# /[RUTA_CRM_WHATSAPP]/         @dev1
+
+# --- 3. Bloque Dev 2 — Catálogo Productos, Compras, Stock y Producción/Servicios ---
+# /[RUTA_PRODUCTOS]/            @dev2
+# /[RUTA_COMPRAS]/              @dev2
+# /[RUTA_STOCK]/                @dev2
+# /[RUTA_PRODUCCION]/           @dev2
+# /[RUTA_SERVICIOS_PROYECTOS]/  @dev2
+
+# --- 4. Bloque Dev 3 — Finanzas, Contabilidad y RRHH ---
+# /[RUTA_FINANZAS_COBROS_PAGOS]/ @dev3
+# /[RUTA_CONTABILIDAD]/          @dev3
+# /[RUTA_RRHH]/                  @dev3
