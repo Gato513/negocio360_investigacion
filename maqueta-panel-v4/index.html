@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inicio · Negocio360 (Maqueta UX V4 — Sin Menú Lateral · 277 Rutas)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Barra de simulación: compara PyME vs Mediana Empresa (277 rutas) y Roles -->
+  <aside class="sim-bar" aria-label="Simulador de escala empresarial y roles">
+    <div class="sim-group">
+      <span class="sim-label">Escala:</span>
+      <button type="button" class="sim-pill is-active" data-preset="pyme">PyME (Core)</button>
+      <button type="button" class="sim-pill" data-preset="gastro">PyME Gastronomía</button>
+      <button type="button" class="sim-pill is-enterprise" data-preset="mediana">Mediana Empresa (277 rutas)</button>
+    </div>
+
+    <div class="sim-group">
+      <span class="sim-label">Rol:</span>
+      <button type="button" class="sim-pill is-active" data-role="dueno">Dueño</button>
+      <button type="button" class="sim-pill" data-role="cajero">Cajero</button>
+      <button type="button" class="sim-pill" data-role="vendedor">Vendedor</button>
+      <button type="button" class="sim-pill" data-role="deposito">Depósito</button>
+      <button type="button" class="sim-pill" data-role="contador">Contador</button>
+      <button type="button" class="sim-pill" data-role="rrhh">RRHH</button>
+    </div>
+
+    <div class="sim-group">
+      <button type="button" class="sim-pill is-active" data-viewport="desktop">Escritorio</button>
+      <button type="button" class="sim-pill" data-viewport="mobile">Móvil 390px</button>
+      <span class="sim-metric" id="sim-metric">7 espacios · 187/277 rutas · 0 sidebar</span>
+    </div>
+  </aside>
+
+  <!-- Shell V4: 100 % SIN Menú Lateral (Barra Global + Franja Contextual + Lienzo Full-Width) -->
+  <div class="app-shell" id="app-shell">
+
+    <!-- CAPA 1: Barra Global Oscura (#102A3B · 54px · 1 sola línea) -->
+    <header class="n360-header" aria-label="Navegación global de Negocio360">
+      <div class="hdr-left">
+        <button type="button" class="hdr-launcher-btn" data-open-launcher title="Abrir lanzador de todos los módulos activos (Cmd+M)" aria-label="Abrir lanzador de módulos">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h2A1.5 1.5 0 0 1 6 2.5v2A1.5 1.5 0 0 1 4.5 6h-2A1.5 1.5 0 0 1 1 4.5v-2Zm5.5 0A1.5 1.5 0 0 1 8 1h2a1.5 1.5 0 0 1 1.5 1.5v2A1.5 1.5 0 0 1 10 6H8a1.5 1.5 0 0 1-1.5-1.5v-2ZM12 2.5A1.5 1.5 0 0 1 13.5 1h1A1.5 1.5 0 0 1 16 2.5v2A1.5 1.5 0 0 1 14.5 6h-1A1.5 1.5 0 0 1 12 4.5v-2ZM1 8a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 6 8v2a1.5 1.5 0 0 1-1.5 1.5h-2A1.5 1.5 0 0 1 1 10V8Zm5.5 0A1.5 1.5 0 0 1 8 6.5h2A1.5 1.5 0 0 1 11.5 8v2A1.5 1.5 0 0 1 10 11.5H8A1.5 1.5 0 0 1 6.5 10V8ZM12 8a1.5 1.5 0 0 1 1.5-1.5h1A1.5 1.5 0 0 1 16 8v2a1.5 1.5 0 0 1-1.5 1.5h-1A1.5 1.5 0 0 1 12 10V8ZM1 13.5A1.5 1.5 0 0 1 2.5 12h2A1.5 1.5 0 0 1 6 13.5v1A1.5 1.5 0 0 1 4.5 16h-2A1.5 1.5 0 0 1 1 14.5v-1Zm5.5 0A1.5 1.5 0 0 1 8 12h2a1.5 1.5 0 0 1 1.5 1.5v1A1.5 1.5 0 0 1 10 16H8a1.5 1.5 0 0 1-1.5-1.5v-1ZM12 13.5A1.5 1.5 0 0 1 13.5 12h1a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5v-1Z"/>
+          </svg>
+          <span class="hdr-launcher-text">Módulos</span>
+        </button>
+
+        <button type="button" class="hdr-brand" data-ws="inicio" title="Volver al Panel Principal (Inicio)">
+          <span class="hdr-logo">N360</span>
+          <span class="hdr-brand-name">Negocio360</span>
+        </button>
+      </div>
+
+      <nav class="hdr-nav" id="hdr-nav" aria-label="Módulos principales"></nav>
+
+      <div class="hdr-utils">
+        <button type="button" class="hdr-pos-btn" id="hdr-pos-btn" data-open-route="/pos" title="Abrir terminal Punto de venta (/pos)">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5ZM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+          <span class="pos-full">Punto de venta</span>
+          <span class="pos-short">POS</span>
+        </button>
+
+        <button type="button" class="hdr-search-btn" data-open-cmd title="Buscar en las 277 pantallas (Cmd+K)" aria-label="Buscar en las 277 pantallas">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85Zm-5.242.656a5 5 0 1 1 0-10 5 5 0 0 1 0 10Z"/></svg>
+          <span class="hdr-search-label">Buscar</span>
+          <span class="hdr-kbd">⌘K</span>
+        </button>
+
+        <button type="button" class="hdr-icon-btn" id="hdr-tienda-btn" data-ws="tienda" title="Tienda Negocio360+ (Activar / ocultar módulos)" aria-label="Tienda Negocio360+">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.37 2.37 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976l2.61-3.045ZM1.5 10.225V14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-3.775a3.37 3.37 0 0 1-1.5.35 3.37 3.37 0 0 1-2-.655 3.37 3.37 0 0 1-2 .655 3.37 3.37 0 0 1-2-.655 3.37 3.37 0 0 1-2 .655 3.37 3.37 0 0 1-1.5-.35Z"/></svg>
+          <span class="hdr-mini-badge" id="hdr-tienda-badge">0/8</span>
+        </button>
+
+        <button type="button" class="hdr-icon-btn" id="hdr-config-btn" data-ws="configuracion" title="Configuración de Empresa, Permisos y Sistema" aria-label="Configuración">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492ZM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0Z"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319Z"/></svg>
+        </button>
+
+        <button type="button" class="hdr-icon-btn" data-open-route="/notificaciones" title="Notificaciones (0 nuevas)" aria-label="Notificaciones">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2ZM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917Z"/></svg>
+        </button>
+
+        <button type="button" class="hdr-user-pill" data-open-route="/seguridad/dos-pasos" title="Cuenta y seguridad (2FA)">
+          <span class="hdr-avatar" id="hdr-avatar">AD</span>
+          <span class="hdr-user-name" id="hdr-user-name">Administrador Demo</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CAPA 2: Franja Contextual Inteligente (Favoritos en Inicio / Pestañas en Módulo) -->
+    <div class="n360-subbar" id="n360-subbar" aria-label="Navegación contextual y favoritos"></div>
+
+    <!-- CAPA 3: Lienzo 100 % Full-Width (0 px de menú lateral) -->
+    <main class="n360-content" id="n360-content"></main>
+
+    <!-- Barra inferior fija móvil (390px) — 0 sidebar también en móvil -->
+    <nav class="mobile-bottom-bar" aria-label="Navegación móvil rápida">
+      <button type="button" class="mobile-tab is-active" data-ws="inicio"><span>Inicio</span></button>
+      <button type="button" class="mobile-tab" data-open-launcher><span>Módulos</span></button>
+      <button type="button" class="mobile-tab" data-open-route="/pos"><span>POS</span></button>
+      <button type="button" class="mobile-tab" data-open-cmd><span>Buscar 277</span></button>
+    </nav>
+  </div>
+
+  <!-- Lanzador Visual de Módulos (App Switcher estilo Odoo / SAP Fiori · Cmd+M) -->
+  <dialog class="launcher-dialog" id="launcher-dialog" aria-label="Lanzador de módulos de Negocio360">
+    <div class="launcher-head">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="hdr-logo">N360</span>
+        <div>
+          <div class="launcher-title">Todos los espacios de trabajo</div>
+          <div class="launcher-sub" id="launcher-sub">Navegación sin menú lateral · 0 candados</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <input type="search" class="launcher-filter" id="launcher-filter" placeholder="Filtrar módulo..." />
+        <button type="button" class="btn btn-outline" id="launcher-close" style="padding:5px 10px;font-size:12px;">Esc</button>
+      </div>
+    </div>
+    <div class="launcher-body" id="launcher-body"></div>
+    <div class="launcher-foot">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" data-launcher-go="tienda">Tienda Negocio360+ (Activar módulos)</button>
+        <button type="button" class="btn btn-outline" data-launcher-go="configuracion">Configuración del sistema</button>
+      </div>
+      <span class="sec-note">Atajos: <strong>⌘ M</strong> módulos · <strong>⌘ K</strong> buscar en las 277 pantallas</span>
+    </div>
+  </dialog>
+
+  <!-- Paleta global Cmd+K sobre las 277 rutas reales -->
+  <dialog class="cmd-dialog" id="cmd-dialog" aria-label="Buscador global de las 277 pantallas">
+    <div class="cmd-head">
+      <input type="search" class="cmd-input" id="cmd-input" placeholder="Buscar por nombre, ruta (/hechauka, /pos, /rrhh) o submódulo..." />
+      <button type="button" class="btn btn-outline" id="cmd-close" style="padding:4px 9px;font-size:11.5px;">Esc</button>
+    </div>
+    <div class="cmd-results" id="cmd-results"></div>
+    <div class="cmd-foot">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="cmd-all-277" checked />
+        Buscar en todas las 277 rutas (incl. packs inactivos)
+      </label>
+      <span id="cmd-count">277 rutas</span>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./catalog-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
