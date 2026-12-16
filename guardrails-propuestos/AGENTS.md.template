@@ -1,47 +1,44 @@
-# AGENTS.md — Reglas de Arquitectura y Aislamiento para Agentes de IA (Plantilla para Negocio360)
+# Sección 6 para agregar al `AGENTS.md` existente de `/Users/user02/Desktop/negocio360`
 
-> **Uso:** Copiar este archivo a la raíz del repositorio `/Users/user02/Desktop/negocio360/AGENTS.md` (y enlazarlo desde `.cursorrules` / `CLAUDE.md` si el equipo usa otras herramientas) una vez completadas las rutas reales de carpetas.
-
----
-
-## 1. Regla #1: Respeto estricto de fronteras de dominio (Bloques de 3 Devs)
-
-Este proyecto es un **ERP multiempresa** desarrollado en paralelo por 3 personas. **NO tomes atajos entre módulos.**
-
-Antes de modificar cualquier archivo, verifica a qué bloque pertenece la tarea solicitada:
-
-- **`NÚCLEO PROTEGIDO` (`CORE-MULTI`, `CORE-MAESTROS`, `CORE-INFRA`, `PLAT-INICIO`, `CAT-CONT`):**
-  - **Solo lectura** durante tareas normales de features o bugfixes de otros módulos.
-  - Si un arreglo requiere cambiar el Núcleo (auth, permisos, tenant, monedas, impuestos, layout global o contactos), **detente, informa al desarrollador y propón un PR separado**.
-- **`BLOQUE DEV 1` (Comercial, POS, Gastronomía, CRM):** `VEN-POS`, `VEN-FACT`, `VEN-PREPED`, `VEN-COMIS`, `VEN-SUSC`, `VEN-ALQ`, `VEN-ECOM`, `VERT-GASTRO`, `CRM-MKT`.
-- **`BLOQUE DEV 2` (Operaciones, Compras, Stock, Producción, Servicios):** `CAT-PROD`, `COM-OP`, `COM-REP`, `STK-INV`, `STK-LOG`, `STK-TUR`, `PRD-TALLER`, `PRD-SERV`, `PRD-PROY`.
-- **`BLOQUE DEV 3` (Finanzas, Contabilidad, RRHH):** `FIN-CXC`, `FIN-CXP`, `FIN-TES`, `FIN-EST`, `FIN-CRED`, `CONT-IVA`, `CONT-GEN`, `RRHH-BASE`, `RRHH-ASIST`, `RRHH-NOM`.
-
-### Prohibiciones explícitas para cualquier agente de IA
-1. **Nunca escribas directamente (`INSERT` / `UPDATE` / `DELETE`) en tablas de BD pertenecientes a otro bloque.** Usa siempre el servicio o interfaz pública del bloque dueño (p. ej. `StockService` para descontar stock, nunca modificar existencias o costo promedio desde un controlador de Ventas).
-2. **Nunca importes archivos internos de otro bloque** si existe un punto de entrada público/servicio acordado.
-3. **Nunca "arregles" un bug modificando archivos de otro bloque sin autorización explícita del usuario.** Si la causa raíz está fuera del bloque asignado, repórtala y pide confirmación antes de tocarla.
-4. **Nunca elimines ni cambies una URL pública existente** registrada en el inventario de rutas sin crear una redirección o alias en el router.
-5. **No dupliques código en pantallas espejo** (`/cuentas-cobrar` vs. `/finanzas/cuentas-cobrar`, `/cuentas-pagar` vs. `/finanzas/cuentas-pagar`, `/compras/libro-compras` vs. `/contabilidad/libro-compras`, `/bancos` vs. `/finanzas/bancos`, etc.): consulta siempre cuál es la implementación canónica.
+> **Cómo usar:** `/Users/user02/Desktop/negocio360/AGENTS.md` ya contiene las secciones 1–5 (reglas de negocio, Laravel Herd/MariaDB, Bootstrap 5.3 sin Vite, `App\Support\Dinero`, `preventLazyLoading` y comandos PHPUnit/Pint). **No reemplaces ese archivo:** agrega esta **Sección 6** al final para activar las reglas de aislamiento entre los 3 desarrolladores y sus modelos de IA.
 
 ---
 
-## 2. Invariantes críticas del negocio (NO negociables)
+## 6. Aislamiento de Módulos entre 3 Desarrolladores y Agentes de IA
 
-Ningún cambio puede violar estas reglas:
-- **Multiempresa (`tenant`):** toda lectura y escritura debe estar filtrada por la empresa/tenant activa y validar permisos RBAC.
-- **Facturación Fiscal:** numeración correlativa y vigencia de timbrado, tasas de IVA (10 %, 5 %, exento) y compatibilidad con Hechauka.
-- **Inventario y Costos:** todo movimiento debe conservar consistencia por almacén y mantener exacto el **costo promedio ponderado**.
-- **Caja y Contabilidad:** cuadre de jornadas en POS y partida doble (debe = haber) sin alterar períodos contables cerrados.
+El código de **Negocio360** está particionado en **1 Núcleo Protegido + 3 Bloques de Dominio** (ver `.github/CODEOWNERS` y `deptrac.yaml`). Cualquier agente de IA (Antigravity, Cursor, Claude Code, Codex, Copilot) debe respetar estas fronteras de forma estricta:
 
----
+### 6.1 Fronteras de Carpetas (`app/`)
+- **`Núcleo Protegido`** (`Plataforma/`, `Configuracion/`, `Infraestructura/`, `Maestros/`, `Support/`, `Providers/`, `Http/Middleware/`, `Services/{Numeracion,Impuestos,Parametros,Analisis,Asistente}/`, `routes/`, `config/menu.php`, `database/migrations/`):
+  - **Solo lectura** durante tareas de features o bugfixes de un bloque operativo.
+  - Si un arreglo requiere tocar el Núcleo, **detente, explica la causa al desarrollador y solicita un PR dedicado**.
+- **`Bloque Dev 1`:** `Ventas/`, `Comunicaciones/`, `Encuestas/`.
+- **`Bloque Dev 2`:** `Comercial/`, `Compras/`, `Stock/`, `Produccion/`, `Servicios/`, `Importacion/`, `Jobs/Stock/`.
+- **`Bloque Dev 3`:** `Finanzas/`, `Contabilidad/`, `Rrhh/`.
 
-## 3. Mapeo de carpetas reales (Completar en Fase 2 al conectar el código fuente)
+### 6.2 Contratos Obligatorios entre Bloques (PROHIBIDO saltarlos)
+1. **Movimientos de Stock (`movimientos_stock`):**
+   - **Prohibido** crear o modificar `App\Models\Stock\MovimientoStock` directamente fuera de `App\Services\Stock\StockService`.
+   - Toda entrada, salida, ajuste o consumo de insumos debe pasar exclusivamente por `StockService`.
+2. **Asientos Contables (`asientos_contables`):**
+   - **Prohibido** crear o modificar `App\Models\Contabilidad\AsientoContable` directamente fuera de `App\Services\Contabilidad\`.
+   - Usar siempre `App\Services\Contabilidad\ContabilizadorDocumentos`.
+3. **Movimientos de Fondos (`transacciones_fondos` — Hotspot #1 en refactor):**
+   - No agregar nuevos `TransaccionFondos::create(...)` fuera de `App\Services\Finanzas\`. Toda nueva integración debe centralizarse en el servicio de Tesorería/Fondos (`TransaccionFondosService`).
+4. **Contactos y Maestros (`contactos`, `monedas`, `cuentas_fondos`):**
+   - No crear ni editar `Contacto` directamente desde controladores de `Ventas/` o `Rrhh/`: usar `App\Services\Comercial\ContactoService`.
+5. **Numeración e IVA:**
+   - Usar siempre `App\Services\Numeracion\NumeradorDocumentoService`, `App\Services\Impuestos\CalculadoraIva` y `App\Support\Dinero` (bcmath, nunca `float`).
+6. **Sin escrituras cruzadas oportunistas:**
+   - Si encuentras un bug cuya causa raíz vive en el bloque de otro desarrollador, **NO modifiques sus archivos para "hacer que pase"**. Reporta el hallazgo con el archivo y línea exacta para coordinar el cambio.
+7. **Protección de URLs y Controladores Ampliados:**
+   - No elimines ni renombres rutas registradas en `routes/web.php` sin dejar redirección/alias.
+   - Evita agregar nuevas pantallas dentro de los controladores saturados (`VentasAmpliadasController`, `ConfiguracionAmpliadaController`, `ComprasStockAmpliadoController`, `ProduccionAmpliadaController`); crea un controlador dedicado por submódulo.
 
-```text
-# Reemplazar con las rutas reales del repositorio negocio360:
-NUCLEO_PROTEGIDO  = [TODO: ej. src/core/, src/auth/, src/layout/]
-BLOQUE_DEV_1      = [TODO: ej. src/modules/ventas/, src/modules/pos/, ...]
-BLOQUE_DEV_2      = [TODO: ej. src/modules/stock/, src/modules/compras/, ...]
-BLOQUE_DEV_3      = [TODO: ej. src/modules/finanzas/, src/modules/contabilidad/, src/modules/rrhh/]
+### 6.3 Verificación obligatoria antes de dar por cerrada una tarea
+```bash
+vendor/bin/pint --test
+php artisan test --filter=HumoRutasTest
+php artisan test tests/Feature/Fase1/AislamientoTenantTest.php
+# + los Feature tests del bloque modificado
 ```

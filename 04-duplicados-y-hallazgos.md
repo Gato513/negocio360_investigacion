@@ -1,69 +1,59 @@
-# Hallazgos Críticos, Rutas Duplicadas y Oportunidades UX — Negocio360
+# Hallazgos Críticos, Veredicto de Duplicados y Oportunidades UX (`[Verificado en código — Fase 2]`)
 
-Este documento concentra los problemas concretos observados durante la auditoría en vivo de `https://negocio360.tererecode.com/` (`[Confirmado en UI]`) que afectan directamente tanto la **experiencia de usuario para PyMEs** como el **riesgo de colisiones entre los 3 desarrolladores e IAs**.
-
----
-
-## 1. Inventario de rutas duplicadas o solapadas detectadas (Alto Riesgo de Colisión)
-
-Estas parejas aparecen en **distintos megamenús con URLs diferentes**. Mientras no se verifique en `/Users/user02/Desktop/negocio360` si apuntan al mismo controlador o a implementaciones paralelas, representan la **trampa más peligrosa** para desarrolladores que usan IA de forma aislada:
-
-| # | Concepto | Ruta A (Ubicación) | Ruta B (Ubicación) | Riesgo para el equipo (3 devs + IA) | Acción recomendada |
-| :-: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Cuentas a Cobrar** | `/cuentas-cobrar` *(Ventas › Clientes)* | `/finanzas/cuentas-cobrar` *(Finanzas › Resultados)* | Dev 1 (Ventas) y Dev 3 (Finanzas) pueden divergir lógica de saldos/vencimientos | Definir una vista canónica en `FIN-CXC` y dejar la otra como alias/redirección |
-| 2 | **Cuentas a Pagar** | `/cuentas-pagar` *(Compras › Proveedores)* | `/finanzas/cuentas-pagar` *(Finanzas › Resultados)* | Dev 2 (Compras) y Dev 3 (Finanzas) pueden tocar las mismas tablas de pasivos | Definir vista canónica en `FIN-CXP` y alias en el router |
-| 3 | **Libro de Compras** | `/compras/libro-compras` *(Compras › Reportes)* | `/contabilidad/libro-compras` *(Contabilidad › IVA)* | Riesgo fiscal alto si los totales de IVA difieren entre ambos reportes | Unificar motor de consulta fiscal en `CONT-IVA` y reutilizarlo |
-| 4 | **Cuentas de Fondos** | `/cuentas-fondos` *(Configuración › Usuarios y Empresas)* | `/finanzas/cuentas-fondos` *(Finanzas › Resultados)* | Duplicación de alta/edición de cuentas de caja/banco | Unificar controlador/vista en `FIN-TES` y conservar alias |
-| 5 | **Bancos** | `/bancos` *(Configuración › Usuarios y Empresas)* | `/finanzas/bancos` *(Finanzas › Más)* | Cambios de maestro en una ruta que no se reflejan o rompen validaciones en la otra | Unificar en `FIN-TES` y dejar alias |
-| 6 | **Monedas** | `/monedas` *(Configuración › Usuarios y Empresas)* | `/finanzas/monedas` *(Finanzas › Más)* | Toca el `Núcleo Compartido` (cotizaciones multimoneda) desde dos entradas | Unificar bajo `CORE-MAESTROS` con acceso solo lectura/alias desde Finanzas |
-| 7 | **Centros de Producción** | `/centros-produccion` *(Configuración › Usuarios y Empresas)* | `/produccion/centros` *(Producción › Producción)* | Duplicado directo de configuración de manufactura | Unificar en `PRD-TALLER` y sacar de Configuración general |
-| 8 | **Recursos de Servicio** | `/recursos-servicio` *(Configuración › Firewall y más)* | `/servicios/recursos` *(Producción › Servicios Técnicos)* | Duplicado directo en un submenú de infraestructura (`Firewall y más`) | Unificar en `PRD-SERV` y mantener alias |
-| 9 | **Tipos Recursos Servicio** | `/tipos-recursos-servicio` *(Configuración › Firewall y más)* | `/servicios/tipos-recursos` *(Producción › Servicios Técnicos)* | Mismo problema que #8 | Unificar en `PRD-SERV` y mantener alias |
-| 10 | **Servidor de Comandas** | `/servidor-comandas` *(Configuración › Firewall y más)* | `/ventas/servidor-comandas` *(Ventas › Más)* | Doble punto de configuración de un vertical de Gastronomía | Unificar en `VERT-GASTRO` y ocultar salvo rubro Gastronomía activo |
-| 11 | **Referers / Referentes** | `/contactos/referentes` *(Configuración › Contactos)* | `/referentes` *(Configuración › Ventas)* | Confusión incluso dentro del mismo megamenú de Configuración | Verificar si son la misma entidad en BD y fusionar |
-| 12 | **Retenciones de Clientes** *(solape semántico)* | `/retenciones-ventas` *(Notas Retención Impuestos)* | `/notas-retencion-clientes` *(Notas de Retención)* | Nombres casi idénticos en el mismo subgrupo *Ventas › Clientes* | Clarificar diferencia funcional en UI o consolidar |
-| 13 | **Control de Asistencia** *(solape semántico)* | `/servicios/asistencia` *(Producción › Servicios Técnicos)* | `/rrhh/asistencia` *(RRHH › Operaciones)* | Posible confusión entre asistencia de técnicos en campo vs. asistencia laboral RRHH | Renombrar etiqueta en UI (ej. *"Asistencia en Campo"*) |
+Este reporte cruza la auditoría en vivo de `https://negocio360.tererecode.com/` con la inspección estática real de `/Users/user02/Desktop/negocio360` (`routes/web.php`, `routes/asistente.php`, `config/menu.php`, `app/Maestros/Definiciones/` y `627` archivos PHP).
 
 ---
 
-## 2. Diagnóstico de sobrecarga en la navegación actual (por qué se agobia una PyME)
+## 1. Veredicto en Código de los 14 Pares Duplicados o Solapados
 
-### A. Distribución actual de los 273 ítems en barra de módulos
+**Buena noticia:** de los 14 pares detectados en la interfaz, **10 ya comparten exactamente el mismo controlador y método** (cero código backend duplicado: solo son enlaces repetidos en `config/menu.php`).
+**Mala noticia:** hay **1 divergencia fiscal real**, **1 escritura cruzada entre dominios** y **2 confusiones semánticas de nombres**.
 
-| Megamenú actual | Ítems | Diagnóstico UX |
-| :--- | :-: | :--- |
-| **Configuración** | **67** | Crítico: mezcla maestros de uso diario (`Productos`, `Contactos`) con seguridad IT (`Redes de Acceso`, `Backups`) y verticales (`Carta QR`, `RFID`). |
-| **Ventas** | **51** | Crítico: mezcla mostrador/facturación básica con Suscripciones, Alquileres, Gastronomía, E-Commerce, EDI, ProNET y Reparto. |
-| **Producción** | **28** | Crítico ("cajón de sastre"): agrupa **5 productos distintos** que no deberían compartir menú (*Manufactura/Taller*, *Proyectos/Kanban*, *Marketing/Anuncios*, *Servicios Técnicos* y *WhatsApp/Atención*). |
-| **Compras** | **27** | Medio: 13 reportes listados uno debajo del otro en el megamenú en lugar de un centro unificado de reportes. |
-| **RRHH** | **27** | Medio-Alto: muy ordenado internamente, pero innecesario a la vista para micro-PyMEs sin módulo laboral activo. |
-| **Stock** | **26** | Medio: 15 reportes en lista larga + mezcla de verticales (`Régimen Turismo`, `Despacho Comandas`, `Alquilados`). |
-| **Contabilidad** | **24** | Bajo-Medio: bien estructurado para contadores, pero innecesario en el menú de vendedores o cajeros. |
-| **Finanzas** | **22** | Medio: mezcla tablero ejecutivo diario con módulo vertical de préstamos/financiera (8 ítems de créditos). |
-| **Punto de venta** *(directo)* | **1** | Acierto UX: acceso directo + layout dedicado sin distracciones. |
+### A. Divergencias y Riesgos Reales en Código (Prioridad Alta)
 
-> **Nota visual observada:** en pantallas medianas (`~1127px`), los 9 elementos de la barra de módulos no caben en una sola fila y hacen *wrap* hacia una segunda línea (`Contabilidad` baja de fila).
+| # | Concepto | Ruta A → Controlador real | Ruta B → Controlador real | Veredicto de Código y Acción |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | **Libro de Compras** *(Riesgo Fiscal Crítico)* | `/compras/libro-compras` → `Compras\CompraController@libroCompras` *(consulta Eloquent directa sobre `Compra`)* | `/contabilidad/libro-compras` → `Contabilidad\LibroFiscalController@libroCompras` *(usa `LibrosFiscalesService`)* | **DOS IMPLEMENTACIONES DISTINTAS.** Si cambia una regla de IVA o filtro de anuladas, ambos libros pueden dar totales distintos. **Acción:** hacer que `CompraController@libroCompras` delegue en `LibrosFiscalesService` (o redirija). |
+| 2 | **Control de Asistencia** *(Escritura Cruzada)* | `/servicios/asistencia` → `Infraestructura\IntegracionOperativaController@serviciosAsistencia` *(permiso `can:rrhh.asistencia`)* | `/rrhh/asistencia` → `Rrhh\AsistenciaController@index` *(permiso `can:rrhh.asistencia`)* | **ESCRITURA CRUZADA.** `IntegracionOperativaController` escribe directamente en `Models\Rrhh\RegistroAsistencia` (cruzando Núcleo → Dev 3). **Acción:** delegar en un servicio de `Rrhh` y renombrar etiqueta a *"Asistencia en Campo"*. |
+| 3 | **Referers vs. Referentes** *(Confusión de Entidades)* | `/contactos/referentes` → `Comercial\ContactoRefererController@index` *(usa árbol `Contacto.contacto_referente_id`)* | `/referentes` → `Configuracion\MaestroController@index` vía `ReferenteMaestro.php` *(usa `Models\Configuracion\Referente` + `PerfilPrecio`)* | **SON DOS ENTIDADES DISTINTAS** (ya documentado en código como `D-085`), pero con nombres casi idénticos dentro del mismo menú *Configuración*. **Acción:** diferenciar nombres visibles (ej. *"Red de Referidos"* vs. *"Catálogo de Referentes / Precios"*). |
+| 4 | **Retenciones Clientes** *(Confusión de Etiquetas)* | `/retenciones-ventas` (*Notas Retención Impuestos*) → `Ventas\NotaRetencionVentaController@reporteVentas` | `/notas-retencion-clientes` (*Notas de Retención*) → `Ventas\NotaRetencionVentaController@index` | **MISMO CONTROLADOR, DOS VISTAS** (reporte vs. listado CRUD) con etiquetas casi idénticas en *Ventas › Clientes*. **Acción:** renombrar a *"Reporte Retenciones (Ventas)"* vs. *"Gestión Notas de Retención"*. |
 
-### B. Fricción detectada en pantallas internas de ejemplo
-- **`/ventas` (Reportes de Ventas):** el botón `Opciones` oculta 26 `<select>` y 25 `<input>`. Ocultarlos detrás de `Opciones` es buena práctica (*Progressive Disclosure*), pero conviene revisar qué filtros son realmente de uso diario vs. avanzados.
-- **`/stock/inventario`:** expone de entrada 11 `<select>`, 16 `<input>` y 8 métodos de valorización. Para una PyME estándar, mostrar por defecto solo *Almacén + Categoría + Buscar* y mover el resto a *"Filtros avanzados"* reduciría drásticamente la carga visual.
-- **Ausencia de selector global de Sucursal / Punto de Venta en cabecera:** el header permite cambiar de **Empresa** (`tenant`), pero la sucursal y punto de venta se eligen dentro de cada formulario/filtro. Vale evaluar si un selector contextual (o valor predeterminado por usuario) ahorra clics repetitivos.
-- **Inconsistencia menor de idioma:** `Distribution Order` en *Ventas › Ventas*, `Referers` en *Configuración › Contactos*, `Clock (Reloj)` en *RRHH*.
+### B. Duplicados Únicamente de Menú / URL (Mismo Controlador — Bajo Riesgo Técnico)
+
+Los siguientes **10 pares** ya ejecutan exactamente el mismo método backend; no requieren refactor de lógica, solo elegir una ubicación principal en `config/menu.php` y conservar ambas URLs como alias:
+
+| # | Concepto | Ruta A | Ruta B | Controlador único compartido |
+| :-: | :--- | :--- | :--- | :--- |
+| 5 | **Cuentas a Cobrar** | `/cuentas-cobrar` *(Ventas)* | `/finanzas/cuentas-cobrar` *(Finanzas)* | `Ventas\CobroController@cuentasCobrar` |
+| 6 | **Cuentas a Pagar** | `/cuentas-pagar` *(Compras)* | `/finanzas/cuentas-pagar` *(Finanzas)* | `Compras\PagoProveedorController@cuentasPagar` |
+| 7 | **Cuentas de Fondos** | `/cuentas-fondos` *(Config)* | `/finanzas/cuentas-fondos` *(Finanzas)* | `Configuracion\CuentaFondosController@index` |
+| 8 | **Bancos** | `/bancos` *(Config)* | `/finanzas/bancos` *(Finanzas)* | `Configuracion\BancoController@index` |
+| 9 | **Monedas** | `/monedas` *(Config)* | `/finanzas/monedas` *(Finanzas)* | `Configuracion\MonedaController@index` |
+| 10 | **Centros de Producción** | `/centros-produccion` *(Config)* | `/produccion/centros` *(Producción)* | `Produccion\CentroProduccionController@index` |
+| 11 | **Recursos de Servicio** | `/recursos-servicio` *(Config)* | `/servicios/recursos` *(Producción)* | `Servicios\RecursoServicioController@recursos` |
+| 12 | **Tipos Recursos Servicio** | `/tipos-recursos-servicio` *(Config)* | `/servicios/tipos-recursos` *(Producción)* | `Servicios\RecursoServicioController@tipos` |
+| 13 | **Servidor de Comandas** | `/servidor-comandas` *(Config)* | `/ventas/servidor-comandas` *(Ventas)* | `Infraestructura\ImpresionController@servidorComandas` |
+| 14 | **Asistente IA / Voz** | `/asistente/ventas` *(Ventas › Reportes)* | `/asistente-voz` *(Cuenta / Inicio)* | `Plataforma\AsistenteController@index` |
 
 ---
 
-## 3. Oportunidad estratégica de rediseño UX (sin eliminar módulos ni romper enlaces)
+## 2. Desfase detectado entre Producción y Clon Local
 
-Negocio360 **ya tiene construidas** las 3 piezas clave para resolver el agobio de las PyMEs sin borrar ninguna funcionalidad:
+- **`/seguridad/dos-pasos` (`Verificación en dos pasos`):** aparece en el menú de cuenta de `https://negocio360.tererecode.com/`, pero **no existe** en `routes/web.php` ni en `app/Http/Controllers/Plataforma/` del clon local `/Users/user02/Desktop/negocio360`. Conviene hacer `git pull` o verificar en qué rama está desplegada producción antes de que los 3 devs inicien refactors.
 
-1. **Activación por Rubro / Vertical en `Tienda Negocio360+` (`/tienda`):**
-   - Mover los submódulos clasificados como `Vertical / Add-on` y `Conector` en `01-catalogo-submodulos.md` (Gastronomía, Taller/Manufactura, Servicios Técnicos, Suscripciones, Alquileres, Régimen Turismo, Créditos/Préstamos, RFID, EDI, ProNET, Marketing/WhatsApp) para que aparezcan en el menú **solo si la empresa activó ese vertical**.
-   - **Impacto estimado:** una PyME comercial estándar pasa de ver **273 ítems** a ver solo el **Core PyME (~65–80 rutas, de las cuales ~20–25 son Nivel 1 diario)**, manteniendo el 100 % de las URLs accesibles y sin eliminar capacidades para clientes grandes.
-2. **Menú y Home guiados por Rol (`Tipos de Usuarios y Permisos` `/tipos-usuario`):**
-   - Un *Cajero* ve Inicio simplificado + POS/Jornadas.
-   - Un *Vendedor* ve Ventas, Presupuestos, Pedidos, Contactos y Productos (solo lectura).
-   - Un *Contador* ve Contabilidad, IVA/Hechauka, Libros y Estados Financieros.
-   - El *Dueño/Admin* ve Inicio, KPIs, Finanzas y acceso a Configuración + `Tienda Negocio360+`.
-3. **Centro de Reportes + `⌘ K` (ya existente):**
-   - Comprimir las listas largas de 13–15 reportes en Compras y Stock en una única entrada de *"Reportes"* (con pestañas o tarjetas internas) y potenciar `⌘ K` como atajo oficial para usuarios expertos.
-   - Sacar `Productos` (`/productos`) y `Contactos` (`/contactos`) fuera del megamenú de `Configuración`: son maestros operativos diarios, no configuración de sistema.
+---
+
+## 3. Hallazgos Arquitectónicos Clave para el Equipo de 3 Devs + IA
+
+1. **El repositorio YA tiene excelente base de pruebas y convenciones:**
+   - `AGENTS.md` propio con reglas de dinero (`App\Support\Dinero`, bcmath sin `float`), `preventLazyLoading`, `preventAccessingMissingAttributes`, Bootstrap 5.3 sin Vite, `HumoRutasTest`, `AislamientoTenantTest`, `KardexMovimientosCppTest`, `CalculadoraIvaParaguayaTest` y `CicloOperativoCompletoTest`.
+   - **Lo que le falta a su `AGENTS.md` actual:** reglas de **aislamiento entre los 3 desarrolladores** (fronteras de bloques, prohibición de escrituras cruzadas en BD y `CODEOWNERS`).
+2. **Ya existe infraestructura de `Tienda Negocio360+` con 52 capacidades (`capacidad:*`) cubriendo 66 rutas:**
+   - No hay que programar un sistema de *feature flags* desde cero. Las capacidades ya están en `config/menu.php` y `routes/web.php` (`suscripciones`, `alquileres`, `carta_qr`, `menus_programados`, `pipelines`, `formularios_dinamicos`, `whatsapp_integracion`, `atencion_clientes`, `gestion_proyectos`, `billeteras`, `canjes`, `consignaciones`, `importaciones`, `licitaciones_compra`, `prestamos_recibidos`, etc.).
+   - **Brecha UX actual:** faltan capacidades para agrupar verticales completos que hoy siguen siempre visibles (**Manufactura/Taller**, **Servicios Técnicos**, **RRHH**, **Régimen Turismo**, **E-Commerce/EDI/ProNET**), y en empresas nuevas conviene arrancar con el **perfil PyME Core** (solo lo esencial encendido) dejando los verticales apagados hasta activarlos en `/tienda`.
+3. **Los 5 megamenús que más sobrecargan la UX PyME:**
+   - **Configuración (67 ítems):** sacar `Productos` (`/productos`) y `Contactos` (`/contactos`) al menú operativo principal; mover `Carta QR`, `Pasos de Servicio`, `RFID`, `Servidor de Comandas`, `Recursos de Servicio` y `Centros de Producción` a sus respectivos verticales.
+   - **Ventas (51 ítems):** ocultar por capacidad `Suscripciones`, `Alquileres`, `Gastronomía`, `EDI/ProNET` y `Reparto` cuando la PyME no los usa.
+   - **Producción (28 ítems):** desarmar los 5 dominios mezclados (*Taller*, *Servicios Técnicos*, *Proyectos/Kanban*, *Marketing/Anuncios*, *WhatsApp/Atención*).
+   - **Compras (27) y Stock (26):** consolidar los 13–15 reportes listados en columna dentro de una entrada *"Centro de Reportes"* y ocultar detrás de *"Filtros avanzados"* los 11 `<select>` y 8 métodos de valorización de `/stock/inventario`.
+   - **Barra superior en 1127px:** al agrupar verticales y sacar duplicados, los 9 botones dejan de hacer *wrap* a dos líneas.

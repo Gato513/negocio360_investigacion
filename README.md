@@ -1,37 +1,28 @@
 # Entorno de Investigación Exploratoria y Documentación — Negocio360
 
-Este repositorio/espacio de trabajo documenta el funcionamiento, la arquitectura de información (UX para PyMEs) y las fronteras técnicas de aislamiento de **[Negocio360](https://negocio360.tererecode.com/)** (ERP multiempresa), diseñado para coordinar a **3 desarrolladores** trabajando en paralelo con distintos modelos de IA sin romper módulos ajenos.
+Este repositorio documenta el funcionamiento, la arquitectura de información (UX para PyMEs) y las fronteras técnicas de aislamiento de **[Negocio360](https://negocio360.tererecode.com/)** (**Laravel 13 · PHP 8.3/8.4 · MariaDB 11.8 · Blade + Bootstrap 5.3**), diseñado para coordinar a **3 desarrolladores** trabajando en paralelo con distintos modelos de IA sin romper módulos ajenos.
+
+> **Estado actual:** **Fase 2 completada (`[Verificado en código]`)** — cruzadas **276 / 277 rutas** contra `/Users/user02/Desktop/negocio360` (`627` archivos PHP en `app/`, `270` modelos Eloquent, `119` migraciones, `52` capacidades en `Tienda Negocio360+`). Única diferencia detectada: `/seguridad/dos-pasos` existe en producción pero aún no en el clon local analizado.
 
 ---
 
 ## Estructura del entorno
 
-| Archivo | Propósito | Audiencia principal |
+| Archivo | Propósito | Estado |
 | :--- | :--- | :--- |
-| [01-catalogo-submodulos.md](./01-catalogo-submodulos.md) | **Tabla 1 — Catálogo Maestro (33 submódulos):** agrupa las 273+ pantallas por capacidad real de negocio, valor para PyMEs, rol, nivel de exposición UX, dependencias dirigidas, invariantes críticas y bloque de propiedad. | Todo el equipo + PM/UX + IAs |
-| [02-inventario-rutas-ux.csv](./02-inventario-rutas-ux.csv) | **Tabla 2 — Inventario completo de rutas (277 entradas):** preserva cada URL actual relevada en Negocio360, vinculada a su `Submodulo_ID`, naturaleza operativa/reporte/configuración, duplicados y acción UX propuesta para rediseñar menús sin romper links. | UX/Frontend + Migración de rutas |
-| [03-matriz-crud-aislamiento.md](./03-matriz-crud-aislamiento.md) | **Tabla 3 — Matriz CRUD y Clustering DSM:** mapa de propiedad de datos (`C/R/U/D`), definición del **Núcleo Compartido (*Shared Kernel*)** y partición en **3 bloques aislados** para los 3 desarrolladores. | Arquitectura + Equipo de 3 devs |
-| [04-duplicados-y-hallazgos.md](./04-duplicados-y-hallazgos.md) | **Radiografía UX y deuda estructural detectada:** listado exacto de rutas duplicadas/espejo entre megamenús, megamenús sobrecargados y oportunidades inmediatas de simplificación para PyMEs mediante `Tienda Negocio360+` y roles. | Fundadores + UX + Tech Lead |
-| [guardrails-propuestos/](./guardrails-propuestos/) | **Controles listos para llevar al repositorio de código:** plantillas de `CODEOWNERS`, `AGENTS.md` (reglas para LLMs) y checklist de controles automáticos en CI (*architecture linting* y tests de contrato). | Tech Lead / CI-CD |
-
----
-
-## Metodología y fundamentos
-
-El diseño de este entorno combina **6 estándares probados de la industria**:
-
-1. **Manifiesto Modular ERP (estilo Odoo `__manifest__.py`):** distingue *Apps Core PyME* de *Verticales/Add-ons* y *Conectores*, evitando mostrar todo al mismo nivel el Día 1.
-2. **Auditoría de Inventario IA SaaS (*Progressive Disclosure*):** separa la URL actual de la ubicación visual en el menú y clasifica pantallas en **Nivel 1 (Diario/Esencial)**, **Nivel 2 (Contextual/Por rubro)** y **Nivel 3 (Configuración/Admin)**.
-3. **Bounded Context Canvas y Context Mapping (DDD):** reemplaza relaciones ambiguas por dependencias dirigidas (`Depende de` / `Consumido por`), tipo de acoplamiento e **invariantes de negocio**.
-4. **Backstage Software Catalog:** exige `ID` único, `Tipo`, `Owner` explícito y estado (`activo`, `duplicado`, `vertical`).
-5. **Matriz CRUD de Propiedad de Datos:** identifica qué submódulo tiene derecho exclusivo de escritura (`C/U/D`) sobre cada tabla y dónde existe acoplamiento oculto en BD.
-6. **Design Structure Matrix (DSM):** agrupa módulos fuertemente acoplados en **3 bloques paralelos de trabajo + 1 Núcleo Compartido protegido** para minimizar colisiones entre desarrolladores e IAs.
+| [01-catalogo-submodulos.md](./01-catalogo-submodulos.md) | **Tabla 1 — Catálogo Maestro (33 submódulos):** capacidad real, valor PyME, carpetas exactas en `app/`, capacidades `Tienda Negocio360+`, dependencias, invariantes críticas y bloque DSM. | Verificado en código |
+| [02-inventario-rutas-ux.csv](./02-inventario-rutas-ux.csv) | **Tabla 2 — Inventario completo de rutas (277 entradas):** URL, menú actual, `Submodulo_ID`, acción UX, **controlador@método real**, archivo de ruta, permiso `can:` y `capacidad:` de Tienda. | 276/277 verificadas |
+| [03-matriz-crud-aislamiento.md](./03-matriz-crud-aislamiento.md) | **Tabla 3 — Matriz CRUD verificada y Clustering DSM real:** propiedad real de modelos/tablas (incl. los 17 escritores de `TransaccionFondos`), controladores "Ampliados" y partición por carpetas exactas de Laravel. | Verificado en código |
+| [04-duplicados-y-hallazgos.md](./04-duplicados-y-hallazgos.md) | **Veredicto en código de 14 pares duplicados/solapados** (10 comparten controlador, 1 divergencia fiscal real en Libro de Compras, 1 escritura cruzada en Asistencia, 2 confusiones de nombres) + hoja de ruta UX. | Verificado en código |
+| [guardrails-propuestos/CODEOWNERS.template](./guardrails-propuestos/CODEOWNERS.template) | `.github/CODEOWNERS` con las **carpetas exactas de Laravel** para Núcleo + 3 Bloques. | Listo para copiar |
+| [guardrails-propuestos/AGENTS.md.template](./guardrails-propuestos/AGENTS.md.template) | **Sección 6** lista para anexar al `AGENTS.md` existente del repositorio `negocio360`. | Listo para anexar |
+| [guardrails-propuestos/deptrac.yaml](./guardrails-propuestos/deptrac.yaml) | Configuración **Deptrac** lista para bloquear nuevas dependencias/escrituras cruzadas entre bloques en CI. | Listo para CI |
+| [guardrails-propuestos/checklist-aislamiento-ci.md](./guardrails-propuestos/checklist-aislamiento-ci.md) | Guía CI con Pint, Deptrac (con *baseline*) y los **7 tests reales** ya presentes en `tests/Feature/`. | Listo para CI |
 
 ---
 
 ## Reglas de mantenimiento (para humanos e IAs)
 
-1. **Estado de verificación:** todo dato marcado como `[Confirmado en UI]` fue verificado en la instancia en vivo (`https://negocio360.tererecode.com/`). Todo dato marcado como `[Por verificar en código]` debe validarse contra `/Users/user02/Desktop/negocio360` antes de endurecer reglas en CI.
-2. **No inventar `ID`s:** cualquier nueva pantalla o ruta debe asignarse a uno de los `Submodulo_ID` definidos en `01-catalogo-submodulos.md` (o dar de alta un nuevo `ID` primero).
-3. **Regla de no-rotura de enlaces:** ninguna reestructuración de menú puede eliminar una URL registrada en `02-inventario-rutas-ux.csv` sin dejar redirección o alias en el router.
-4. **Protección del Núcleo Compartido:** los submódulos marcados como `Núcleo (Protegido)` nunca deben modificarse en cambios oportunistas de IA ("corrige rápido"); requieren PR separado y pruebas de regresión.
+1. **No inventar `Submodulo_ID`s:** toda nueva pantalla o ruta debe registrarse en `02-inventario-rutas-ux.csv` bajo uno de los 33 `ID`s de `01-catalogo-submodulos.md`.
+2. **No romper URLs existentes:** cualquier reorganización de `config/menu.php` debe preservar los endpoints actuales o dejar redirección/alias en `routes/web.php` (validado con `HumoRutasTest`).
+3. **Proteger el Núcleo Compartido y los 3 contratos clave:** `StockService` (ya encapsulado), `ContabilizadorDocumentos` (ya encapsulado) y el próximo `TransaccionFondosService` (prioridad #1 de refactor).

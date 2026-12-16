@@ -1,0 +1,126 @@
+# deptrac.yaml — Reglas de Arquitectura Automáticas para Negocio360 (Laravel 13 / PHP 8.3+)
+#
+# Instalación en /Users/user02/Desktop/negocio360:
+#   composer require --dev deptrac/deptrac
+#
+# Ejecución (en local o CI):
+#   vendor/bin/deptrac analyse --config-file=deptrac.yaml
+#
+# Estrategia recomendada (adopción gradual sin frenar al equipo el Día 1):
+#   1. Generar baseline de violaciones existentes (deuda actual documentada en 03-matriz-crud-aislamiento.md):
+#      vendor/bin/deptrac analyse --config-file=deptrac.yaml --formatter=baseline --output=deptrac-baseline.yaml
+#   2. Activar en CI con baseline: cualquier NUEVA violación introducida por un dev o su IA rompe el build.
+
+deptrac:
+  paths:
+    - ./app
+
+  exclude_files:
+    - '#.*Test\.php$#'
+
+  layers:
+    # --- Capa transversal y Núcleo Protegido ---
+    - name: Nucleo
+      collectors:
+        - type: directory
+          value: app/(Support|Providers|Maestros)/.*
+        - type: directory
+          value: app/Http/(Middleware|Controllers/Plataforma|Controllers/Configuracion|Controllers/Infraestructura|Controllers/Analisis|Controllers/Api|Controllers/Concerns)/.*
+        - type: directory
+          value: app/Models/(Plataforma|Configuracion|Infraestructura|Catalogos|Concerns)/.*
+        - type: directory
+          value: app/Services/(Plataforma|Configuracion|Numeracion|Impuestos|Parametros|Analisis|Asistente)/.*
+
+    # --- Servicios públicos "contrato" permitidos entre bloques ---
+    - name: ContratoStock
+      collectors:
+        - type: className
+          value: ^App\\Services\\Stock\\StockService$
+
+    - name: ContratoContabilidad
+      collectors:
+        - type: className
+          value: ^App\\Services\\Contabilidad\\(ContabilizadorDocumentos|LibrosFiscalesService)$
+
+    - name: ContratoComercial
+      collectors:
+        - type: className
+          value: ^App\\Services\\Comercial\\ContactoService$
+
+    # --- Modelos críticos que SOLO su dominio dueño puede tocar ---
+    - name: ModeloMovimientoStock
+      collectors:
+        - type: className
+          value: ^App\\Models\\Stock\\MovimientoStock$
+
+    - name: ModeloAsientoContable
+      collectors:
+        - type: className
+          value: ^App\\Models\\Contabilidad\\AsientoContable$
+
+    - name: ModeloTransaccionFondos
+      collectors:
+        - type: className
+          value: ^App\\Models\\Finanzas\\TransaccionFondos$
+
+    # --- Los 3 Bloques de Desarrolladores ---
+    - name: BloqueDev1_Ventas
+      collectors:
+        - type: directory
+          value: app/(Http/Controllers|Services|Models|Reportes)/(Ventas|Comunicaciones|Encuestas)/.*
+
+    - name: BloqueDev2_Operaciones
+      collectors:
+        - type: directory
+          value: app/(Http/Controllers|Services|Models|Reportes)/(Comercial|Compras|Stock|Produccion|Servicios)/.*
+        - type: directory
+          value: app/(Importacion|Services/Importacion|Jobs/Stock)/.*
+
+    - name: BloqueDev3_FinanzasContabilidadRrhh
+      collectors:
+        - type: directory
+          value: app/(Http/Controllers|Services|Models|Reportes)/(Finanzas|Contabilidad|Rrhh)/.*
+
+  ruleset:
+    # Bloque Dev 1 (Ventas): puede leer Núcleo y consumir contratos de Stock/Contabilidad/Comercial,
+    # pero NO debe acoplarse a internos de Producción/Compras/RRHH ni escribir en MovimientoStock/AsientoContable.
+    BloqueDev1_Ventas:
+      - Nucleo
+      - ContratoStock
+      - ContratoContabilidad
+      - ContratoComercial
+
+    # Bloque Dev 2 (Operaciones/Stock/Compras/Producción): puede mutar MovimientoStock vía su propio dominio,
+    # consumir ContabilizadorDocumentos y Núcleo, pero NO tocar internos de Ventas ni RRHH.
+    BloqueDev2_Operaciones:
+      - Nucleo
+      - ContratoStock
+      - ContratoContabilidad
+      - ContratoComercial
+      - ModeloMovimientoStock
+
+    # Bloque Dev 3 (Finanzas/Contabilidad/RRHH): dueño de AsientoContable y TransaccionFondos.
+    # Puede leer Núcleo y contratos, pero NO debe escribir directo sobre modelos de Ventas o Producción.
+    BloqueDev3_FinanzasContabilidadRrhh:
+      - Nucleo
+      - ContratoContabilidad
+      - ContratoComercial
+      - ModeloAsientoContable
+      - ModeloTransaccionFondos
+
+    # Contratos y Núcleo
+    ContratoStock:
+      - Nucleo
+      - ModeloMovimientoStock
+      - BloqueDev2_Operaciones
+
+    ContratoContabilidad:
+      - Nucleo
+      - ModeloAsientoContable
+      - BloqueDev3_FinanzasContabilidadRrhh
+      - BloqueDev1_Ventas
+      - BloqueDev2_Operaciones
+
+    ContratoComercial:
+      - Nucleo
+      - BloqueDev2_Operaciones

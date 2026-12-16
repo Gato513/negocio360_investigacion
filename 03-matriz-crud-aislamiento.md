@@ -1,87 +1,105 @@
-# Tabla 3 — Matriz CRUD de Propiedad de Datos y Clustering DSM (Aislamiento para 3 Devs + IA)
+# Tabla 3 — Matriz CRUD Verificada y Clustering DSM Real (`[Verificado en código — Fase 2]`)
 
-> **Estado actual:** `[Preliminar — Inferido desde UI y dominio ERP]`.
-> **Objetivo de Fase 2:** Verificar cada celda marcada con `¿?` directamente contra los modelos, migraciones y servicios de `/Users/user02/Desktop/negocio360` para convertir este documento en reglas automáticas en CI.
-
----
-
-## 1. Matriz CRUD Preliminar (Detección de Acoplamiento Oculto en Base de Datos)
-
-**Regla de oro de arquitectura modular:** cada entidad/tabla central debe tener **un único submódulo dueño escritor (`C U D`)**. Si dos o más submódulos escriben directamente sobre la misma tabla, sus desarrolladores (y sus modelos de IA) colisionarán aunque trabajen en menús visuales distintos.
-
-Leyenda: **`C`** = Crea · **`R`** = Lee · **`U`** = Actualiza · **`D`** = Elimina · **`(¿?)`** = Hipótesis a confirmar en el código fuente.
-
-| Entidad / Grupo de Tablas (Dominio) | Dueño Escritor Ideal | `CORE-*` | `CAT-CONT` | `CAT-PROD` | `VEN-POS` / `VEN-FACT` | `COM-OP` | `STK-INV` / `STK-LOG` | `PRD-TALLER` / `PRD-SERV` | `FIN-CXC` / `FIN-CXP` | `FIN-TES` / `FIN-EST` | `CONT-*` | `RRHH-*` | Nivel de Riesgo de Colisión |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
-| `tenants / empresas / sucursales` | `CORE-MULTI` | **C R U D** | R | R | R | R | R | R | R | R | R | R | **Crítico** (Shared Kernel) |
-| `usuarios / roles / permisos` | `CORE-MULTI` | **C R U D** | — | — | R | R | R | R | R | R | R | R | **Crítico** (Shared Kernel) |
-| `monedas / impuestos / geo` | `CORE-MAESTROS` | **C R U D** | R | R | R | R | R | — | R | R / **U(¿?)** | R | R | **Alto** (ruta `/finanzas/monedas` duplicada) |
-| `contactos / clientes / proveedores` | `CAT-CONT` | R | **C R U D** | — | R / **C(¿?)** | R / **C(¿?)** | — | R | R | R | R | — | **Alto** (creación rápida desde ventas/compras) |
-| `productos / precios / promociones` | `CAT-PROD` | — | — | **C R U D** | R | R | R | R | — | — | R | — | **Alto** (leído por casi toda operación) |
-| `almacenes / stock_movimientos` | `STK-INV` | — | — | R | **C(¿?)** R | **C(¿?)** R | **C R U D** | **C(¿?)** R | — | R | R | — | **CRÍTICO** (mayor fuente de roturas cruzadas) |
-| `costos_promedio_ponderado` | `STK-INV` | — | — | R | R / **U(¿?)** | **U(¿?)** | **C R U D** | **U(¿?)** | — | R | R | — | **CRÍTICO** (invariante financiero/fiscal) |
-| `timbrados / numeracion_fiscal` | `VEN-FACT` | R | — | — | **C R U D** | — | — | — | — | — | R | — | **Alto** (cumplimiento legal SET/DNIT) |
-| `ventas / facturas / nc / nd` | `VEN-FACT` | — | R | R | **C R U D** | — | R | R | R / **U(¿?)** | R | R | — | **Alto** (cobros y contabilidad dependen de esto) |
-| `caja_jornadas / arqueos` | `VEN-POS` | R | — | — | **C R U D** | — | — | — | R / **U(¿?)** | R / **U(¿?)** | R | — | **Alto** (frontera POS ↔ Tesorería) |
-| `compras / ordenes / importaciones` | `COM-OP` | — | R | R | — | **C R U D** | R | — | R / **U(¿?)** | R | R | — | **Alto** (frontera Compras ↔ Stock ↔ CxP) |
-| `cobros / cuentas_cobrar` | `FIN-CXC` | — | R | — | **C(¿?)** R | — | — | — | **C R U D** | R | R | — | **Alto** (duplicado `/cuentas-cobrar` y `/finanzas/...`) |
-| `pagos / cuentas_pagar` | `FIN-CXP` | — | R | — | — | **C(¿?)** R | — | — | **C R U D** | R | R | — | **Alto** (duplicado `/cuentas-pagar` y `/finanzas/...`) |
-| `cuentas_fondos / bancos / cheques` | `FIN-TES` | R / **U(¿?)** | — | — | R / **U(¿?)** | R | — | — | **U(¿?)** R | **C R U D** | R | — | **Alto** (duplicados en Configuración vs. Finanzas) |
-| `asientos / plan_cuentas / periodos` | `CONT-GEN` | R | — | — | **C(¿?)** | **C(¿?)** | **C(¿?)** | — | **C(¿?)** | **C(¿?)** | **C R U D** | **C(¿?)** | **Alto** (si generan asientos vía cola, más sano) |
-| `empleados / asistencia / salarios` | `RRHH-*` | R | — | — | — | — | — | R(¿?) | — | — | R | **C R U D** | **Bajo** (el bloque más fácil de aislar hoy) |
+> **Fuente analizada:** `/Users/user02/Desktop/negocio360` (`627` archivos PHP en `app/`, `270` modelos Eloquent, `119` migraciones, `4` archivos de rutas).
+> **Resultado clave:** A diferencia de la hipótesis inicial, **Stock (`MovimientoStock`) y Contabilidad (`AsientoContable`) YA están correctamente encapsulados** detrás de servicios dueños únicos. El **verdadero cuello de botella de colisiones** del ERP resultó ser **`TransaccionFondos` (`transacciones_fondos`)**, escrito directamente por **17 archivos repartidos en 6 dominios distintos**.
 
 ---
 
-## 2. Clustering DSM Preliminar: Cómo dividir Negocio360 en 3 Bloques + 1 Núcleo
+## 1. Matriz CRUD Verificada en Código (Modelos Clave y Hotspots Multi-Escritor)
 
-En lugar de repartir tareas "por pantalla" o "por lo que pida el cliente", la **Design Structure Matrix (DSM)** agrupa los submódulos que comparten más datos y flujos en **bloques cohesivos**, minimizando las fronteras entre las 3 personas:
+| Modelo Eloquent (`tabla BD`) | Dominio Dueño | # Escritores (archivos) | # Lectores | Dominios que ESCRIBEN directamente (`C/U/D`) | Veredicto Arquitectónico |
+| :--- | :--- | :-: | :-: | :--- | :--- |
+| **`MovimientoStock`** (`movimientos_stock`) | `Stock` | **1** | 8 | Solo `Services/Stock/StockService.php` *(13 callers vía servicio)* | **EJEMPLAR (Encapsulado)** — Mantener regla en Deptrac |
+| **`AsientoContable`** (`asientos_contables`) | `Contabilidad` | **2** | 8 | Solo `Contabilidad/{AsientoContableService,AsientoContableController}` *(22 callers vía `ContabilizadorDocumentos`)* | **EJEMPLAR (Encapsulado)** — Mantener regla en Deptrac |
+| **`TransaccionFondos`** (`transacciones_fondos`) | `Finanzas` | **17** | 4 | **`Ventas` (5)**, **`Finanzas` (5)**, **`Compras` (4)**, `Configuracion` (1), `Contabilidad` (1), `Rrhh` (1) | **CRÍTICO (#1 Hotspot del ERP)** — Sin servicio dueño único; alto riesgo de rotura cruzada |
+| **`Venta`** (`ventas`) | `Ventas` | **4** | 37 | `Ventas` (2), **`Finanzas` (`PrestamoService`)**, **`Infraestructura` (`IntegracionOperativaController`)** | **ALERTA (Escritura cruzada)** — Finanzas e Infraestructura escriben directo en `Venta` |
+| **`Contacto`** (`contactos`) | `Comercial` | **5** | 46 | `Comercial` (3), **`Ventas` (`VentaController`)**, **`Rrhh` (`EmpleadoController`)** | **ALERTA (Shared Kernel)** — Centralizar alta rápida en `ContactoService` |
+| **`ProductoCostoHistorico`** (`producto_costos_historico`) | `Stock` / `Comercial` | **3** | 0 | `Stock` (`StockService`, `AjusteCostoService`), **`Comercial` (`ProductoController`)** | **ALERTA** — `ProductoController` escribe directo; delegar a `AjusteCostoService`/`StockService` |
+| **`RegistroAsistencia`** (`registros_asistencia`) | `Rrhh` | **3** | 2 | `Rrhh` (`AsistenciaController`, `ClockService`), **`Infraestructura` (`IntegracionOperativaController`)** | **ALERTA (Escritura cruzada)** — Servicios técnicos escribe directo en asistencia RRHH |
+| **`CuentaFondos`** (`cuentas_fondos`) | `Finanzas` | **2** | 51 | `Configuracion` (`CuentaFondosController`), **`Comercial` (`ContactoService`)** | **ALERTA** — `ContactoService` crea/edita `CuentaFondos` directamente |
+| **`Moneda`** (`monedas`) | `Finanzas` / `Núcleo` | **2** | 30+ | `Configuracion` (`MonedaController`), **`Comercial` (2 archivos)** | **ALERTA** — Proteger bajo `Núcleo` (solo lectura fuera de Configuración) |
+| **`CentroProduccion`** (`centros_produccion`) | `Produccion` | **2** | 7 | `Produccion` (`CentroProduccionController`), **`Ventas` (`VentasService`)** | **ALERTA (Escritura cruzada)** — `VentasService` modifica un modelo de Producción |
+| **`Canje`** (`canjes`) | `Ventas` | **2** | 0 | `Ventas` (`VentasAmpliadasController`), **`Stock` (`ComprasStockAmpliadoController`)** | **ALERTA** — Dos controladores ampliados escriben sobre el mismo modelo |
+| **`TransferenciaFondos`** (`transferencias_fondos`) | `Finanzas` | **2** | — | `Finanzas` (`TransferenciaFondosController`), `Configuracion` (`CuentaFondosController`) | **Medio** — Consolidar en `Finanzas` |
+| **`Usuario`** (`usuarios`) | `Plataforma` | **2** | — | `Plataforma` (`UsuarioController`), **`Comercial` (1 archivo)** | **ALERTA (Seguridad)** — Solo `Plataforma` debe mutar `Usuario` |
+
+### Detalle exacto de los 17 escritores de `TransaccionFondos` (Prioridad #1 de encapsulación)
+- **Bloque Ventas (5):** `Services/Ventas/{VentasService, CobrosService, CreditoClienteService, DevolucionVentaService, FondosJornadaService}.php`
+- **Bloque Compras (4):** `Services/Compras/{ComprasService, PagosService, AnticipoProveedorService, DevolucionCompraService}.php`
+- **Bloque Finanzas (5):** `Services/Finanzas/{CajaOperativaService, PrestamoService, PrestamoRecibidoService}.php`, `Controllers/Finanzas/{TransferenciaFondosController, FinanzasFiscalAmpliadoController}.php`
+- **Otros (3):** `Controllers/Configuracion/CuentaFondosController.php`, `Services/Contabilidad/LiquidacionIvaService.php`, `Services/Rrhh/LiquidacionSalarioService.php`
+
+> **Acción recomendada:** Crear `App\Services\Finanzas\TransaccionFondosService` (siguiendo exactamente el patrón que ya les funcionó con `StockService` y `ContabilizadorDocumentos`) y prohibir vía Deptrac que otros dominios instancien o muten `Models\Finanzas\TransaccionFondos` directamente.
+
+---
+
+## 2. Top Dependencias Reales entre Dominios (Importaciones Estáticas en `app/`)
+
+| Origen | Destino | Imports estáticos | Lectura arquitectónica |
+| :--- | :--- | :-: | :--- |
+| `Ventas` | `Configuracion` | 55 | Dependencia esperable hacia el Núcleo (sucursales, timbrados, formas de pago) |
+| `Ventas` | `Finanzas` | 43 | **Alta fricción:** `Ventas` importa modelos de `Finanzas` (cobros, monedas, cajas, `TransaccionFondos`) |
+| `Configuracion` | `Finanzas` | 40 | Controladores de `Bancos`, `Monedas`, `CuentasFondos`, `FormasPago`, `Timbrados` viven en `Configuracion/` pero operan modelos en `Models/Finanzas/` |
+| `Compras` | `Finanzas` | 33 | Pagos a proveedores (`Compras/PagosService`) escriben directo en modelos de `Finanzas` |
+| `Ventas` | `Comercial` | 32 | Lectura de `Producto`, `Contacto`, `PerfilPrecio` |
+| `Contabilidad` | `Finanzas` / `Compras` / `Ventas` | 31 / 26 / 20 | Consumidor downstream sano (lee documentos para contabilizar y armar libros IVA/Hechauka) |
+| `Stock` | `Comercial` | 20 | Lectura de `Producto` y escritura en `ProductoCostoHistorico` |
+
+### Servicios transversales que ya funcionan como "contratos" del ERP
+- `App\Services\Numeracion\NumeradorDocumentoService` (**27 callers**)
+- `App\Services\Contabilidad\ContabilizadorDocumentos` (**22 callers**)
+- `App\Services\Stock\StockService` (**13 callers**)
+- `App\Services\Parametros\ParametrosService` (**10 callers**)
+- `App\Services\Impuestos\CalculadoraIva` (**9 callers**)
+- `App\Services\Configuracion\AlcanceEmpresa` (**9 callers**)
+
+---
+
+## 3. Partición DSM Real Ajustada a las Carpetas de Laravel (Cero Solapamiento en `CODEOWNERS`)
+
+La auditoría reveló un detalle crucial: **la estructura real de carpetas en `app/` no coincide al 100 % con los megamenús**:
+- `CobroController` / `CobrosService` (CxC) viven físicamente en `Ventas/`, no en `Finanzas/`.
+- `PagoProveedorController` / `PagosService` (CxP) viven físicamente en `Compras/`, no en `Finanzas/`.
+- `MarketingCampanaController` y `ProduccionAmpliadaController` (CRM/Proyectos/Atención) viven físicamente en `Produccion/`.
+- `BancoController`, `CuentaFondosController`, `MonedaController`, `AlmacenController`, `TimbradoController` viven en `Configuracion/`.
+
+Para que el aislamiento entre los 3 desarrolladores funcione **desde hoy mismo sin conflictos de Git**, la partición DSM debe asignarse por **carpetas reales no solapadas**:
 
 ```mermaid
 flowchart TD
-    CORE["NUCLEO PROTEGIDO (Shared Kernel): CORE-MULTI, CORE-MAESTROS, CORE-INFRA, PLAT-INICIO, CAT-CONT"]
-    D1["BLOQUE DEV 1 - Comercial y Atencion: VEN-POS, VEN-FACT, VEN-PREPED, VEN-COMIS, VEN-SUSC, VEN-ALQ, VEN-ECOM, VERT-GASTRO, CRM-MKT"]
-    D2["BLOQUE DEV 2 - Operaciones, Stock y Produccion: CAT-PROD, COM-OP, COM-REP, STK-INV, STK-LOG, STK-TUR, PRD-TALLER, PRD-SERV, PRD-PROY"]
-    D3["BLOQUE DEV 3 - Finanzas, Contabilidad y RRHH: FIN-CXC, FIN-CXP, FIN-TES, FIN-EST, FIN-CRED, CONT-IVA, CONT-GEN, RRHH-BASE, RRHH-ASIST, RRHH-NOM"]
+    CORE["NUCLEO PROTEGIDO (Revision cruzada obligatoria): Plataforma, Configuracion, Infraestructura, Maestros, Support, Numeracion, Impuestos, Parametros, Analisis, Asistente, routes/web.php, config/menu.php"]
+    D1["BLOQUE DEV 1: Ventas, Comunicaciones, Encuestas (incl. POS, Facturacion, Cobros/CxC, Suscripciones, Alquileres, WhatsApp)"]
+    D2["BLOQUE DEV 2: Comercial, Compras, Stock, Produccion, Servicios, Importacion (incl. Productos, Contactos*, Compras, Pagos/CxP, Inventario/CPP, Taller, Servicios, Proyectos)"]
+    D3["BLOQUE DEV 3: Finanzas, Contabilidad, Rrhh (incl. Tesoreria, Estados Financieros, Creditos, IVA/Hechauka, Asientos, Nomina, Asistencia)"]
 
-    D1 -->|"1. Contrato Stock (descontar / reservar)"| D2
-    D1 -->|"2. Contrato Fiscal/CxC (factura emitida, cobro POS)"| D3
-    D2 -->|"3. Contrato CxP/Costo (compra ingresada, valor inventario)"| D3
+    D1 -->|"StockService (ya encapsulado)"| D2
+    D1 -->|"ContabilizadorDocumentos + [Pendiente: TransaccionFondosService]"| D3
+    D2 -->|"ContabilizadorDocumentos + [Pendiente: TransaccionFondosService]"| D3
     D1 --> CORE
     D2 --> CORE
     D3 --> CORE
 ```
 
-### Resumen de asignación sugerida
-
-| Zona de Aislamiento | Submódulos incluidos (`ID`) | Cantidad de rutas aprox. | Regla de trabajo para el equipo e IAs |
+| Bloque | Carpetas exactas bajo `app/` (`Controllers`, `Services`, `Models`, `Reportes`, `Requests`) | Archivos aprox. | Contratos obligatorios |
 | :--- | :--- | :---: | :--- |
-| **Núcleo Protegido (No asignado a cambios libres)** | `CORE-MULTI`, `CORE-MAESTROS`, `CORE-INFRA`, `PLAT-INICIO`, `CAT-CONT` | ~35 | **Prohibido editar en PRs de features.** Cualquier cambio aquí va en un PR exclusivo, revisado al menos por otro dev y con tests de regresión. |
-| **Bloque Dev 1 — Comercial, POS y Atención** | `VEN-POS`, `VEN-FACT`, `VEN-PREPED`, `VEN-COMIS`, `VEN-SUSC`, `VEN-ALQ`, `VEN-ECOM`, `VERT-GASTRO`, `CRM-MKT` | ~69 | Dueño exclusivo de flujos de venta, mostrador, gastronomía y canales comerciales. Nunca modifica tablas de stock/finanzas directamente; consume los contratos de Dev 2 y Dev 3. |
-| **Bloque Dev 2 — Operaciones, Stock y Producción** | `CAT-PROD`, `COM-OP`, `COM-REP`, `STK-INV`, `STK-LOG`, `STK-TUR`, `PRD-TALLER`, `PRD-SERV`, `PRD-PROY` | ~79 | Dueño exclusivo de inventario, costo promedio ponderado, compras y talleres/servicios. Expone un servicio único para movimientos de stock. |
-| **Bloque Dev 3 — Finanzas, Contabilidad y RRHH** | `FIN-CXC`, `FIN-CXP`, `FIN-TES`, `FIN-EST`, `FIN-CRED`, `CONT-IVA`, `CONT-GEN`, `RRHH-BASE`, `RRHH-ASIST`, `RRHH-NOM` | ~94 | Dueño exclusivo de tesorería, cartera CxC/CxP, libros fiscales, contabilidad y RRHH. Consume comprobantes de Dev 1 y Dev 2 en modo lectura o vía cola de eventos/asientos. |
+| **Núcleo Protegido** | `Plataforma/`, `Configuracion/`, `Infraestructura/`, `Maestros/`, `Support/`, `Providers/`, `Http/Middleware/`, `Services/{Numeracion,Impuestos,Parametros,Analisis,Asistente}/`, `Models/{Catalogos,Concerns}/`, `routes/`, `config/menu.php`, `database/migrations/` | ~140 | **PR dedicado + revisión obligatoria.** Nadie lo edita dentro de una tarea de feature de otro bloque. |
+| **Bloque Dev 1** | `Ventas/`, `Comunicaciones/`, `Encuestas/` | ~110 | Usa `StockService` y `ContabilizadorDocumentos`. Deja de escribir directo en `Contacto`, `CentroProduccion` y (próximamente) `TransaccionFondos`. |
+| **Bloque Dev 2** | `Comercial/`, `Compras/`, `Stock/`, `Produccion/`, `Servicios/`, `Importacion/`, `Jobs/Stock/` | ~195 | Dueño exclusivo de `StockService` y `ContactoService` (interfaz pública protegida). Deja de escribir directo en `TransaccionFondos`, `CuentaFondos`, `Moneda` y `Canje`. |
+| **Bloque Dev 3** | `Finanzas/`, `Contabilidad/`, `Rrhh/` | ~180 | Dueño exclusivo de `ContabilizadorDocumentos`, `AsientoContableService` y del futuro `TransaccionFondosService`. Elimina escritura directa de `PrestamoService` sobre `Venta` y de `EmpleadoController` sobre `Contacto`. |
 
 ---
 
-## 3. Las 3 Fronteras Críticas a encapsular primero (mayor retorno contra errores de IA)
+## 4. Controladores "Imán de Colisiones" (*God / Ampliado Controllers*) a dividir gradualmente
 
-Si solo puedes invertir esfuerzo técnico en blindar **3 contratos internos** en `/Users/user02/Desktop/negocio360`, que sean estos:
+Estos 7 controladores superan las 400 líneas o tocan más de 15 modelos en un solo archivo; si dos devs o IAs los tocan en paralelo, generarán conflictos frecuentes:
 
-1. **Frontera `StockService` (`Dev 1` ↔ `Dev 2`):**
-   - Ninguna IA trabajando en Ventas, POS, Comandas o Producción debería hacer `UPDATE` directo a tablas de inventario o recalcular costo promedio por su cuenta.
-   - Debe existir una única interfaz/servicio de `STK-INV` (p. ej. `registrarMovimientoStock(...)`) con tests automáticos del costo promedio ponderado.
-2. **Frontera `Cartera / Contabilidad` (`Dev 1 & Dev 2` → `Dev 3`):**
-   - Ventas y Compras emiten comprobantes confirmados; `FIN-CXC`, `FIN-CXP` y `CONT-*` los procesan (idealmente aprovechando la `Cola Sincronización` ya visible en `/contabilidad/cola-sincronizacion`).
-   - Unificar las pantallas duplicadas (`/cuentas-cobrar` vs. `/finanzas/cuentas-cobrar`, `/cuentas-pagar` vs. `/finanzas/cuentas-pagar`, `/compras/libro-compras` vs. `/contabilidad/libro-compras`) para que no existan dos códigos paralelos tocando los mismos saldos.
-3. **Frontera `Tenant & RBAC` (`Todos` → `Núcleo`):**
-   - Toda consulta y ruta debe heredar el middleware/contexto único de `empresa` (`tenant`), `sucursal` y `permiso`, nunca reimplementado ad-hoc por una IA dentro de un controlador.
-
----
-
-## 4. Protocolo de verificación en Fase 2 (cuando conectemos `/Users/user02/Desktop/negocio360`)
-
-Cuando el repositorio de código esté disponible en el workspace, ejecutaremos automáticamente 4 comprobaciones para pasar esta matriz de `[Preliminar]` a `[Verificado en código]`:
-
-1. **Mapa de rutas → controladores/vistas:** verificar a qué archivo real apunta cada una de las 277 rutas (especialmente los 10 pares duplicados).
-2. **Grafo estático de dependencias:** correr análisis estático (`dependency-cruiser`, `Deptrac`, `pydeps` o equivalente según el lenguaje del proyecto) para medir dependencias reales entre carpetas.
-3. **Escaneo de escritura en BD:** buscar todos los `INSERT / UPDATE / DELETE` (o llamadas ORM `.save()`, `.create()`, `.update()`, `.destroy()`) por submódulo y completar las celdas `(¿?)` de la Matriz CRUD.
-4. **Refinamiento DSM + generación de `CODEOWNERS` real:** ajustar los 3 bloques con rutas exactas de carpetas y activar el linter arquitectónico en CI.
+| Controlador | Líneas | Modelos importados | Escrituras directas | Riesgo principal |
+| :--- | :-: | :-: | :-: | :--- |
+| `app/Http/Controllers/Plataforma/AsistenteController.php` | 707 | 11 | 2 | Mezcla voz, chat y consultas transversales en el Núcleo |
+| `app/Http/Controllers/Compras/PagoProveedorController.php` | 643 | 15 | 0 | Lógica muy densa de pagos/CxP/reportes en un controlador |
+| `app/Http/Controllers/Ventas/VentasAmpliadasController.php` | 551 | 19 | **13** | Agrupa Suscripciones, Alquileres, Canjes, Billeteras y Menús Programados en 1 archivo |
+| `app/Http/Controllers/Rrhh/SalarioController.php` | 548 | 9 | 0 | Liquidación salarial extensa |
+| `app/Http/Controllers/Rrhh/AsistenciaController.php` | 508 | 8 | 1 | Asistencia + filtros + exportación |
+| `app/Http/Controllers/Configuracion/ConfiguracionAmpliadaController.php` | 503 | 19 | **10** | Mezcla Gastronomía (`Carta QR`), Proyectos, Ventas y Maestros en el Núcleo |
+| `app/Http/Controllers/Ventas/VentaController.php` | 399 | **24** | 1 | Mayor abanico de modelos importados en todo el proyecto |
+| `app/Http/Controllers/Stock/ComprasStockAmpliadoController.php` | 393 | 16 | **6** | Mezcla Licitaciones, Consignaciones, Importaciones, Canjes y Reposiciones |

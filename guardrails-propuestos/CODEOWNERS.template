@@ -1,37 +1,96 @@
-# .github/CODEOWNERS (Plantilla para Negocio360)
+# .github/CODEOWNERS — Rutas Reales de Negocio360 (Laravel 13)
 #
-# Propósito: impedir que cambios generados rápido (humanos o con IA)
-# se integren en main tocando el Núcleo Compartido o el bloque de otro dev
-# sin revisión explícita del responsable.
-#
-# Paso siguiente: reemplazar @dev1, @dev2, @dev3 y las rutas de carpetas reales
-# cuando conectemos /Users/user02/Desktop/negocio360.
+# Instrucciones de activación en /Users/user02/Desktop/negocio360:
+# 1. Copiar este archivo a .github/CODEOWNERS.
+# 2. Reemplazar @dev1, @dev2 y @dev3 por los usuarios reales de GitHub del equipo.
+# 3. Activar Branch Protection en `main` con:
+#    - "Require a pull request before merging"
+#    - "Require review from Code Owners"
+#    - Checks obligatorios: pint + phpunit (HumoRutasTest + Fase1 + CicloOperativo) + deptrac
 
-# --- 1. Núcleo Compartido y Configuración de Arquitectura (requiere revisión cruzada) ---
-# Regla recomendada en GitHub/GitLab: Branch Protection en main con
-# "Require review from Code Owners" activado.
-/AGENTS.md                      @dev1 @dev2 @dev3
-/.github/                       @dev1 @dev2 @dev3
-# /[RUTA_CORE_AUTH_TENANT]/     @dev1 @dev2
-# /[RUTA_CORE_LAYOUT_ROUTER]/   @dev1 @dev2
-# /[RUTA_MIGRACIONES_BD]/       @dev1 @dev2 @dev3
+# ==============================================================================
+# 1. NÚCLEO PROTEGIDO (Shared Kernel — requiere revisión cruzada obligatoria)
+# ==============================================================================
+/AGENTS.md                              @dev1 @dev2 @dev3
+/.github/                               @dev1 @dev2 @dev3
+/composer.json                          @dev1 @dev2 @dev3
+/composer.lock                          @dev1 @dev2 @dev3
+/deptrac.yaml                           @dev1 @dev2 @dev3
+/routes/                                @dev1 @dev2
+/config/                                @dev1 @dev2
+/database/migrations/                   @dev1 @dev2 @dev3
+/app/Providers/                         @dev1 @dev2
+/app/Support/                           @dev1 @dev2
+/app/Http/Middleware/                   @dev1 @dev2
+/app/Http/Controllers/Plataforma/       @dev1 @dev2
+/app/Http/Controllers/Configuracion/    @dev1 @dev2
+/app/Http/Controllers/Infraestructura/  @dev1 @dev2
+/app/Http/Controllers/Analisis/         @dev1 @dev2
+/app/Http/Controllers/Api/              @dev1 @dev2
+/app/Http/Controllers/Concerns/         @dev1 @dev2
+/app/Maestros/                          @dev1 @dev2
+/app/Models/Plataforma/                 @dev1 @dev2
+/app/Models/Configuracion/              @dev1 @dev2
+/app/Models/Infraestructura/            @dev1 @dev2
+/app/Models/Catalogos/                  @dev1 @dev2
+/app/Models/Concerns/                   @dev1 @dev2
+/app/Services/Plataforma/               @dev1 @dev2
+/app/Services/Configuracion/            @dev1 @dev2
+/app/Services/Numeracion/               @dev1 @dev2
+/app/Services/Impuestos/                @dev1 @dev2
+/app/Services/Parametros/               @dev1 @dev2
+/app/Services/Analisis/                 @dev1 @dev2
+/app/Services/Asistente/                @dev1 @dev2
 
-# --- 2. Bloque Dev 1 — Comercial, POS, Gastronomía y CRM ---
-# /[RUTA_VENTAS]/               @dev1
-# /[RUTA_POS]/                  @dev1
-# /[RUTA_PEDIDOS_PRESUPUESTOS]/ @dev1
-# /[RUTA_SUSCRIPCIONES_ALQ]/    @dev1
-# /[RUTA_GASTRONOMIA]/          @dev1
-# /[RUTA_CRM_WHATSAPP]/         @dev1
+# ==============================================================================
+# 2. BLOQUE DEV 1 — Ventas, POS, Cobros/CxC, Suscripciones, WhatsApp, Encuestas
+# ==============================================================================
+/app/Http/Controllers/Ventas/           @dev1
+/app/Http/Controllers/Comunicaciones/   @dev1
+/app/Services/Ventas/                   @dev1
+/app/Services/Comunicaciones/           @dev1
+/app/Services/Encuestas/                @dev1
+/app/Models/Ventas/                     @dev1
+/app/Models/Comunicaciones/             @dev1
+/app/Models/Encuestas/                  @dev1
+/app/Reportes/Ventas/                   @dev1
 
-# --- 3. Bloque Dev 2 — Catálogo Productos, Compras, Stock y Producción/Servicios ---
-# /[RUTA_PRODUCTOS]/            @dev2
-# /[RUTA_COMPRAS]/              @dev2
-# /[RUTA_STOCK]/                @dev2
-# /[RUTA_PRODUCCION]/           @dev2
-# /[RUTA_SERVICIOS_PROYECTOS]/  @dev2
+# ==============================================================================
+# 3. BLOQUE DEV 2 — Comercial, Compras, Pagos/CxP, Stock, Producción, Servicios
+# ==============================================================================
+/app/Http/Controllers/Comercial/        @dev2
+/app/Http/Controllers/Compras/          @dev2
+/app/Http/Controllers/Stock/            @dev2
+/app/Http/Controllers/Produccion/       @dev2
+/app/Http/Controllers/Servicios/        @dev2
+/app/Services/Comercial/                @dev2
+/app/Services/Compras/                  @dev2
+/app/Services/Stock/                    @dev2
+/app/Services/Produccion/               @dev2
+/app/Services/Servicios/                @dev2
+/app/Services/Importacion/              @dev2
+/app/Importacion/                       @dev2
+/app/Jobs/Stock/                        @dev2
+/app/Models/Comercial/                  @dev2
+/app/Models/Compras/                    @dev2
+/app/Models/Stock/                      @dev2
+/app/Models/Produccion/                 @dev2
+/app/Models/Servicios/                  @dev2
+/app/Reportes/Compras/                  @dev2
+/app/Reportes/Stock/                    @dev2
+/app/Reportes/Produccion/               @dev2
+/app/Reportes/Servicios/                @dev2
 
-# --- 4. Bloque Dev 3 — Finanzas, Contabilidad y RRHH ---
-# /[RUTA_FINANZAS_COBROS_PAGOS]/ @dev3
-# /[RUTA_CONTABILIDAD]/          @dev3
-# /[RUTA_RRHH]/                  @dev3
+# ==============================================================================
+# 4. BLOQUE DEV 3 — Finanzas, Tesorería, Contabilidad, IVA/Hechauka, RRHH
+# ==============================================================================
+/app/Http/Controllers/Finanzas/         @dev3
+/app/Http/Controllers/Contabilidad/     @dev3
+/app/Http/Controllers/Rrhh/             @dev3
+/app/Services/Finanzas/                 @dev3
+/app/Services/Contabilidad/             @dev3
+/app/Services/Rrhh/                     @dev3
+/app/Models/Finanzas/                   @dev3
+/app/Models/Contabilidad/               @dev3
+/app/Models/Rrhh/                       @dev3
+/app/Reportes/Finanzas/                 @dev3
