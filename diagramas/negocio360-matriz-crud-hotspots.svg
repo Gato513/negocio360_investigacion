@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1320 790" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Negocio360 — Matriz CRUD y Hotspots Multi-Escritor" id="negocio360-matriz-crud-hotspots-root">
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #negocio360-matriz-crud-hotspots-root { font-family: Helvetica, Arial, sans-serif; color: #0f172a; }</style>
+  </defs>
+  <rect width="1320" height="790" fill="#ffffff" />
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1320" height="96" fill="#0b2545" />
+  <text x="44" y="46" font-size="28" font-weight="700" fill="#ffffff">Negocio360 — Matriz CRUD Verificada y Hotspots Multi-Escritor</text>
+  <text x="44" y="74" font-size="14" fill="#cbd5e1">Auditoría estática de 627 archivos PHP y 270 modelos Eloquent · Propiedad de escritura (C/U/D) por dominio</text>
+
+  <!-- KPI Banner -->
+  <rect x="44" y="116" width="388" height="84" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5" />
+  <text x="64" y="146" font-size="13" font-weight="700" fill="#134e4a">MODELOS ENCAPSULADOS EJEMPLARES</text>
+  <text x="64" y="174" font-size="16.5" font-weight="700" fill="#0f766e">MovimientoStock (1) · AsientoContable (2)</text>
+  <text x="64" y="192" font-size="10.5" fill="#115e59">StockService (13 callers) y ContabilizadorDocumentos (22)</text>
+
+  <rect x="456" y="116" width="416" height="84" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="2" />
+  <text x="476" y="146" font-size="13" font-weight="700" fill="#7f1d1d">HOTSPOT #1 DE COLISIONES (PRIORIDAD REFACTOR)</text>
+  <text x="476" y="174" font-size="16.5" font-weight="700" fill="#b91c1c">TransaccionFondos: 17 escritores (6 dom.)</text>
+  <text x="476" y="192" font-size="10.5" fill="#991b1b">Ventas (5) · Finanzas (5) · Compras (4) · Config/Contab/RRHH (3)</text>
+
+  <rect x="896" y="116" width="380" height="84" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+  <text x="916" y="146" font-size="13" font-weight="700" fill="#78350f">OTRAS ESCRITURAS CRUZADAS DETECTADAS</text>
+  <text x="916" y="174" font-size="17" font-weight="700" fill="#b45309">11 modelos multi-escritor</text>
+  <text x="916" y="192" font-size="10.5" fill="#92400e">Contacto (5) · Venta (4) · CostoHist (3) · Asistencia (3)</text>
+
+  <!-- Matrix Table Header -->
+  <rect x="44" y="220" width="1232" height="40" rx="6" fill="#0b2545" />
+  <text x="60" y="245" font-size="13" font-weight="700" fill="#ffffff">Modelo Eloquent (tabla BD)</text>
+  <text x="355" y="245" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Núcleo</text>
+  <text x="450" y="245" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Ventas</text>
+  <text x="545" y="245" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Comercial</text>
+  <text x="640" y="245" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Compras</text>
+  <text x="735" y="245" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Stock</text>
+  <text x="830" y="245" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Producc.</text>
+  <text x="925" y="245" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Finanzas</text>
+  <text x="1020" y="245" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Contab.</text>
+  <text x="1115" y="245" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">RRHH</text>
+  <text x="1220" y="245" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Estado</text>
+
+  <!-- Rows (11 rows, y starts at 266, step 41) -->
+  <!-- Helper: Owner write = #0f766e, Illegal/Cross write = #dc2626, Read = #e2e8f0 -->
+  <!-- Row 1: TransaccionFondos -->
+  <rect x="44" y="266" width="1232" height="38" fill="#fff1f2" stroke="#fecdd3" />
+  <text x="58" y="289" font-size="12.5" font-weight="700" fill="#9f1239">TransaccionFondos (transacciones_fondos)</text>
+  <rect x="322" y="272" width="66" height="26" rx="4" fill="#dc2626" /><text x="355" y="289" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <rect x="417" y="272" width="66" height="26" rx="4" fill="#dc2626" /><text x="450" y="289" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (5)</text>
+  <text x="545" y="289" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="607" y="272" width="66" height="26" rx="4" fill="#dc2626" /><text x="640" y="289" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (4)</text>
+  <text x="735" y="289" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="830" y="289" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="892" y="272" width="66" height="26" rx="4" fill="#0f766e" /><text x="925" y="289" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">DUEÑO (5)</text>
+  <rect x="987" y="272" width="66" height="26" rx="4" fill="#dc2626" /><text x="1020" y="289" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <rect x="1082" y="272" width="66" height="26" rx="4" fill="#dc2626" /><text x="1115" y="289" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <rect x="1172" y="273" width="94" height="24" rx="12" fill="#b91c1c" /><text x="1219" y="289" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">CRÍTICO (17)</text>
+
+  <!-- Row 2: Venta -->
+  <rect x="44" y="307" width="1232" height="38" fill="#ffffff" stroke="#e2e8f0" />
+  <text x="58" y="330" font-size="12.5" font-weight="700" fill="#0f172a">Venta (ventas)</text>
+  <rect x="322" y="313" width="66" height="26" rx="4" fill="#dc2626" /><text x="355" y="330" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <rect x="417" y="313" width="66" height="26" rx="4" fill="#0f766e" /><text x="450" y="330" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">DUEÑO (2)</text>
+  <rect x="518" y="315" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="545" y="330" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <text x="640" y="330" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="708" y="315" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="735" y="330" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="803" y="315" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="830" y="330" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="892" y="313" width="66" height="26" rx="4" fill="#dc2626" /><text x="925" y="330" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <rect x="993" y="315" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="1020" y="330" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <text x="1115" y="330" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="1172" y="314" width="94" height="24" rx="12" fill="#d97706" /><text x="1219" y="330" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">ALERTA (4)</text>
+
+  <!-- Row 3: Contacto -->
+  <rect x="44" y="348" width="1232" height="38" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="58" y="371" font-size="12.5" font-weight="700" fill="#0f172a">Contacto (contactos)</text>
+  <rect x="328" y="356" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="355" y="371" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="417" y="354" width="66" height="26" rx="4" fill="#dc2626" /><text x="450" y="371" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <rect x="512" y="354" width="66" height="26" rx="4" fill="#0f766e" /><text x="545" y="371" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">DUEÑO (3)</text>
+  <rect x="613" y="356" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="640" y="371" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <text x="735" y="371" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="803" y="356" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="830" y="371" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="898" y="356" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="925" y="371" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="993" y="356" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="1020" y="371" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="1082" y="354" width="66" height="26" rx="4" fill="#dc2626" /><text x="1115" y="371" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <rect x="1172" y="355" width="94" height="24" rx="12" fill="#d97706" /><text x="1219" y="371" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">ALERTA (5)</text>
+
+  <!-- Row 4: ProductoCostoHistorico -->
+  <rect x="44" y="389" width="1232" height="38" fill="#ffffff" stroke="#e2e8f0" />
+  <text x="58" y="412" font-size="12.5" font-weight="700" fill="#0f172a">ProductoCostoHistorico (costos_hist.)</text>
+  <text x="355" y="412" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="450" y="412" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="512" y="395" width="66" height="26" rx="4" fill="#dc2626" /><text x="545" y="412" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <text x="640" y="412" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="702" y="395" width="66" height="26" rx="4" fill="#0f766e" /><text x="735" y="412" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">DUEÑO (2)</text>
+  <text x="830" y="412" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="925" y="412" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="1020" y="412" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="1115" y="412" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="1172" y="396" width="94" height="24" rx="12" fill="#d97706" /><text x="1219" y="412" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">ALERTA (3)</text>
+
+  <!-- Row 5: RegistroAsistencia -->
+  <rect x="44" y="430" width="1232" height="38" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="58" y="453" font-size="12.5" font-weight="700" fill="#0f172a">RegistroAsistencia (registros_asistencia)</text>
+  <rect x="322" y="436" width="66" height="26" rx="4" fill="#dc2626" /><text x="355" y="453" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <text x="450" y="453" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="545" y="453" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="640" y="453" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="735" y="453" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="830" y="453" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="925" y="453" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="1020" y="453" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="1082" y="436" width="66" height="26" rx="4" fill="#0f766e" /><text x="1115" y="453" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">DUEÑO (2)</text>
+  <rect x="1172" y="437" width="94" height="24" rx="12" fill="#d97706" /><text x="1219" y="453" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">ALERTA (3)</text>
+
+  <!-- Row 6: CuentaFondos -->
+  <rect x="44" y="471" width="1232" height="38" fill="#ffffff" stroke="#e2e8f0" />
+  <text x="58" y="494" font-size="12.5" font-weight="700" fill="#0f172a">CuentaFondos (cuentas_fondos · 51 lect.)</text>
+  <rect x="322" y="477" width="66" height="26" rx="4" fill="#0f766e" /><text x="355" y="494" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CONFIG (1)</text>
+  <rect x="423" y="479" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="450" y="494" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="512" y="477" width="66" height="26" rx="4" fill="#dc2626" /><text x="545" y="494" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <rect x="613" y="479" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="640" y="494" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <text x="735" y="494" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="830" y="494" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="898" y="479" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="925" y="494" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="993" y="479" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="1020" y="494" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="1088" y="479" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="1115" y="494" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="1172" y="478" width="94" height="24" rx="12" fill="#d97706" /><text x="1219" y="494" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">ALERTA (2)</text>
+
+  <!-- Row 7: CentroProduccion -->
+  <rect x="44" y="512" width="1232" height="38" fill="#f8fafc" stroke="#e2e8f0" />
+  <text x="58" y="535" font-size="12.5" font-weight="700" fill="#0f172a">CentroProduccion (centros_produccion)</text>
+  <text x="355" y="535" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="417" y="518" width="66" height="26" rx="4" fill="#dc2626" /><text x="450" y="535" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <text x="545" y="535" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="640" y="535" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="735" y="535" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="797" y="518" width="66" height="26" rx="4" fill="#0f766e" /><text x="830" y="535" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">DUEÑO (1)</text>
+  <text x="925" y="535" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="1020" y="535" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="1115" y="535" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="1172" y="519" width="94" height="24" rx="12" fill="#d97706" /><text x="1219" y="535" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">ALERTA (2)</text>
+
+  <!-- Row 8: Canje -->
+  <rect x="44" y="553" width="1232" height="38" fill="#ffffff" stroke="#e2e8f0" />
+  <text x="58" y="576" font-size="12.5" font-weight="700" fill="#0f172a">Canje (canjes)</text>
+  <text x="355" y="576" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="417" y="559" width="66" height="26" rx="4" fill="#0f766e" /><text x="450" y="576" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">DUEÑO (1)</text>
+  <text x="545" y="576" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="640" y="576" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="702" y="559" width="66" height="26" rx="4" fill="#dc2626" /><text x="735" y="576" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CUD (1)</text>
+  <text x="830" y="576" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="925" y="576" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="1020" y="576" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <text x="1115" y="576" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="1172" y="560" width="94" height="24" rx="12" fill="#d97706" /><text x="1219" y="576" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">ALERTA (2)</text>
+
+  <!-- Row 9: MovimientoStock (SANO!) -->
+  <rect x="44" y="594" width="1232" height="38" fill="#f0fdfa" stroke="#99f6e4" />
+  <text x="58" y="617" font-size="12.5" font-weight="700" fill="#134e4a">MovimientoStock (movimientos_stock)</text>
+  <text x="355" y="617" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="423" y="602" width="54" height="22" rx="4" fill="#ccfbf1" /><text x="450" y="617" font-size="10" fill="#0f766e" text-anchor="middle">vía Svc</text>
+  <text x="545" y="617" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="613" y="602" width="54" height="22" rx="4" fill="#ccfbf1" /><text x="640" y="617" font-size="10" fill="#0f766e" text-anchor="middle">vía Svc</text>
+  <rect x="702" y="600" width="66" height="26" rx="4" fill="#0f766e" /><text x="735" y="617" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">ÚNICO (1)</text>
+  <rect x="803" y="602" width="54" height="22" rx="4" fill="#ccfbf1" /><text x="830" y="617" font-size="10" fill="#0f766e" text-anchor="middle">vía Svc</text>
+  <rect x="898" y="602" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="925" y="617" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <rect x="993" y="602" width="54" height="22" rx="4" fill="#e2e8f0" /><text x="1020" y="617" font-size="11" fill="#475569" text-anchor="middle">R</text>
+  <text x="1115" y="617" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="1172" y="601" width="94" height="24" rx="12" fill="#0f766e" /><text x="1219" y="617" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">EJEMPLAR ✓</text>
+
+  <!-- Row 10: AsientoContable (SANO!) -->
+  <rect x="44" y="635" width="1232" height="38" fill="#f0fdfa" stroke="#99f6e4" />
+  <text x="58" y="658" font-size="12.5" font-weight="700" fill="#134e4a">AsientoContable (asientos_contables)</text>
+  <text x="355" y="658" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="423" y="643" width="54" height="22" rx="4" fill="#ccfbf1" /><text x="450" y="658" font-size="10" fill="#0f766e" text-anchor="middle">vía Svc</text>
+  <text x="545" y="658" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="613" y="643" width="54" height="22" rx="4" fill="#ccfbf1" /><text x="640" y="658" font-size="10" fill="#0f766e" text-anchor="middle">vía Svc</text>
+  <rect x="708" y="643" width="54" height="22" rx="4" fill="#ccfbf1" /><text x="735" y="658" font-size="10" fill="#0f766e" text-anchor="middle">vía Svc</text>
+  <text x="830" y="658" font-size="11" fill="#94a3b8" text-anchor="middle">—</text>
+  <rect x="898" y="643" width="54" height="22" rx="4" fill="#ccfbf1" /><text x="925" y="658" font-size="10" fill="#0f766e" text-anchor="middle">vía Svc</text>
+  <rect x="987" y="641" width="66" height="26" rx="4" fill="#0f766e" /><text x="1020" y="658" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">ÚNICO (2)</text>
+  <rect x="1088" y="643" width="54" height="22" rx="4" fill="#ccfbf1" /><text x="1115" y="658" font-size="10" fill="#0f766e" text-anchor="middle">vía Svc</text>
+  <rect x="1172" y="642" width="94" height="24" rx="12" fill="#0f766e" /><text x="1219" y="658" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">EJEMPLAR ✓</text>
+
+  <!-- Legend + Action Footer -->
+  <rect x="44" y="692" width="1232" height="72" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+  <rect x="64" y="710" width="18" height="14" rx="3" fill="#0f766e" />
+  <text x="90" y="721" font-size="12" fill="#0f172a">Escritor dueño legítimo (C/U/D)</text>
+  <rect x="300" y="710" width="18" height="14" rx="3" fill="#dc2626" />
+  <text x="326" y="721" font-size="12" fill="#0f172a">Escritura cruzada directa (riesgo de colisión entre devs/IA)</text>
+  <rect x="700" y="710" width="18" height="14" rx="3" fill="#ccfbf1" stroke="#0f766e" />
+  <text x="726" y="721" font-size="12" fill="#0f172a">Delegado por servicio contrato (patrón objetivo)</text>
+  <rect x="1040" y="710" width="18" height="14" rx="3" fill="#e2e8f0" />
+  <text x="1066" y="721" font-size="12" fill="#0f172a">Solo lectura (R)</text>
+  <text x="64" y="748" font-size="12" font-weight="700" fill="#0b2545">Acción #1 (Paso 2): Crear App\Services\Finanzas\TransaccionFondosService para bajar de 17 escritores en 6 dominios a 1 dueño único y bloquear regresiones con Deptrac.</text>
+</svg>

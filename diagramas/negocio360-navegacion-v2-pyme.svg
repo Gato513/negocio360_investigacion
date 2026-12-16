@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1320 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Negocio360 — Blueprint de Navegación v2, Verticales y Roles PyME" id="negocio360-navegacion-v2-pyme-root">
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #negocio360-navegacion-v2-pyme-root { font-family: Helvetica, Arial, sans-serif; color: #0f172a; }</style>
+  </defs>
+  <rect width="1320" height="820" fill="#ffffff" />
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1320" height="92" fill="#0b2545" />
+  <text x="44" y="44" font-size="27" font-weight="700" fill="#ffffff">Blueprint UX v2 — Nueva Barra Superior, Packs Verticales y Roles PyME</text>
+  <text x="44" y="70" font-size="14" fill="#cbd5e1">Alineado al tema visual REDISENO_INTERFAZ_2026-12-02.md (--n360-*, azul profundo + verde petróleo, Bootstrap Icons)</text>
+
+  <!-- BEFORE BAR -->
+  <text x="44" y="124" font-size="14" font-weight="700" fill="#b91c1c">ANTES (Estado actual — 9 ítems en barra, wrap a 2 líneas a 1127px, Configuración mezclada con operación)</text>
+  <rect x="44" y="134" width="1232" height="66" rx="8" fill="#fff1f2" stroke="#fca5a5" stroke-width="1.5" />
+  <rect x="60" y="146" width="134" height="24" rx="4" fill="#dc2626" /><text x="127" y="162" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Configuración (67)</text>
+  <rect x="204" y="146" width="106" height="24" rx="4" fill="#1e3a8a" /><text x="257" y="162" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Ventas (51)</text>
+  <rect x="320" y="146" width="112" height="24" rx="4" fill="#1e3a8a" /><text x="376" y="162" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Compras (27)</text>
+  <rect x="442" y="146" width="100" height="24" rx="4" fill="#1e3a8a" /><text x="492" y="162" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Stock (26)</text>
+  <rect x="552" y="146" width="130" height="24" rx="4" fill="#d97706" /><text x="617" y="162" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Producción (28*)</text>
+  <rect x="692" y="146" width="104" height="24" rx="4" fill="#dc2626" /><text x="744" y="162" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">RRHH (27)</text>
+  <rect x="806" y="146" width="112" height="24" rx="4" fill="#1e3a8a" /><text x="862" y="162" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Finanzas (22)</text>
+  <rect x="928" y="146" width="128" height="24" rx="4" fill="#0f766e" /><text x="992" y="162" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">Punto de venta</text>
+  <rect x="60" y="174" width="142" height="20" rx="4" fill="#64748b" /><text x="131" y="188" font-size="10.5" font-weight="700" fill="#fff" text-anchor="middle">Contabilidad (24) ↵ wrap</text>
+  <text x="218" y="188" font-size="11" fill="#9f1239">207 opciones visibles sin filtro · 10 duplicados de menú · 5 productos distintos dentro de Producción</text>
+
+  <!-- AFTER BAR -->
+  <text x="44" y="232" font-size="14" font-weight="700" fill="#0f766e">DESPUÉS — Menú v2 Core PyME (1 sola fila limpia · 6 pilares + POS destacado + Engranaje Configuración)</text>
+  <rect x="44" y="242" width="1232" height="62" rx="10" fill="#0b2545" />
+  <text x="68" y="278" font-size="15" font-weight="700" fill="#ffffff">Negocio360</text>
+
+  <rect x="178" y="256" width="96" height="34" rx="6" fill="#1e3a5f" /><text x="226" y="278" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">Ventas</text>
+  <rect x="284" y="256" width="104" height="34" rx="6" fill="#1e3a5f" /><text x="336" y="278" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">Catálogo</text>
+  <rect x="398" y="256" width="102" height="34" rx="6" fill="#1e3a5f" /><text x="449" y="278" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">Compras</text>
+  <rect x="510" y="256" width="88" height="34" rx="6" fill="#1e3a5f" /><text x="554" y="278" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">Stock</text>
+  <rect x="608" y="256" width="102" height="34" rx="6" fill="#1e3a5f" /><text x="659" y="278" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">Finanzas</text>
+  <rect x="720" y="256" width="122" height="34" rx="6" fill="#1e3a5f" stroke="#38bdf8" stroke-dasharray="4 3" /><text x="781" y="278" font-size="12" font-weight="700" fill="#bae6fd" text-anchor="middle">Contabilidad*</text>
+
+  <rect x="858" y="256" width="134" height="34" rx="6" fill="#0f766e" /><text x="925" y="278" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">Punto de venta</text>
+  <rect x="1008" y="256" width="112" height="34" rx="6" fill="#1e293b" stroke="#64748b" /><text x="1064" y="278" font-size="11.5" fill="#e2e8f0" text-anchor="middle">⌘ K Buscar</text>
+  <rect x="1130" y="256" width="66" height="34" rx="6" fill="#1e293b" stroke="#64748b" /><text x="1163" y="278" font-size="11.5" fill="#e2e8f0" text-anchor="middle">Tienda+</text>
+  <rect x="1206" y="256" width="54" height="34" rx="6" fill="#334155" /><text x="1233" y="278" font-size="11.5" font-weight="700" fill="#fff" text-anchor="middle">Config</text>
+
+  <!-- MIDDLE SECTION: 8 Vertical Packs (Tienda Negocio360+) -->
+  <text x="44" y="340" font-size="16" font-weight="700" fill="#0b2545">Activación Progresiva por Rubro — 8 Nuevos Packs Verticales en Tienda Negocio360+ (130 rutas)</text>
+
+  <!-- 2 rows of 4 cards -->
+  <rect x="44" y="354" width="294" height="84" rx="8" fill="#eff6ff" stroke="#2563eb" />
+  <text x="60" y="378" font-size="13" font-weight="700" fill="#1e3a8a">modulo_rrhh (27 rutas)</text>
+  <text x="60" y="398" font-size="11.5" fill="#334155">Empleados, Reloj, Asistencia,</text>
+  <text x="60" y="415" font-size="11.5" fill="#334155">Salarios y Libros MTESS</text>
+
+  <rect x="356" y="354" width="294" height="84" rx="8" fill="#fffbeb" stroke="#d97706" />
+  <text x="372" y="378" font-size="13" font-weight="700" fill="#92400e">vertical_gastronomia (8 rutas)</text>
+  <text x="372" y="398" font-size="11.5" fill="#334155">Carta QR, Mesas, Comandas,</text>
+  <text x="372" y="415" font-size="11.5" fill="#334155">Menús y Pantalla Órdenes Listas</text>
+
+  <rect x="668" y="354" width="294" height="84" rx="8" fill="#f5f3ff" stroke="#7c3aed" />
+  <text x="684" y="378" font-size="13" font-weight="700" fill="#4c1d95">vertical_taller_produccion (8)</text>
+  <text x="684" y="398" font-size="11.5" fill="#334155">Órdenes, Consola Taller, Líneas</text>
+  <text x="684" y="415" font-size="11.5" fill="#334155">y Centros de Producción</text>
+
+  <rect x="980" y="354" width="296" height="84" rx="8" fill="#f5f3ff" stroke="#7c3aed" />
+  <text x="996" y="378" font-size="13" font-weight="700" fill="#4c1d95">vertical_servicios_tecnicos (10)</text>
+  <text x="996" y="398" font-size="11.5" fill="#334155">Órdenes de Servicio, Calendario,</text>
+  <text x="996" y="415" font-size="11.5" fill="#334155">Guías, Recursos y Asist. Campo</text>
+
+  <rect x="44" y="452" width="294" height="84" rx="8" fill="#f0fdfa" stroke="#0f766e" />
+  <text x="60" y="476" font-size="13" font-weight="700" fill="#134e4a">vertical_creditos_financiera (8)</text>
+  <text x="60" y="496" font-size="11.5" fill="#334155">Solicitudes, Préstamos, Reglas</text>
+  <text x="60" y="513" font-size="11.5" fill="#334155">de Interés y Garantías</text>
+
+  <rect x="356" y="452" width="294" height="84" rx="8" fill="#eff6ff" stroke="#2563eb" />
+  <text x="372" y="476" font-size="13" font-weight="700" fill="#1e3a8a">modulo_comisiones_metas (7)</text>
+  <text x="372" y="496" font-size="11.5" fill="#334155">Metas por Vendedor/Sucursal y</text>
+  <text x="372" y="513" font-size="11.5" fill="#334155">Liquidaciones de Comisiones</text>
+
+  <rect x="668" y="452" width="294" height="84" rx="8" fill="#f8fafc" stroke="#475569" />
+  <text x="684" y="476" font-size="13" font-weight="700" fill="#0f172a">conectores_avanzados (5)</text>
+  <text x="684" y="496" font-size="11.5" fill="#334155">E-Commerce, Importar EDI,</text>
+  <text x="684" y="513" font-size="11.5" fill="#334155">ProNET, RFID y Estaciones</text>
+
+  <rect x="980" y="452" width="296" height="84" rx="8" fill="#f8fafc" stroke="#475569" />
+  <text x="996" y="476" font-size="13" font-weight="700" fill="#0f172a">regimen_turismo (2) + existentes</text>
+  <text x="996" y="496" font-size="11.5" fill="#334155">Turismo + 52 capacidades ya en</text>
+  <text x="996" y="513" font-size="11.5" fill="#334155">código (Suscrip., Alq., CRM, Kanban)</text>
+
+  <!-- BOTTOM SECTION: 5 Role-Based Workspaces -->
+  <text x="44" y="576" font-size="16" font-weight="700" fill="#0b2545">5 Workspaces por Rol Predefinidos (filtrados automáticamente por RBAC can:)</text>
+
+  <rect x="44" y="592" width="234" height="196" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5" />
+  <text x="60" y="618" font-size="14" font-weight="700" fill="#0f766e">1. Cajero / Mostrador</text>
+  <text x="60" y="642" font-size="11.5" fill="#1e293b">• Inicio (Pendientes caja)</text>
+  <text x="60" y="662" font-size="11.5" fill="#1e293b">• Punto de venta (/pos)</text>
+  <text x="60" y="682" font-size="11.5" fill="#1e293b">• Jornadas de Caja</text>
+  <text x="60" y="702" font-size="11.5" fill="#1e293b">• Registrar Cobro</text>
+  <rect x="60" y="742" width="202" height="28" rx="6" fill="#ccfbf1" />
+  <text x="161" y="760" font-size="11" font-weight="700" fill="#134e4a" text-anchor="middle">~4 accesos · cero distracción</text>
+
+  <rect x="294" y="592" width="234" height="196" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="310" y="618" font-size="14" font-weight="700" fill="#1d4ed8">2. Vendedor / Preventa</text>
+  <text x="310" y="642" font-size="11.5" fill="#1e293b">• Inicio + Registrar Venta</text>
+  <text x="310" y="662" font-size="11.5" fill="#1e293b">• Presupuestos y Pedidos</text>
+  <text x="310" y="682" font-size="11.5" fill="#1e293b">• Notas de Remisión</text>
+  <text x="310" y="702" font-size="11.5" fill="#1e293b">• Catálogo (solo lectura)</text>
+  <rect x="310" y="742" width="202" height="28" rx="6" fill="#dbeafe" />
+  <text x="411" y="760" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">~10 accesos · sin costos ni IT</text>
+
+  <rect x="544" y="592" width="234" height="196" rx="10" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5" />
+  <text x="560" y="618" font-size="14" font-weight="700" fill="#6d28d9">3. Depósito / Logística</text>
+  <text x="560" y="642" font-size="11.5" fill="#1e293b">• Inventario y Movimientos</text>
+  <text x="560" y="662" font-size="11.5" fill="#1e293b">• Transferencias y Ajustes</text>
+  <text x="560" y="682" font-size="11.5" fill="#1e293b">• Recepciones y Despacho</text>
+  <text x="560" y="702" font-size="11.5" fill="#1e293b">• Productos y Stock Mínimo</text>
+  <rect x="560" y="742" width="202" height="28" rx="6" fill="#ede9fe" />
+  <text x="661" y="760" font-size="11" font-weight="700" fill="#4c1d95" text-anchor="middle">~10 accesos · foco almacén</text>
+
+  <rect x="794" y="592" width="234" height="196" rx="10" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5" />
+  <text x="810" y="618" font-size="14" font-weight="700" fill="#0369a1">4. Contador / Fiscal</text>
+  <text x="810" y="642" font-size="11.5" fill="#1e293b">• Libros IVA y Hechauka</text>
+  <text x="810" y="662" font-size="11.5" fill="#1e293b">• Asientos, Mayor, Balances</text>
+  <text x="810" y="682" font-size="11.5" fill="#1e293b">• Estados Financieros</text>
+  <text x="810" y="702" font-size="11.5" fill="#1e293b">• Reportes Ventas/Compras</text>
+  <rect x="810" y="742" width="202" height="28" rx="6" fill="#e0f2fe" />
+  <text x="911" y="760" font-size="11" font-weight="700" fill="#075985" text-anchor="middle">~18 accesos · foco SET/DNIT</text>
+
+  <rect x="1044" y="592" width="232" height="196" rx="10" fill="#f8fafc" stroke="#0b2545" stroke-width="1.8" />
+  <text x="1060" y="618" font-size="14" font-weight="700" fill="#0b2545">5. Dueño / Admin</text>
+  <text x="1060" y="642" font-size="11.5" fill="#1e293b">• Inicio (KPIs + Pendientes)</text>
+  <text x="1060" y="662" font-size="11.5" fill="#1e293b">• 6 Pilares Core activos</text>
+  <text x="1060" y="682" font-size="11.5" fill="#1e293b">• Tienda Negocio360+</text>
+  <text x="1060" y="702" font-size="11.5" fill="#1e293b">• Engranaje Configuración</text>
+  <rect x="1060" y="742" width="200" height="28" rx="6" fill="#e2e8f0" />
+  <text x="1160" y="760" font-size="11" font-weight="700" fill="#0b2545" text-anchor="middle">Control total sin ruido vertical</text>
+</svg>

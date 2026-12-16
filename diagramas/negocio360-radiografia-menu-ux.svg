@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1320 760" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Negocio360 — Radiografía Cuantitativa del Menú Actual vs Menú v2" id="negocio360-radiografia-menu-ux-root">
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #negocio360-radiografia-menu-ux-root { font-family: Helvetica, Arial, sans-serif; color: #0f172a; }</style>
+  </defs>
+  <rect width="1320" height="760" fill="#ffffff" />
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1320" height="96" fill="#0b2545" />
+  <text x="44" y="46" font-size="28" font-weight="700" fill="#ffffff">Radiografía UX — Diagnóstico Actual vs. Arquitectura Menú v2</text>
+  <text x="44" y="74" font-size="14" fill="#cbd5e1">Datos reales extraídos de config/menu.php (272 opciones + /pos + 5 cabecera = 277 rutas) · 0 módulos eliminados · 0 URLs rotas</text>
+
+  <!-- Top 4 KPI Cards -->
+  <rect x="44" y="116" width="290" height="90" rx="10" fill="#fff1f2" stroke="#dc2626" stroke-width="1.5" />
+  <text x="64" y="144" font-size="12" font-weight="700" fill="#9f1239">HOY SIEMPRE VISIBLES (SIN FILTRO)</text>
+  <text x="64" y="182" font-size="34" font-weight="700" fill="#b91c1c">207</text>
+  <text x="135" y="180" font-size="13" fill="#9f1239">de 272 opciones (76 %)</text>
+
+  <rect x="358" y="116" width="290" height="90" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+  <text x="378" y="144" font-size="12" font-weight="700" fill="#134e4a">PROPUESTA CORE PYME DÍA 1</text>
+  <text x="378" y="182" font-size="34" font-weight="700" fill="#0f766e">57</text>
+  <text x="430" y="180" font-size="13" fill="#115e59">accesos (-72 % ruido)</text>
+
+  <rect x="672" y="116" width="290" height="90" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="692" y="144" font-size="12" font-weight="700" fill="#1e3a8a">PACKS VERTICALES (TIENDA+)</text>
+  <text x="692" y="182" font-size="34" font-weight="700" fill="#1d4ed8">130</text>
+  <text x="762" y="180" font-size="13" fill="#1e40af">rutas activables por rubro</text>
+
+  <rect x="986" y="116" width="290" height="90" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.5" />
+  <text x="1006" y="144" font-size="12" font-weight="700" fill="#78350f">LIMPIEZA ESTRUCTURAL</text>
+  <text x="1006" y="182" font-size="34" font-weight="700" fill="#b45309">11 + 21</text>
+  <text x="1126" y="180" font-size="13" fill="#92400e">alias + hub reportes</text>
+
+  <!-- LEFT PANEL: Stacked Bar Chart of Current 8 Megamenus -->
+  <rect x="44" y="228" width="604" height="492" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="68" y="262" font-size="17" font-weight="700" fill="#0b2545">1. Situación Actual en config/menu.php (272 ítems)</text>
+  <text x="68" y="284" font-size="12" fill="#475569">Rojo = siempre visible (capacidad: null) · Azul = ocultable hoy por Tienda+</text>
+
+  <!-- Scale: max 67 -> 360px (5.37 px per item), bar start x=188 -->
+  <!-- Configuracion: 56 null, 11 cap, total 67 -->
+  <text x="176" y="330" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">Configuración</text>
+  <rect x="188" y="311" width="301" height="28" rx="4" fill="#dc2626" />
+  <rect x="491" y="311" width="59" height="28" rx="4" fill="#2563eb" />
+  <text x="338" y="330" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">56</text>
+  <text x="520" y="330" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">11</text>
+  <text x="562" y="330" font-size="12.5" font-weight="700" fill="#0b2545">67</text>
+
+  <!-- Ventas: 35 null, 16 cap, total 51 -->
+  <text x="176" y="378" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">Ventas</text>
+  <rect x="188" y="359" width="188" height="28" rx="4" fill="#dc2626" />
+  <rect x="378" y="359" width="86" height="28" rx="4" fill="#2563eb" />
+  <text x="282" y="378" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">35</text>
+  <text x="421" y="378" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">16</text>
+  <text x="476" y="378" font-size="12.5" font-weight="700" fill="#0b2545">51</text>
+
+  <!-- Produccion: 20 null, 8 cap, total 28 -->
+  <text x="176" y="426" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">Producción</text>
+  <rect x="188" y="407" width="107" height="28" rx="4" fill="#dc2626" />
+  <rect x="297" y="407" width="43" height="28" rx="4" fill="#2563eb" />
+  <text x="241" y="426" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">20</text>
+  <text x="318" y="426" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+  <text x="352" y="426" font-size="12.5" font-weight="700" fill="#0b2545">28 (5 productos)</text>
+
+  <!-- RRHH: 27 null, 0 cap, total 27 -->
+  <text x="176" y="474" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">RRHH</text>
+  <rect x="188" y="455" width="145" height="28" rx="4" fill="#dc2626" />
+  <text x="260" y="474" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">27 (0 con cap.)</text>
+  <text x="346" y="474" font-size="12.5" font-weight="700" fill="#b91c1c">27 (100 % abierto)</text>
+
+  <!-- Compras: 23 null, 4 cap, total 27 -->
+  <text x="176" y="522" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">Compras</text>
+  <rect x="188" y="503" width="124" height="28" rx="4" fill="#dc2626" />
+  <rect x="314" y="503" width="22" height="28" rx="4" fill="#2563eb" />
+  <text x="250" y="522" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">23</text>
+  <text x="325" y="522" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="348" y="522" font-size="12.5" font-weight="700" fill="#0b2545">27 (13 reportes)</text>
+
+  <!-- Stock: 18 null, 8 cap, total 26 -->
+  <text x="176" y="570" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">Stock</text>
+  <rect x="188" y="551" width="97" height="28" rx="4" fill="#dc2626" />
+  <rect x="287" y="551" width="43" height="28" rx="4" fill="#2563eb" />
+  <text x="236" y="570" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">18</text>
+  <text x="308" y="570" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">8</text>
+  <text x="342" y="570" font-size="12.5" font-weight="700" fill="#0b2545">26 (15 reportes)</text>
+
+  <!-- Contabilidad: 10 null, 14 cap, total 24 -->
+  <text x="176" y="618" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">Contabilidad</text>
+  <rect x="188" y="599" width="54" height="28" rx="4" fill="#dc2626" />
+  <rect x="244" y="599" width="75" height="28" rx="4" fill="#2563eb" />
+  <text x="215" y="618" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">10</text>
+  <text x="281" y="618" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">14</text>
+  <text x="332" y="618" font-size="12.5" font-weight="700" fill="#0b2545">24</text>
+
+  <!-- Finanzas: 18 null, 4 cap, total 22 -->
+  <text x="176" y="666" font-size="13" font-weight="700" fill="#0f172a" text-anchor="end">Finanzas</text>
+  <rect x="188" y="647" width="97" height="28" rx="4" fill="#dc2626" />
+  <rect x="287" y="647" width="22" height="28" rx="4" fill="#2563eb" />
+  <text x="236" y="666" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">18</text>
+  <text x="298" y="666" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="322" y="666" font-size="12.5" font-weight="700" fill="#0b2545">22 (5 duplicados)</text>
+
+  <!-- RIGHT PANEL: Proposed Menú v2 Distribution (277 routes) -->
+  <rect x="672" y="228" width="604" height="492" rx="12" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="696" y="262" font-size="17" font-weight="700" fill="#0b2545">2. Propuesta Menú v2 — Destino de las 277 Rutas</text>
+  <text x="696" y="284" font-size="12" fill="#475569">Separación entre URL viva (routes/web.php) y exposición progresiva (06-mapa-nuevo-menu-ux.csv)</text>
+
+  <!-- Scale: max 130 -> 330px (2.54 px per route), bar start x=890 -->
+  <!-- Pack Vertical: 130 -->
+  <text x="878" y="336" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">Packs Verticales (Tienda+)</text>
+  <rect x="890" y="317" width="330" height="30" rx="5" fill="#2563eb" />
+  <text x="1055" y="337" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">130 rutas (47 %)</text>
+
+  <!-- Core PyME Dia 1: 57 -->
+  <text x="878" y="390" font-size="12.5" font-weight="700" fill="#134e4a" text-anchor="end">Core PyME Día 1 (N1/N2)</text>
+  <rect x="890" y="371" width="145" height="30" rx="5" fill="#0f766e" />
+  <text x="1046" y="391" font-size="12.5" font-weight="700" fill="#0f766e">57 rutas (21 %)</text>
+
+  <!-- Panel Config Admin: 43 -->
+  <text x="878" y="444" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">Panel Config Engranaje (N3)</text>
+  <rect x="890" y="425" width="109" height="30" rx="5" fill="#475569" />
+  <text x="1010" y="445" font-size="12.5" font-weight="700" fill="#334155">43 rutas (15 %)</text>
+
+  <!-- Hub Reportes: 21 -->
+  <text x="878" y="498" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">Centro de Reportes (N2)</text>
+  <rect x="890" y="479" width="54" height="30" rx="5" fill="#7c3aed" />
+  <text x="955" y="499" font-size="12.5" font-weight="700" fill="#5b21b6">21 rutas (8 %)</text>
+
+  <!-- Alias Ocultos: 11 -->
+  <text x="878" y="552" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">Alias Ocultos (Duplicados)</text>
+  <rect x="890" y="533" width="28" height="30" rx="5" fill="#d97706" />
+  <text x="929" y="553" font-size="12.5" font-weight="700" fill="#b45309">11 rutas (4 % · URLs vivas)</text>
+
+  <!-- Core Contabilidad: 10 -->
+  <text x="878" y="606" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">Core Contabilidad (Rol)</text>
+  <rect x="890" y="587" width="26" height="30" rx="5" fill="#0284c7" />
+  <text x="927" y="607" font-size="12.5" font-weight="700" fill="#0369a1">10 rutas (4 % · Contador)</text>
+
+  <!-- Sub-pestanas: 5 -->
+  <text x="878" y="660" font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="end">Sub-pestañas /productos</text>
+  <rect x="890" y="641" width="14" height="30" rx="4" fill="#64748b" />
+  <text x="915" y="661" font-size="12.5" font-weight="700" fill="#475569">5 rutas (2 %)</text>
+
+  <!-- Callout Box inside Right Panel -->
+  <rect x="696" y="684" width="556" height="26" rx="6" fill="#ccfbf1" />
+  <text x="974" y="701" font-size="11.5" font-weight="700" fill="#134e4a" text-anchor="middle">Resultado: 100 % de capacidades preservadas + barra en 1 fila (1127px) + 0 URLs rotas</text>
+</svg>

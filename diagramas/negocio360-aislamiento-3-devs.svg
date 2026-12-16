@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 1320 820" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Negocio360 — Arquitectura de Aislamiento 3 Devs y Guardrails IA" id="negocio360-aislamiento-3-devs-root">
+  <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #negocio360-aislamiento-3-devs-root { font-family: Helvetica, Arial, sans-serif; color: #0f172a; }</style>
+    <marker id="negocio360-aislamiento-3-devs-arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0f766e" />
+    </marker>
+    <marker id="negocio360-aislamiento-3-devs-arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155" />
+    </marker>
+  </defs>
+  <rect width="1320" height="820" fill="#ffffff" />
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1320" height="96" fill="#0b2545" />
+  <text x="44" y="46" font-size="28" font-weight="700" fill="#ffffff">Arquitectura de Aislamiento — 3 Desarrolladores + Modelos de IA</text>
+  <text x="44" y="74" font-size="14" fill="#cbd5e1">Partición DSM por carpetas reales de Laravel 13 + 3 capas de guardrails automáticos contra edición oportunista de LLMs</text>
+
+  <!-- 3 Dev Blocks Row -->
+  <!-- Dev 1 -->
+  <rect x="44" y="122" width="388" height="250" rx="12" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2" />
+  <rect x="44" y="122" width="388" height="44" rx="12" fill="#1d4ed8" />
+  <rect x="44" y="150" width="388" height="16" fill="#1d4ed8" />
+  <text x="64" y="150" font-size="16" font-weight="700" fill="#ffffff">BLOQUE DEV 1 — Comercial y Atención</text>
+  <text x="64" y="190" font-size="12" font-weight="700" fill="#1e3a8a">Carpetas exclusivas (@dev1 en CODEOWNERS):</text>
+  <text x="64" y="210" font-size="12" fill="#1e293b">• app/{Controllers,Services,Models,Reportes}/Ventas/</text>
+  <text x="64" y="229" font-size="12" fill="#1e293b">• app/{Controllers,Services,Models}/Comunicaciones/</text>
+  <text x="64" y="248" font-size="12" fill="#1e293b">• app/{Services,Models}/Encuestas/</text>
+  <text x="64" y="276" font-size="12" font-weight="700" fill="#1e3a8a">Alcance (~110 archivos · 10 submódulos):</text>
+  <text x="64" y="295" font-size="11.5" fill="#334155">POS, Facturación/Timbrado, Presupuestos, Pedidos,</text>
+  <text x="64" y="312" font-size="11.5" fill="#334155">Cobros/CxC, Suscripciones, Alquileres, Gastronomía, WhatsApp</text>
+  <rect x="64" y="328" width="348" height="30" rx="6" fill="#dbeafe" />
+  <text x="238" y="347" font-size="11" font-weight="700" fill="#1d4ed8" text-anchor="middle">Prohibido: escribir en MovimientoStock, Asiento o RRHH</text>
+
+  <!-- Dev 2 -->
+  <rect x="466" y="122" width="388" height="250" rx="12" fill="#f5f3ff" stroke="#6d28d9" stroke-width="2" />
+  <rect x="466" y="122" width="388" height="44" rx="12" fill="#6d28d9" />
+  <rect x="466" y="150" width="388" height="16" fill="#6d28d9" />
+  <text x="486" y="150" font-size="16" font-weight="700" fill="#ffffff">BLOQUE DEV 2 — Operaciones y Stock</text>
+  <text x="486" y="190" font-size="12" font-weight="700" fill="#4c1d95">Carpetas exclusivas (@dev2 en CODEOWNERS):</text>
+  <text x="486" y="210" font-size="12" fill="#1e293b">• app/.../{Comercial,Compras,Stock}/</text>
+  <text x="486" y="229" font-size="12" fill="#1e293b">• app/.../{Produccion,Servicios}/</text>
+  <text x="486" y="248" font-size="12" fill="#1e293b">• app/Importacion/ y app/Jobs/Stock/</text>
+  <text x="486" y="276" font-size="12" font-weight="700" fill="#4c1d95">Alcance (~195 archivos · 10 submódulos):</text>
+  <text x="486" y="295" font-size="11.5" fill="#334155">Productos, Compras, Pagos/CxP, Inventario y CPP,</text>
+  <text x="486" y="312" font-size="11.5" fill="#334155">Transferencias, Turismo, Taller, Servicios Técnicos, Proyectos</text>
+  <rect x="486" y="328" width="348" height="30" rx="6" fill="#ede9fe" />
+  <text x="660" y="347" font-size="11" font-weight="700" fill="#5b21b6" text-anchor="middle">Dueño único: StockService y ContactoService</text>
+
+  <!-- Dev 3 -->
+  <rect x="888" y="122" width="388" height="250" rx="12" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+  <rect x="888" y="122" width="388" height="44" rx="12" fill="#0f766e" />
+  <rect x="888" y="150" width="388" height="16" fill="#0f766e" />
+  <text x="908" y="150" font-size="16" font-weight="700" fill="#ffffff">BLOQUE DEV 3 — Finanzas, Contab. y RRHH</text>
+  <text x="908" y="190" font-size="12" font-weight="700" fill="#134e4a">Carpetas exclusivas (@dev3 en CODEOWNERS):</text>
+  <text x="908" y="210" font-size="12" fill="#1e293b">• app/{Controllers,Services,Models,Reportes}/Finanzas/</text>
+  <text x="908" y="229" font-size="12" fill="#1e293b">• app/{Controllers,Services,Models}/Contabilidad/</text>
+  <text x="908" y="248" font-size="12" fill="#1e293b">• app/{Controllers,Services,Models}/Rrhh/</text>
+  <text x="908" y="276" font-size="12" font-weight="700" fill="#134e4a">Alcance (~180 archivos · 8 submódulos):</text>
+  <text x="908" y="295" font-size="11.5" fill="#334155">Tesorería/Bancos, Estados Financieros, Préstamos,</text>
+  <text x="908" y="312" font-size="11.5" fill="#334155">Libros IVA, Hechauka, Asientos, Balances, Nómina/MTESS</text>
+  <rect x="908" y="328" width="348" height="30" rx="6" fill="#ccfbf1" />
+  <text x="1082" y="347" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">Dueño único: Contabilizador + TransaccionFondosService</text>
+
+  <!-- Contract Bus -->
+  <rect x="44" y="406" width="1232" height="72" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+  <text x="660" y="432" font-size="14" font-weight="700" fill="#134e4a" text-anchor="middle">BUS DE CONTRATOS PÚBLICOS PERMITIDOS ENTRE BLOQUES (sin acceso directo a tablas ajenas)</text>
+  <text x="660" y="458" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">StockService (13 callers)  ·  ContabilizadorDocumentos (22 callers)  ·  LibrosFiscalesService  ·  ContactoService  ·  TransaccionFondosService (Paso 2)</text>
+
+  <!-- Arrows from blocks to Contract Bus -->
+  <line x1="238" y1="372" x2="238" y2="404" stroke="#0f766e" stroke-width="2.2" marker-end="url(#negocio360-aislamiento-3-devs-arr-teal)" />
+  <line x1="660" y1="372" x2="660" y2="404" stroke="#0f766e" stroke-width="2.2" marker-end="url(#negocio360-aislamiento-3-devs-arr-teal)" />
+  <line x1="1082" y1="372" x2="1082" y2="404" stroke="#0f766e" stroke-width="2.2" marker-end="url(#negocio360-aislamiento-3-devs-arr-teal)" />
+
+  <!-- Shared Kernel -->
+  <rect x="44" y="506" width="1232" height="92" rx="10" fill="#f1f5f9" stroke="#0b2545" stroke-width="2" stroke-dasharray="7 4" />
+  <text x="64" y="534" font-size="15" font-weight="700" fill="#0b2545">NÚCLEO PROTEGIDO — Shared Kernel (~140 archivos · SOLO PR DEDICADO CON REVISIÓN CRUZADA)</text>
+  <text x="64" y="558" font-size="12" fill="#334155">Plataforma/ · Configuracion/ · Infraestructura/ · Maestros/ · Support/ (Dinero bcmath) · Http/Middleware/ (Tenant, RBAC, Capacidad)</text>
+  <text x="64" y="580" font-size="12" fill="#334155">Services/{Numeracion (27 callers), Impuestos (9), Parametros (10), Analisis, Asistente}/ · routes/ · config/menu.php · database/migrations/</text>
+
+  <line x1="660" y1="478" x2="660" y2="504" stroke="#334155" stroke-width="2" marker-end="url(#negocio360-aislamiento-3-devs-arr-navy)" />
+
+  <!-- 3 Guardrail Layers -->
+  <text x="44" y="634" font-size="16" font-weight="700" fill="#0b2545">3 Capas de Guardrails (por qué una tabla documental sola no frena prompts "haz que funcione")</text>
+
+  <!-- Layer 1 -->
+  <rect x="44" y="650" width="388" height="136" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8" />
+  <text x="64" y="678" font-size="14" font-weight="700" fill="#92400e">CAPA 1 — Guía Contextual (Blanda)</text>
+  <text x="64" y="702" font-size="12" font-weight="700" fill="#0f172a">AGENTS.md (Sección 6) + .cursorrules</text>
+  <text x="64" y="724" font-size="11.5" fill="#475569">Indica a cualquier LLM qué carpetas son de</text>
+  <text x="64" y="741" font-size="11.5" fill="#475569">solo lectura, qué contratos usar y prohíbe</text>
+  <text x="64" y="758" font-size="11.5" fill="#475569">escribir directo en tablas de otro bloque.</text>
+  <text x="64" y="776" font-size="10.5" font-weight="700" fill="#b45309">Previene ~70 % de desvíos antes de codear</text>
+
+  <!-- Layer 2 -->
+  <rect x="466" y="650" width="388" height="136" rx="10" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8" />
+  <text x="486" y="678" font-size="14" font-weight="700" fill="#1e40af">CAPA 2 — Propiedad Git (Organizativa)</text>
+  <text x="486" y="702" font-size="12" font-weight="700" fill="#0f172a">.github/CODEOWNERS + Branch Protection</text>
+  <text x="486" y="724" font-size="11.5" fill="#475569">Impide mergear a main cualquier PR que toque</text>
+  <text x="486" y="741" font-size="11.5" fill="#475569">el bloque de otro dev, migraciones o Núcleo</text>
+  <text x="486" y="758" font-size="11.5" fill="#475569">sin aprobación explícita del dueño.</text>
+  <text x="486" y="776" font-size="10.5" font-weight="700" fill="#1d4ed8">Elimina cambios silenciosos en código ajeno</text>
+
+  <!-- Layer 3 -->
+  <rect x="888" y="650" width="388" height="136" rx="10" fill="#f0fdfa" stroke="#0f766e" stroke-width="2" />
+  <text x="908" y="678" font-size="14" font-weight="700" fill="#134e4a">CAPA 3 — Freno Automático CI (Dura)</text>
+  <text x="908" y="702" font-size="12" font-weight="700" fill="#0f172a">Deptrac (baseline) + Pint + 7 Tests PHPUnit</text>
+  <text x="908" y="724" font-size="11.5" fill="#475569">Rechaza el build si aparece 1 sola nueva</text>
+  <text x="908" y="741" font-size="11.5" fill="#475569">dependencia ilegal o si falla HumoRutas,</text>
+  <text x="908" y="758" font-size="11.5" fill="#475569">Tenant, IVA, Kardex CPP, POS o CicloOperativo.</text>
+  <text x="908" y="776" font-size="10.5" font-weight="700" fill="#0f766e">Barrera ineludible ante prompts rápidos</text>
+</svg>
