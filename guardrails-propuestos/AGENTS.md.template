@@ -23,10 +23,12 @@ El código de **Negocio360** está particionado en **1 Núcleo Protegido + 3 Blo
 2. **Asientos Contables (`asientos_contables`):**
    - **Prohibido** crear o modificar `App\Models\Contabilidad\AsientoContable` directamente fuera de `App\Services\Contabilidad\`.
    - Usar siempre `App\Services\Contabilidad\ContabilizadorDocumentos`.
-3. **Movimientos de Fondos (`transacciones_fondos` — Hotspot #1 en refactor):**
-   - No agregar nuevos `TransaccionFondos::create(...)` fuera de `App\Services\Finanzas\`. Toda nueva integración debe centralizarse en el servicio de Tesorería/Fondos (`TransaccionFondosService`).
-4. **Contactos y Maestros (`contactos`, `monedas`, `cuentas_fondos`):**
-   - No crear ni editar `Contacto` directamente desde controladores de `Ventas/` o `Rrhh/`: usar `App\Services\Comercial\ContactoService`.
+3. **Movimientos de Fondos y Saldos (`transacciones_fondos` + `cuentas_fondos.saldo_actual` — Hotspot Gemelo #1):**
+   - No agregar nuevos `TransaccionFondos::create(...)` ni mutaciones directas de `CuentaFondos.saldo_actual` fuera de `App\Services\Finanzas\`. Toda nueva integración debe pasar por el servicio único de Tesorería (`TransaccionFondosService`).
+4. **Hook oculto en `Venta` (`Venta::booted()`, D-187):**
+   - **Prohibido** usar actualizaciones masivas `Venta::where(...)->update(['saldo_pendiente' => ...])`: saltan el evento `static::saved` y dejan `venta_cuotas` desincronizadas. Actualizar siempre sobre la instancia Eloquent (`$venta->update(...)` / `$venta->save()`).
+5. **Contactos y Maestros (`contactos`, `monedas`, `cuentas_fondos`):**
+   - No crear ni editar `Contacto` (ni mutar `saldo_deuda` directamente) desde controladores ajenos: canalizar por `App\Services\Comercial\ContactoService`.
 5. **Numeración e IVA:**
    - Usar siempre `App\Services\Numeracion\NumeradorDocumentoService`, `App\Services\Impuestos\CalculadoraIva` y `App\Support\Dinero` (bcmath, nunca `float`).
 6. **Sin escrituras cruzadas oportunistas:**

@@ -27,7 +27,7 @@ Todos los gráficos y diagramas de esta galería fueron generados de forma repro
 ## 3. Matriz CRUD Verificada y Hotspots Multi-Escritor (`html`)
 
 - **Fuente:** `datos/negocio360-matriz-crud-hotspots` · **Archivos:** [PNG](./diagramas/negocio360-matriz-crud-hotspots.png) · [SVG](./diagramas/negocio360-matriz-crud-hotspots.svg)
-- **Qué muestra:** Contrasta los 2 modelos encapsulados ejemplares (`MovimientoStock` = 1 escritor, `AsientoContable` = 2 en Contabilidad) frente al **Hotspot #1 (`TransaccionFondos` = 17 escritores en 6 dominios)** y los otros modelos con escrituras cruzadas (`Venta`, `Contacto`, `ProductoCostoHistorico`, `RegistroAsistencia`, `CuentaFondos`, `CentroProduccion`, `Canje`).
+- **Qué muestra:** Contrasta los 2 modelos encapsulados ejemplares (`MovimientoStock` = 1 escritor, `AsientoContable` = 1 escritor) frente al **Hotspot Gemelo #1 (`TransaccionFondos` = 17 escritores en 6 dominios y `CuentaFondos` = 17 escritores en 7 dominios)** y los otros modelos con escrituras cruzadas (`Contacto` 12, `Venta` 8 + hook D-187, `ProductoCostoHistorico` 3, `RegistroAsistencia` 3, `CentroProduccion` 2, `Canje` 2).
 
 ![Matriz CRUD Verificada y Hotspots Multi-Escritor](./diagramas/negocio360-matriz-crud-hotspots.png)
 
@@ -45,7 +45,7 @@ Todos los gráficos y diagramas de esta galería fueron generados de forma repro
 ## 5. Radiografía Cuantitativa del Menú Actual vs. Menú v2 (`html`)
 
 - **Fuente:** `presentaciones/negocio360-radiografia-menu-ux` · **Archivos:** [PNG](./diagramas/negocio360-radiografia-menu-ux.png) · [SVG](./diagramas/negocio360-radiografia-menu-ux.svg)
-- **Qué muestra:** Diagnóstico exacto de `config/menu.php` (**207 de 272 opciones siempre visibles** sin `capacidad:*`, incluyendo 27/27 en RRHH y 56/67 en Configuración) frente a la distribución del Menú v2 (**57** Core PyME Día 1, **130** Packs Verticales en `Tienda+`, **43** Panel Config Admin, **21** Centro de Reportes, **11** Alias ocultos, **10** Contabilidad por rol y **5** Sub-pestañas).
+- **Qué muestra:** Diagnóstico exacto de `config/menu.php` (**207 de 272 opciones siempre visibles** sin `capacidad:*` + **65 mostradas con candado** en `menu-principal.blade.php`) frente a la distribución del Menú v2 (**31** Core PyME Día 1 N1 con 0 `parcial`, **26** Operación Secundaria N2, **130** Packs Verticales ocultos sin candados en `Tienda+`, **43** Panel Config Admin, **21** Centro de Reportes, **11** Alias ocultos, **10** Contabilidad por rol y **5** Sub-pestañas).
 
 ![Radiografía Cuantitativa del Menú Actual vs Menú v2](./diagramas/negocio360-radiografia-menu-ux.png)
 

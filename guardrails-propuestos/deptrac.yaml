@@ -3,13 +3,10 @@
 # Instalación en /Users/user02/Desktop/negocio360:
 #   composer require --dev deptrac/deptrac
 #
-# Ejecución (en local o CI):
-#   vendor/bin/deptrac analyse --config-file=deptrac.yaml
-#
-# Estrategia recomendada (adopción gradual sin frenar al equipo el Día 1):
-#   1. Generar baseline de violaciones existentes (deuda actual documentada en 03-matriz-crud-aislamiento.md):
+# Estrategia recomendada (adopción gradual con baseline):
+#   1. Congelar violaciones preexistentes (deuda documentada en 03-matriz-crud-aislamiento.md):
 #      vendor/bin/deptrac analyse --config-file=deptrac.yaml --formatter=baseline --output=deptrac-baseline.yaml
-#   2. Activar en CI con baseline: cualquier NUEVA violación introducida por un dev o su IA rompe el build.
+#   2. Activar en CI con baseline: cualquier NUEVA dependencia ilegal rompe el build automáticamente.
 
 deptrac:
   paths:
@@ -47,7 +44,12 @@ deptrac:
         - type: className
           value: ^App\\Services\\Comercial\\ContactoService$
 
-    # --- Modelos críticos que SOLO su dominio dueño puede tocar ---
+    - name: ContratoTesoreria
+      collectors:
+        - type: className
+          value: ^App\\Services\\Finanzas\\(TransaccionFondosService|CajaOperativaService)$
+
+    # --- Modelos críticos que SOLO su dominio dueño puede mutar ---
     - name: ModeloMovimientoStock
       collectors:
         - type: className
@@ -58,10 +60,10 @@ deptrac:
         - type: className
           value: ^App\\Models\\Contabilidad\\AsientoContable$
 
-    - name: ModeloTransaccionFondos
+    - name: ModeloFondosCritico
       collectors:
         - type: className
-          value: ^App\\Models\\Finanzas\\TransaccionFondos$
+          value: ^App\\Models\\Finanzas\\(TransaccionFondos|CuentaFondos)$
 
     # --- Los 3 Bloques de Desarrolladores ---
     - name: BloqueDev1_Ventas
@@ -82,33 +84,53 @@ deptrac:
           value: app/(Http/Controllers|Services|Models|Reportes)/(Finanzas|Contabilidad|Rrhh)/.*
 
   ruleset:
-    # Bloque Dev 1 (Ventas): puede leer Núcleo y consumir contratos de Stock/Contabilidad/Comercial,
-    # pero NO debe acoplarse a internos de Producción/Compras/RRHH ni escribir en MovimientoStock/AsientoContable.
+    # Núcleo puede referenciar contratos y relaciones base (controlado con baseline para reducir acoplamiento)
+    Nucleo:
+      - ContratoStock
+      - ContratoContabilidad
+      - ContratoComercial
+      - ContratoTesoreria
+
+    # Modelos críticos: solo pueden depender del Núcleo (traits PerteneceAlTenant / Auditable) y su propio bloque
+    ModeloMovimientoStock:
+      - Nucleo
+      - BloqueDev2_Operaciones
+
+    ModeloAsientoContable:
+      - Nucleo
+      - BloqueDev3_FinanzasContabilidadRrhh
+
+    ModeloFondosCritico:
+      - Nucleo
+      - BloqueDev3_FinanzasContabilidadRrhh
+
+    # Bloque Dev 1 (Ventas): consume contratos, pero NO internos de Operaciones/Stock/RRHH ni modelos protegidos
     BloqueDev1_Ventas:
       - Nucleo
       - ContratoStock
       - ContratoContabilidad
       - ContratoComercial
+      - ContratoTesoreria
 
-    # Bloque Dev 2 (Operaciones/Stock/Compras/Producción): puede mutar MovimientoStock vía su propio dominio,
-    # consumir ContabilizadorDocumentos y Núcleo, pero NO tocar internos de Ventas ni RRHH.
+    # Bloque Dev 2 (Operaciones/Stock/Compras/Producción): dueño de MovimientoStock, consume contratos
     BloqueDev2_Operaciones:
       - Nucleo
       - ContratoStock
       - ContratoContabilidad
       - ContratoComercial
+      - ContratoTesoreria
       - ModeloMovimientoStock
 
-    # Bloque Dev 3 (Finanzas/Contabilidad/RRHH): dueño de AsientoContable y TransaccionFondos.
-    # Puede leer Núcleo y contratos, pero NO debe escribir directo sobre modelos de Ventas o Producción.
+    # Bloque Dev 3 (Finanzas/Contabilidad/RRHH): dueño de AsientoContable y TransaccionFondos/CuentaFondos
     BloqueDev3_FinanzasContabilidadRrhh:
       - Nucleo
       - ContratoContabilidad
       - ContratoComercial
+      - ContratoTesoreria
       - ModeloAsientoContable
-      - ModeloTransaccionFondos
+      - ModeloFondosCritico
 
-    # Contratos y Núcleo
+    # Contratos públicos
     ContratoStock:
       - Nucleo
       - ModeloMovimientoStock
@@ -124,3 +146,8 @@ deptrac:
     ContratoComercial:
       - Nucleo
       - BloqueDev2_Operaciones
+
+    ContratoTesoreria:
+      - Nucleo
+      - ModeloFondosCritico
+      - BloqueDev3_FinanzasContabilidadRrhh
