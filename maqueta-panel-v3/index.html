@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inicio · Negocio360 (Maqueta UX V3 — 277 Rutas)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Barra de simulación: compara PyME vs Mediana Empresa (277 rutas) -->
+  <aside class="sim-bar" aria-label="Simulador de escala empresarial y roles">
+    <div class="sim-group">
+      <span class="sim-label">Escala:</span>
+      <button type="button" class="sim-pill is-active" data-preset="pyme">PyME (Core)</button>
+      <button type="button" class="sim-pill" data-preset="gastro">PyME Gastronomía</button>
+      <button type="button" class="sim-pill is-enterprise" data-preset="mediana">Mediana Empresa (277 rutas)</button>
+    </div>
+
+    <div class="sim-group">
+      <span class="sim-label">Rol:</span>
+      <button type="button" class="sim-pill is-active" data-role="dueno">Dueño</button>
+      <button type="button" class="sim-pill" data-role="cajero">Cajero</button>
+      <button type="button" class="sim-pill" data-role="vendedor">Vendedor</button>
+      <button type="button" class="sim-pill" data-role="deposito">Depósito</button>
+      <button type="button" class="sim-pill" data-role="contador">Contador</button>
+      <button type="button" class="sim-pill" data-role="rrhh">RRHH</button>
+    </div>
+
+    <div class="sim-group">
+      <button type="button" class="sim-pill is-active" data-viewport="desktop">Escritorio</button>
+      <button type="button" class="sim-pill" data-viewport="mobile">Móvil 390px</button>
+      <span class="sim-metric" id="sim-metric">7 espacios · 187/277 rutas · 0 candados</span>
+    </div>
+  </aside>
+
+  <!-- Shell V3: Sidebar Lateral Colapsable + Workspace -->
+  <div class="app-shell" id="app-shell">
+
+    <aside class="n360-sidebar" aria-label="Navegación principal de módulos">
+      <div class="sb-top">
+        <div class="sb-brand-row">
+          <div class="sb-brand">
+            <span class="sb-logo">N360</span>
+            <span class="sb-brand-text">Negocio360</span>
+          </div>
+          <button type="button" class="sb-collapse-btn" data-collapse-sb title="Colapsar / expandir barra lateral (Cmd+B)" aria-label="Colapsar menú lateral">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5v-11ZM6 2v12h7.5a.5.5 0 0 0 .5-.5v-11a.5.5 0 0 0-.5-.5H6Z"/></svg>
+          </button>
+        </div>
+
+        <select class="sb-context-select" id="sb-context-select" aria-label="Seleccionar empresa y sucursal">
+          <option value="Negocio360 Retail · Casa Matriz">Negocio360 Retail · Casa Matriz</option>
+          <option value="Negocio360 Retail · Sucursal Villa Morra">Negocio360 Retail · Villa Morra</option>
+          <option value="Negocio360 Retail · Depósito Luque">Negocio360 Retail · Depósito Luque</option>
+          <option value="Empresa REV-CONT · Matriz">Empresa REV-CONT · Matriz</option>
+        </select>
+
+        <button type="button" class="sb-pos-btn" id="sb-pos-btn" data-open-route="/pos" title="Abrir terminal Punto de venta (/pos)">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5ZM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+          <span class="sb-pos-text">Punto de venta</span>
+        </button>
+      </div>
+
+      <nav class="sb-scroll" id="sb-scroll"></nav>
+      <div class="sb-foot" id="sb-foot"></div>
+    </aside>
+
+    <!-- Columna Principal -->
+    <div class="n360-workspace-col">
+      <header class="n360-topbar">
+        <div class="tb-breadcrumb" id="tb-breadcrumb">Inicio</div>
+
+        <button type="button" class="tb-search" data-open-cmd aria-label="Buscar en las 277 pantallas de Negocio360">
+          <span>Buscar en las 277 pantallas, rutas o módulos...</span>
+          <span class="kbd-tag">⌘ K</span>
+        </button>
+
+        <div class="tb-actions">
+          <button type="button" class="tb-icon-btn" data-open-route="/notificaciones" title="Notificaciones (0 nuevas)" aria-label="Notificaciones">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2ZM8 1.918l-.797.161A4.002 4.002 0 0 0 4 6c0 .628-.134 2.197-.459 3.742-.16.767-.376 1.566-.663 2.258h10.244c-.287-.692-.502-1.49-.663-2.258C12.134 8.197 12 6.628 12 6a4.002 4.002 0 0 0-3.203-3.92L8 1.917Z"/></svg>
+          </button>
+          <button type="button" class="tb-user-pill" data-open-route="/seguridad/dos-pasos" title="Cuenta y seguridad (2FA)">
+            <span class="tb-avatar" id="tb-avatar">AD</span>
+            <span class="tb-user-name" id="tb-user-name">Administrador Demo</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="n360-content" id="n360-content"></main>
+
+      <!-- Barra inferior fija móvil (390px) -->
+      <nav class="mobile-bottom-bar" aria-label="Navegación móvil rápida">
+        <button type="button" class="mobile-tab is-active" data-ws="inicio"><span>Inicio</span></button>
+        <button type="button" class="mobile-tab" data-open-route="/pos"><span>POS</span></button>
+        <button type="button" class="mobile-tab" data-ws="stock"><span>Stock</span></button>
+        <button type="button" class="mobile-tab" data-open-cmd><span>Buscar 277</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Paleta global Cmd+K sobre las 277 rutas reales -->
+  <dialog class="cmd-dialog" id="cmd-dialog" aria-label="Buscador global de las 277 pantallas">
+    <div class="cmd-head">
+      <input type="search" class="cmd-input" id="cmd-input" placeholder="Buscar por nombre, ruta (/hechauka, /pos, /rrhh) o submódulo..." />
+      <button type="button" class="btn btn-outline" id="cmd-close" style="padding:4px 9px;font-size:11.5px;">Esc</button>
+    </div>
+    <div class="cmd-results" id="cmd-results"></div>
+    <div class="cmd-foot">
+      <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+        <input type="checkbox" id="cmd-all-277" checked />
+        Buscar en todas las 277 rutas (incl. packs inactivos)
+      </label>
+      <span id="cmd-count">277 rutas</span>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./catalog-data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
