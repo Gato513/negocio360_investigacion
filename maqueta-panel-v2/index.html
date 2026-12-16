@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Inicio · Negocio360 (Maqueta UX v2)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- Barra de simulación interactiva (solo para evaluar la maqueta con el equipo) -->
+  <aside class="sim-bar" aria-label="Controles de simulación de la maqueta UX v2">
+    <div class="sim-group">
+      <span class="sim-label">Rol RBAC:</span>
+      <button type="button" class="sim-pill is-active" data-role="dueno">Dueño / Admin</button>
+      <button type="button" class="sim-pill" data-role="cajero">Cajero</button>
+      <button type="button" class="sim-pill" data-role="vendedor">Vendedor</button>
+      <button type="button" class="sim-pill" data-role="deposito">Depósito</button>
+      <button type="button" class="sim-pill" data-role="contador">Contador</button>
+    </div>
+
+    <div class="sim-group">
+      <span class="sim-label">Packs Tienda+ (ocultos si apagados):</span>
+      <button type="button" class="sim-pill is-pack" data-pack="gastronomia">+ Gastronomía</button>
+      <button type="button" class="sim-pill is-pack" data-pack="taller">+ Taller</button>
+      <button type="button" class="sim-pill is-pack" data-pack="servicios">+ Servicios</button>
+      <button type="button" class="sim-pill is-pack" data-pack="rrhh">+ RRHH</button>
+    </div>
+
+    <div class="sim-group">
+      <span class="sim-label">Vista:</span>
+      <button type="button" class="sim-pill is-active" data-viewport="desktop">Escritorio</button>
+      <button type="button" class="sim-pill" data-viewport="mobile">Móvil 390px</button>
+    </div>
+
+    <div class="sim-metrics">
+      <span class="sim-badge sim-badge--muted">Antes: 207 + 65 candados</span>
+      <span class="sim-badge" id="sim-active-metric">31 accesos N1 · 0 candados · 0 parcial</span>
+    </div>
+  </aside>
+
+  <!-- Escenario de la aplicación Negocio360 -->
+  <div class="app-stage" id="app-stage">
+
+    <!-- Nueva Barra Superior v2 (1 sola fila limpia a 1127px+) -->
+    <header class="n360-header">
+      <a href="#/" class="n360-brand" data-demo-route="/">
+        <span class="n360-brand-mark">N360</span>
+        <span>
+          Negocio360
+          <span class="n360-brand-sub">Negocio360 Retail</span>
+        </span>
+      </a>
+
+      <nav class="n360-nav" id="n360-nav" aria-label="Módulos principales"></nav>
+
+      <div class="n360-utils">
+        <button type="button" class="cmd-trigger" data-open-cmd aria-label="Buscar en Negocio360" title="Buscar en Negocio360 (Cmd+K)">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85ZM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z"/></svg>
+          <span class="cmd-text">Buscar</span>
+          <span class="kbd-tag">⌘ K</span>
+        </button>
+
+        <!-- Selector contextual de sucursal (nueva mejora UX) -->
+        <div class="nav-item">
+          <button type="button" class="branch-btn" title="Cambiar sucursal predeterminada">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10Zm0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
+            <span id="branch-label">Casa Matriz</span>
+          </button>
+          <div class="nav-dropdown nav-dropdown--right" role="menu">
+            <div class="dd-section-title">Sucursal activa (contexto rápido)</div>
+            <button type="button" class="dd-link" style="width:100%;border:0;background:transparent;text-align:left;" data-branch="Casa Matriz · Asunción">
+              <span>Casa Matriz · Asunción</span><span class="dd-route">Principal</span>
+            </button>
+            <button type="button" class="dd-link" style="width:100%;border:0;background:transparent;text-align:left;" data-branch="Sucursal Villa Morra">
+              <span>Sucursal Villa Morra</span><span class="dd-route">Suc. 02</span>
+            </button>
+            <button type="button" class="dd-link" style="width:100%;border:0;background:transparent;text-align:left;" data-branch="Depósito Central Luque">
+              <span>Depósito Central Luque</span><span class="dd-route">Logística</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tienda Negocio360+ -->
+        <button type="button" class="icon-btn" id="tienda-btn" data-demo-route="/tienda" title="Tienda Negocio360+ (Activar packs verticales)">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.37 2.37 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976l2.61-3.045ZM1.5 10.225V14a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-3.775a3.37 3.37 0 0 1-1.5.35 3.37 3.37 0 0 1-2-.655 3.37 3.37 0 0 1-2 .655 3.37 3.37 0 0 1-2-.655 3.37 3.37 0 0 1-2 .655 3.37 3.37 0 0 1-1.5-.35Z"/></svg>
+        </button>
+
+        <!-- Configuración movida a engranaje a la derecha (4 bloques N3 limpios) -->
+        <div class="nav-item" id="config-nav-item">
+          <button type="button" class="icon-btn" title="Configuración (Panel Admin N3)" aria-label="Configuración">
+            <svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492ZM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0Z"/><path d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319Z"/></svg>
+          </button>
+          <div class="nav-dropdown nav-dropdown--right" style="min-width: 440px;" role="menu">
+            <div class="dd-section-title">Configuración del Sistema (Panel Admin N3 · Fuera de la barra operativa)</div>
+            <div class="dd-config-grid">
+              <div class="dd-config-card">
+                <h4>Empresa y Roles</h4>
+                <a href="#/empresas" data-demo-route="/empresas">Empresas</a>
+                <a href="#/sucursales" data-demo-route="/sucursales">Sucursales</a>
+                <a href="#/usuarios" data-demo-route="/usuarios">Usuarios</a>
+                <a href="#/tipos-usuario" data-demo-route="/tipos-usuario">Tipos de Usuarios y Permisos</a>
+              </div>
+              <div class="dd-config-card">
+                <h4>Fiscal y Tesorería</h4>
+                <a href="#/timbrados" data-demo-route="/timbrados">Timbrados</a>
+                <a href="#/impuestos" data-demo-route="/impuestos">Impuestos (IVA)</a>
+                <a href="#/monedas" data-demo-route="/monedas">Monedas y Billetes</a>
+                <a href="#/centros-costos" data-demo-route="/centros-costos">Centros de Costos</a>
+              </div>
+              <div class="dd-config-card">
+                <h4>Operación Comercial</h4>
+                <a href="#/puntos-venta" data-demo-route="/puntos-venta">Puntos de Venta</a>
+                <a href="#/almacenes" data-demo-route="/almacenes">Almacenes</a>
+                <a href="#/formas-pago" data-demo-route="/formas-pago">Formas y Términos de Pago</a>
+                <a href="#/plantillas-comprobantes" data-demo-route="/plantillas-comprobantes">Plantillas de Impresión</a>
+              </div>
+              <div class="dd-config-card">
+                <h4>Sistema e IT</h4>
+                <a href="#/asistente-inicial" data-demo-route="/asistente-inicial">Asistente Inicial (Rubro)</a>
+                <a href="#/respaldos" data-demo-route="/respaldos">Backups de Base de Datos</a>
+                <a href="#/redes-acceso" data-demo-route="/redes-acceso">Redes de Acceso (IP)</a>
+                <a href="#/reportes-email" data-demo-route="/reportes-email">Reportes vía E-Mail</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cuenta de usuario -->
+        <div class="nav-item">
+          <button type="button" class="avatar-btn" aria-label="Menú de cuenta">
+            <span class="avatar-circle" id="avatar-initials">AD</span>
+            <span class="avatar-name" id="avatar-name">Administrador</span>
+          </button>
+          <div class="nav-dropdown nav-dropdown--right" role="menu">
+            <div class="dd-section-title">Cambiar empresa (Multi-tenant)</div>
+            <a href="#/empresa-retail" class="dd-link" data-demo-route="/empresa/cambiar"><span>Negocio360 Retail</span><span class="dd-route">Activa</span></a>
+            <a href="#/empresa-prueba" class="dd-link" data-demo-route="/empresa/cambiar"><span>Empresa REV-CONT</span><span class="dd-route">Cambiar</span></a>
+            <hr class="dd-divider" />
+            <a href="#/asistente-voz" class="dd-link" data-demo-route="/asistente-voz"><span>Asistente de voz</span><span class="dd-route">/asistente-voz</span></a>
+            <a href="#/seguridad/dos-pasos" class="dd-link" data-demo-route="/seguridad/dos-pasos"><span>Verificación en dos pasos</span><span class="dd-route">2FA</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Panel Principal (/) -->
+    <main class="n360-main">
+      <!-- Cabecera compacta -->
+      <section class="pantalla-cabecera">
+        <div>
+          <h1 class="pantalla-titulo" id="dash-greeting">Buenas tardes, Administrador</h1>
+          <p class="pantalla-subtitulo">
+            <span>Miércoles 16 de diciembre de 2026</span>
+            <span class="context-chip" id="dash-context">Negocio360 Retail · Casa Matriz · Perfil: Dueño / Administrador</span>
+          </p>
+        </div>
+        <div class="pantalla-acciones">
+          <button type="button" class="btn btn-outline" data-demo-route="/asistente-voz">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0V3Z"/><path d="M3.5 6.5A.5.5 0 0 1 4 7v1a4 4 0 0 0 8 0V7a.5.5 0 0 1 1 0v1a5 5 0 0 1-4.5 4.975V15h3a.5.5 0 0 1 0 1h-7a.5.5 0 0 1 0-1h3v-2.025A5 5 0 0 1 3 8V7a.5.5 0 0 1 .5-.5Z"/></svg>
+            Abrir asistente
+          </button>
+          <button type="button" class="btn btn-primary" data-demo-route="/analisis-inteligente">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 0h1v15h15v1H0V0Zm14.817 3.113a.5.5 0 0 1 .07.704l-4.5 5.5a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61 4.15-5.073a.5.5 0 0 1 .704-.07Z"/></svg>
+            Análisis Inteligente
+          </button>
+        </div>
+      </section>
+
+      <!-- 1. Pendientes de hoy (prioridad visual arriba) -->
+      <div class="sec-head">
+        <h2 class="sec-title">Pendientes de hoy</h2>
+        <span class="sec-note">Filtrados por rol y rubro activo</span>
+      </div>
+      <section class="pendientes-grid" id="pendientes-grid"></section>
+
+      <!-- 2. Indicadores clave -->
+      <div id="kpi-section">
+        <div class="sec-head">
+          <h2 class="sec-title">Indicadores de negocio</h2>
+          <span class="sec-note">Moneda base: Guaraníes (PYG)</span>
+        </div>
+        <section class="kpi-grid">
+          <article class="kpi-card">
+            <div class="kpi-label">Ventas de hoy</div>
+            <div class="kpi-value">Gs. 4.850.000</div>
+            <div class="kpi-meta">14 comprobantes · mes: Gs. 68.420.000</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Cuentas a cobrar</div>
+            <div class="kpi-value">Gs. 12.300.000</div>
+            <div class="kpi-meta">Saldo pendiente de ventas a crédito</div>
+          </article>
+          <article class="kpi-card kpi-card--highlight">
+            <div class="kpi-label">Saldo en cuentas</div>
+            <div class="kpi-value">Gs. 26.590.000</div>
+            <div class="kpi-meta">Cajas y cuentas bancarias activas</div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-label">Valor del inventario</div>
+            <div class="kpi-value">Gs. 94.180.000</div>
+            <div class="kpi-meta">A costo promedio ponderado (CPP)</div>
+          </article>
+        </section>
+      </div>
+
+      <!-- 3. Accesos principales del rol -->
+      <div class="sec-head">
+        <h2 class="sec-title">Accesos principales</h2>
+        <span class="sec-note">Sin duplicados ni verticales inactivos · Pulsa ⌘ K para saltar a cualquiera de las 277 rutas</span>
+      </div>
+      <section class="apps-grid" id="apps-grid"></section>
+
+      <!-- 4. Descubrimiento limpio de Tienda+ (reemplaza los 130 candados en la barra) -->
+      <section class="upsell-strip" id="upsell-strip">
+        <div>
+          <strong>¿Tu negocio creció o trabaja un rubro específico?</strong>
+          <p id="upsell-text">Tienes 4 packs verticales ocultos sin candados. Actívalos solo si tu rubro los necesita.</p>
+        </div>
+        <button type="button" class="btn btn-outline" data-demo-route="/tienda">Explorar Tienda Negocio360+</button>
+      </section>
+    </main>
+
+    <!-- Barra inferior fija móvil (390px) -->
+    <nav class="mobile-bottom-bar" aria-label="Navegación móvil rápida">
+      <button type="button" class="mobile-tab is-active" data-demo-route="/">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button type="button" class="mobile-tab" data-demo-route="/pos">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5ZM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+        <span>Vender</span>
+      </button>
+      <button type="button" class="mobile-tab" data-demo-route="/stock/inventario">
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8.186 1.113a.5.5 0 0 0-.372 0L1.846 3.5 8 5.961 14.154 3.5 8.186 1.113ZM15 4.239l-6.5 2.6v7.922l6.5-2.6V4.24ZM7.5 14.762V6.838L1 4.239v7.923l6.5 2.6Z"/></svg>
+        <span>Stock</span>
+      </button>
+      <button type="button" class="mobile-tab" data-open-cmd>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85ZM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z"/></svg>
+        <span>Buscar</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Paleta global Cmd+K (<dialog> nativo) -->
+  <dialog class="cmd-dialog" id="cmd-dialog" aria-label="Paleta de búsqueda global">
+    <div class="cmd-head">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="#536974" aria-hidden="true"><path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85ZM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0Z"/></svg>
+      <input type="search" class="cmd-input" id="cmd-input" placeholder="Buscar pantalla, ruta o acción (ej. timbrados, hechauka, inventario)..." />
+      <button type="button" class="btn btn-outline" id="cmd-close" style="padding: 4px 9px; font-size: 11.5px;">Esc</button>
+    </div>
+    <div class="cmd-results" id="cmd-results"></div>
+    <div class="cmd-foot">
+      <span>Todas las 277 rutas siguen accesibles por URL y buscador</span>
+      <span>Sin candados en la barra diaria</span>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
