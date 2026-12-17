@@ -165,9 +165,82 @@
   const icon = (name) => `<i class="bi bi-${name}" aria-hidden="true"></i>`;
   const AREA_ICON = {
     ventas: 'receipt', catalogo: 'tags', compras: 'cart3', stock: 'box-seam',
-    finanzas: 'bank', contabilidad: 'journal-text', produccion: 'diagram-3',
-    rrhh: 'people', configuracion: 'gear', tienda: 'bag',
+    finanzas: 'bank', contabilidad: 'journal-text', gastronomia: 'cup-hot',
+    produccion: 'diagram-3', servicios: 'wrench-adjustable', proyectos_crm: 'kanban',
+    comercial_avz: 'bag-check', creditos: 'cash-stack', rrhh: 'people',
+    turismo: 'airplane', configuracion: 'gear', herramientas: 'stars', tienda: 'bag',
   };
+  const AREA_TONE = {
+    catalogo: 'verde', ventas: 'verde', compras: 'ambar', stock: 'ambar',
+    finanzas: 'cian', contabilidad: 'cian', gastronomia: 'ambar', produccion: 'cian',
+    servicios: 'cian', proyectos_crm: 'violeta', comercial_avz: 'violeta',
+    creditos: 'verde', rrhh: 'violeta', turismo: 'cian', configuracion: '', herramientas: 'verde',
+  };
+  const AREA_DESC = {
+    catalogo: 'Productos, precios, listas, clientes, proveedores y promociones.',
+    ventas: 'Facturación con timbrado, pedidos, presupuestos, caja POS y comisiones.',
+    compras: 'Órdenes a proveedores, facturas de compra, gastos e importaciones.',
+    stock: 'Recepciones, existencias por depósito, costo promedio y transferencias.',
+    finanzas: 'Cuentas a cobrar, pagos a proveedores, cajas, bancos y flujo de fondos.',
+    contabilidad: 'Libros IVA, Hechauka SET/DNIT, asientos contables y balances.',
+    gastronomia: 'Salón, mesas, carta QR, comandas de cocina y pedidos listos.',
+    produccion: 'Órdenes de manufactura, consola de taller y consumo de insumos.',
+    servicios: 'Órdenes técnicas, agenda de técnicos, guías y asistencia en campo.',
+    proyectos_crm: 'Proyectos, tableros Kanban, campañas y atención por WhatsApp.',
+    comercial_avz: 'Planes recurrentes, contratos de alquiler, e-commerce y EDI.',
+    creditos: 'Solicitudes de crédito, préstamos, intereses y garantías.',
+    rrhh: 'Legajos, asistencia, reloj marcador, liquidación de salarios y MTESS.',
+    turismo: 'Control fiscal diferenciado de inventario y movimientos de turismo.',
+    configuracion: 'Empresa, sucursales, usuarios, permisos, timbrados e impresión.',
+    herramientas: 'Asistente inteligente, análisis del negocio y Tienda Negocio360+.',
+  };
+  const SCREEN_META = {
+    '/ventas': ['receipt-cutoff', 'Consultá comprobantes emitidos, saldos y estado de cobro.'],
+    '/ventas/crear': ['file-earmark-plus', 'Emití una factura contado o crédito con timbrado vigente.'],
+    '/ventas/facturacion-lote': ['files', 'Generá múltiples comprobantes en una sola operación.'],
+    '/notas-credito-ventas': ['arrow-return-left', 'Registrá devoluciones o anulaciones parciales de ventas.'],
+    '/notas-debito-ventas': ['plus-slash-minus', 'Aplicá cargos adicionales sobre facturas emitidas.'],
+    '/canjes-ventas': ['arrow-left-right', 'Gestioná cambios de mercadería vinculados a comprobantes.'],
+    '/autorizaciones-pago': ['shield-check', 'Controlá aprobaciones de medios y límites de pago.'],
+    '/pedidos': ['clipboard-check', 'Seguimiento de pedidos confirmados listos para facturar o entregar.'],
+    '/pedidos/crear': ['clipboard-plus', 'Cargá un nuevo pedido comercial para despacho o facturación.'],
+    '/presupuestos': ['file-text', 'Cotizaciones enviadas a clientes y estado de vigencia.'],
+    '/presupuestos/crear': ['file-earmark-text', 'Armá una cotización con precios, descuentos y validez.'],
+    '/pos': ['shop-window', 'Mostrador táctil para cobrar tickets, abrir y cerrar turnos.'],
+    '/caja/jornadas/seleccionar': ['clock-history', 'Turnos abiertos, arqueos multimoneda y cierres diarios.'],
+    '/ordenes-compra': ['cart-check', 'Órdenes enviadas a proveedores y estado de recepción.'],
+    '/compras/crear': ['cart-plus', 'Cargá facturas de compra y gastos deducibles de proveedores.'],
+    '/stock/recepciones-pendientes': ['box-arrow-in-down', 'Ingresá mercadería recibida contra órdenes de compra.'],
+    '/stock/inventario': ['boxes', 'Existencias por depósito, mínimos y valuación a costo promedio.'],
+    '/stock/transferencias': ['truck', 'Mové stock entre casa matriz, sucursales y depósitos.'],
+    '/finanzas/cuentas-cobrar': ['cash-coin', 'Seguimiento de saldos de clientes y facturas vencidas.'],
+    '/cobros/crear': ['wallet2', 'Imputá cobros totales o parciales a facturas pendientes.'],
+    '/finanzas/cuentas-pagar': ['credit-card', 'Facturas de proveedores, diferencias y vencimientos de pago.'],
+    '/pagos/crear': ['send-check', 'Registrá pagos a proveedores desde caja o banco.'],
+    '/finanzas/estados-financieros': ['graph-up-arrow', 'Resumen ejecutivo de ingresos, egresos y resultados.'],
+    '/finanzas/flujo-mensual': ['bar-chart-line', 'Proyección y seguimiento mensual de entradas y salidas.'],
+    '/productos': ['tag', 'Alta y edición de artículos, códigos de barras y precios.'],
+    '/contactos': ['person-vcard', 'Base unificada de clientes, proveedores y datos fiscales RUC.'],
+    '/contabilidad/libro-ventas': ['journal-check', 'Registro fiscal de ventas gravadas 10 %, 5 % y exentas.'],
+    '/contabilidad/libro-compras': ['journal-bookmark', 'Registro fiscal de compras y créditos de IVA.'],
+    '/contabilidad/liquidacion-iva': ['calculator', 'Cálculo mensual del débito, crédito y saldo de IVA.'],
+    '/rrhh/empleados': ['person-badge', 'Legajos de colaboradores, cargos, sucursales y altas IPS.'],
+    '/rrhh/salarios': ['cash-stack', 'Liquidación mensual de sueldos, descuentos y aguinaldo.'],
+    '/asistente-voz': ['mic', 'Consultas rápidas por voz o texto sobre la operación diaria.'],
+    '/analisis-inteligente': ['bar-chart-steps', 'Indicadores inteligentes, tendencias y alertas del negocio.'],
+    '/tienda': ['bag-plus', 'Activá o desactivá rubros y capacidades adicionales de tu empresa.'],
+  };
+  function screenMeta(d) {
+    if (SCREEN_META[d.id]) return SCREEN_META[d.id];
+    const lbl = d.label.toLowerCase();
+    const secObj = NAV.AREA[d.area]?.sections.find((s) => s.slug === d.section);
+    const secName = secObj ? secObj.label.toLowerCase() : NAV.AREA[d.area]?.label.toLowerCase() || '';
+    if (d.level === 'N3') return ['sliders', `Configuración y parámetros de ${secName}.`];
+    if (/reporte|informe|libro|hechauka|resumen|ranking|estad/.test(lbl)) return ['bar-chart', `Consulta y exportación de ${secName}.`];
+    if (/crear|registrar|nuevo|nueva/.test(lbl)) return ['plus-circle', `Carga rápida dentro de ${secName}.`];
+    if (/plantilla|logo|formato/.test(lbl)) return ['file-earmark-richtext', `Diseño y formato de documentos de ${secName}.`];
+    return [areaIcon(d.area), `Gestión operativa dentro de ${secName}.`];
+  }
   const areaIcon = (id) => AREA_ICON[id] || 'grid';
   const iconTile = (name, tone = '') => `<span class="n360-kpi__icono${tone ? ` n360-tono-${tone}` : ''}">${icon(name)}</span>`;
 
@@ -462,14 +535,25 @@
     const vencido = sum(facturas.filter((f) => fvState(f).code === 'vencida'), (f) => fvState(f).saldo);
     const porPagar = sum(c.fprov.filter((fp) => fp.branch === b), (fp) => { const s = fpState(fp); return s.total - s.paid; });
     const inv = sum(c.productos, (p) => (p.stock[b] || 0) * p.costo);
+    const factMesCount = facturas.filter((f) => f.fecha >= '2026-12-01').length;
+    const vencCount = facturas.filter((f) => fvState(f).code === 'vencida').length;
+    const difCount = c.fprov.filter((fp) => fp.branch === b && fpState(fp).code === 'diferencia').length;
+    const bajoCount = c.productos.filter((p) => (p.stock[b] || 0) < p.minimo).length;
     switch (prefs.role) {
-      case 'dueno': return { list: [['Ventas de diciembre', gs(ventasMes), 'receipt', 'verde'], ['Por cobrar', gs(porCobrar), 'cash-coin', 'ambar'], ['Por pagar a proveedores', gs(porPagar), 'credit-card', 'rojo'], ['Inventario a costo', gs(inv), 'box-seam', 'cian']], foot: '/finanzas/estados-financieros' };
-      case 'cajero': return { list: caja.estado === 'abierta' ? [['Ventas de tu turno', gs(ticketsTotal), 'cash-coin', 'verde'], ['Tickets emitidos', String(caja.tickets.length), 'receipt', 'cian']] : [['Último cierre', caja.ultimoCierre ? `${gs(caja.ultimoCierre.total)} · ${caja.ultimoCierre.tickets} tickets` : 'Sin cierres hoy', 'door-closed', 'cian']] };
-      case 'vendedor': return { list: [['Pedidos por facturar', String(c.pedidos.filter((p) => p.branch === b && p.estado === 'aprobado').length), 'clipboard-check', 'ambar'], ['Facturado en diciembre', gs(sum(facturas.filter((f) => f.fecha >= '2026-12-01'), totalOf)), 'receipt', 'verde']] };
-      case 'deposito': return { list: [['Unidades por recibir', String(sum(c.ordenes.filter((o) => o.branch === b), (o) => ocState(o).pend)), 'truck', 'ambar'], ['Inventario a costo', gs(inv), 'box-seam', 'cian']] };
-      case 'finanzas': return { list: [['Por cobrar', gs(porCobrar), 'cash-coin', 'cian'], ['Vencido', gs(vencido), 'hourglass-split', 'rojo'], ['Por pagar', gs(porPagar), 'credit-card', 'ambar']], foot: '/finanzas/flujo-mensual' };
-      case 'contador': return { list: [['IVA débito estimado', gs(Math.round(ventasMes / 11)), 'journal-minus', 'ambar'], ['IVA crédito estimado', gs(Math.round(sum(c.fprov.filter((fp) => fp.fecha >= '2026-12-01'), (fp) => fp.cant * fp.precio) / 11)), 'journal-plus', 'verde']], foot: '/contabilidad/libro-ventas' };
-      case 'rrhh': return { list: [['Personal activo', '18', 'people', 'cian'], ['Horas extra del mes', '42 h', 'clock-history', 'ambar']] };
+      case 'dueno': return { list: [
+        ['Ventas de diciembre', gs(ventasMes), 'receipt', 'verde', `${factMesCount} ${plural(factMesCount, 'factura', 'facturas')} + caja del turno`],
+        ['Por cobrar', gs(porCobrar), 'cash-coin', 'ambar', vencCount ? `${vencCount} ${plural(vencCount, 'vencida', 'vencidas')} (${gs(vencido)})` : 'Sin facturas vencidas'],
+        ['Por pagar a proveedores', gs(porPagar), 'credit-card', 'rojo', difCount ? `${difCount} con diferencia de recepción` : 'Comprobantes al día'],
+        ['Inventario a costo', gs(inv), 'box-seam', 'cian', bajoCount ? `${bajoCount} ${plural(bajoCount, 'producto', 'productos')} bajo el mínimo` : 'Stock dentro del umbral'],
+      ], foot: '/finanzas/estados-financieros' };
+      case 'cajero': return { list: caja.estado === 'abierta'
+        ? [['Ventas de tu turno', gs(ticketsTotal), 'cash-coin', 'verde', `Apertura ${caja.apertura}`], ['Tickets emitidos', String(caja.tickets.length), 'receipt', 'cian', 'Comprobantes del turno']]
+        : [['Último cierre', caja.ultimoCierre ? `${gs(caja.ultimoCierre.total)} · ${caja.ultimoCierre.tickets} tickets` : 'Sin cierres hoy', 'door-closed', 'cian', 'Jornada de caja']] };
+      case 'vendedor': return { list: [['Pedidos por facturar', String(c.pedidos.filter((p) => p.branch === b && p.estado === 'aprobado').length), 'clipboard-check', 'ambar', 'Aprobados por clientes'], ['Facturado en diciembre', gs(sum(facturas.filter((f) => f.fecha >= '2026-12-01'), totalOf)), 'receipt', 'verde', `${factMesCount} comprobantes emitidos`]] };
+      case 'deposito': return { list: [['Unidades por recibir', String(sum(c.ordenes.filter((o) => o.branch === b), (o) => ocState(o).pend)), 'truck', 'ambar', 'Órdenes de compra abiertas'], ['Inventario a costo', gs(inv), 'box-seam', 'cian', bajoCount ? `${bajoCount} bajo el mínimo` : 'Stock saludable']] };
+      case 'finanzas': return { list: [['Por cobrar', gs(porCobrar), 'cash-coin', 'cian', 'Cartera activa'], ['Vencido', gs(vencido), 'hourglass-split', 'rojo', `${vencCount} ${plural(vencCount, 'factura vencida', 'facturas vencidas')}`], ['Por pagar', gs(porPagar), 'credit-card', 'ambar', difCount ? `${difCount} con diferencia` : 'Al día']], foot: '/finanzas/flujo-mensual' };
+      case 'contador': return { list: [['IVA débito estimado', gs(Math.round(ventasMes / 11)), 'journal-minus', 'ambar', 'Base ventas del período'], ['IVA crédito estimado', gs(Math.round(sum(c.fprov.filter((fp) => fp.fecha >= '2026-12-01'), (fp) => fp.cant * fp.precio) / 11)), 'journal-plus', 'verde', 'Base compras registradas']], foot: '/contabilidad/libro-ventas' };
+      case 'rrhh': return { list: [['Personal activo', '18', 'people', 'cian', 'Legajos vigentes IPS'], ['Horas extra del mes', '42 h', 'clock-history', 'ambar', 'Acumulado diciembre']] };
       default: return { list: [] };
     }
   }
@@ -513,7 +597,7 @@
           const mob = role().mobileAction;
           const narrow = dest && dest === mob
             ? `<span class="q-main only-narrow"><span class="q-text">${q.html.replace(/<[^>]+>/g, '')}</span> <span class="q-hint">Abrilo con «${esc(NAV.DEST[mob].label)}», en la barra de abajo.</span></span>` : '';
-          return `<li class="q-item">${iconTile(...queueIcons[q.tone])}<div class="q-content">${i === 0 ? '<span class="q-flag">Prioridad</span>' : ''}<span class="q-main${narrow ? ' only-wide' : ''}">${q.html}</span>${narrow}<span class="q-meta">${esc(q.meta)}</span></div>${icon('chevron-right')}</li>`;
+          return `<li class="q-item${i === 0 ? ` q-item--priority q-item--${q.tone}` : ''}">${iconTile(...queueIcons[q.tone])}<div class="q-content">${i === 0 ? '<span class="q-flag">Prioridad</span>' : ''}<span class="q-main${narrow ? ' only-wide' : ''}">${q.html}</span>${narrow}<span class="q-meta">${esc(q.meta)}</span></div>${icon('chevron-right')}</li>`;
         }).join('')}</ol>`
           : `<p class="tarjeta-cuerpo empty mb-0">Estás al día en ${esc(branch().name)}. No hay pendientes para tu puesto.</p>`}
       </section>`;
@@ -523,7 +607,7 @@
       <header class="home-section-head"><div><h2 class="n360-seccion-titulo" id="h-kpi">Cómo va el negocio</h2><p class="card-sub">Diciembre 2026 · ${esc(branch().name)}</p></div>
         ${!setup && k.foot && canDest(k.foot) ? link(k.foot, { cls: 'btn btn-outline-secondary btn-sm' }) : ''}</header>
       ${setup ? '<p class="tarjeta empty">Los indicadores aparecen cuando registres las primeras ventas.</p>'
-        : `<dl class="n360-kpis">${k.list.map(([l, v, glyph, tone]) => `<div class="n360-kpi"><dt class="metrica-etiqueta">${iconTile(glyph, tone)}${esc(l)}</dt><dd class="n360-kpi__valor">${esc(v)}</dd></div>`).join('')}</dl>`}
+        : `<dl class="n360-kpis">${k.list.map(([l, v, glyph, tone, note]) => `<div class="n360-kpi n360-kpi--${tone}"><dt class="metrica-etiqueta">${iconTile(glyph, tone)}${esc(l)}</dt><dd class="n360-kpi__valor">${esc(v)}</dd>${note ? `<dd class="n360-kpi__nota">${esc(note)}</dd>` : ''}</div>`).join('')}</dl>`}
       </section>`;
 
     const queueHrefs = queue.map((q) => (q.html.match(/href="([^"]+)"/) || [])[1]);
@@ -533,15 +617,23 @@
       .slice(0, 6);
     const block3 = `<section class="tarjeta" aria-labelledby="h-resume">${heading('h-resume', 'Retomar', 'clock-history')}
       <div class="tarjeta-cuerpo">${resume.length ? `<ul class="resume lista-elementos">${resume.map((x) => `<li><a href="${esc(x.href)}" data-dest="${esc(x.dest || x.key)}" data-label-variant>${esc(x.label)}</a><span class="r-meta">${esc(x.sub || '')}${x.fav ? ' · ★ favorito' : ''}</span></li>`).join('')}</ul>`
-        : `<p class="first-task mb-0">${firstTaskText(queue)}</p>`}</div>
+        : `<div class="resume-guide">${iconTile('compass', 'cian')}<p class="first-task mb-0">${firstTaskText(queue)}</p></div>`}</div>
       </section>`;
+
+    const heroBtns = [];
+    if (canDest('/asistente-voz')) heroBtns.push(link('/asistente-voz', { cls: 'btn btn-primary btn-sm', html: `${icon('mic-fill')}<span>${esc(NAV.DEST['/asistente-voz'].label)}</span>` }));
+    if (canDest('/analisis-inteligente')) heroBtns.push(link('/analisis-inteligente', { cls: 'btn btn-outline-secondary btn-sm', html: `${icon('bar-chart-line')}<span>${esc(NAV.DEST['/analisis-inteligente'].label)}</span>` }));
 
     return {
       kind: 'home', title: 'Inicio',
       html: `<div class="page page--home">
         <header class="n360-inicio-portada">
-          <div class="n360-inicio-portada__contenido"><h1 tabindex="-1">${saludo}, ${esc(r.first)}</h1><p>${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</p></div>
-          <div class="home-context">${icon('person-badge')}<div><strong>${esc(r.label)}</strong><span>${esc(scopeText())}</span></div></div>
+          <div class="n360-inicio-portada__contenido">
+            <h1 tabindex="-1">${saludo}, ${esc(r.first)}</h1>
+            <p>${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</p>
+            ${heroBtns.length ? `<div class="n360-inicio-portada__acciones">${heroBtns.join('')}</div>` : ''}
+          </div>
+          <div class="home-context">${iconTile('person-badge', 'cian')}<div><strong>${esc(r.label)}</strong><span>${esc(scopeText())}</span></div></div>
         </header>
         <div class="home-grid">${block1}${block2}${block3}</div></div>`,
     };
@@ -559,7 +651,7 @@
         ${areas.map((a) => {
           const secs = a.sections.filter((s) => canSection(a.id, s.slug));
           return `<details class="dir-area tarjeta" id="dir-${a.id}"${open === a.id ? ' open' : ''}>
-            <summary>${iconTile(areaIcon(a.id), 'cian')}<span class="dir-name">${esc(a.label)}</span>${icon('chevron-down')}</summary>
+            <summary>${iconTile(areaIcon(a.id), AREA_TONE[a.id] || 'cian')}<div class="dir-head-text"><span class="dir-name">${esc(a.label)}</span>${AREA_DESC[a.id] ? `<span class="dir-desc">${esc(AREA_DESC[a.id])}</span>` : ''}</div>${icon('chevron-down')}</summary>
             <div class="dir-body">${secs.map((s) => {
               const screens = (NAV.SCREENS[a.id + '/' + s.slug] || []).filter((d) => canDest(d.id));
               return `<div class="dir-sec"><h3>${link('sec:' + a.id + '/' + s.slug)}</h3>
@@ -599,6 +691,77 @@
       default: return '';
     }
   }
+  function hubSummaryMetrics(areaId, slug) {
+    const c = cdata();
+    const b = prefs.branch;
+    const key = `${areaId}/${slug}`;
+    if (key === 'ventas/facturacion') {
+      const f = c.facturas.filter((x) => x.branch === b);
+      const pend = f.filter((x) => fvState(x).code !== 'cobrada');
+      const venc = f.filter((x) => fvState(x).code === 'vencida');
+      return [
+        ['Emitidas en sucursal', String(f.length), 'receipt', 'cian'],
+        ['Pendientes de cobro', gs(sum(pend, (x) => fvState(x).saldo)), 'cash-coin', 'ambar'],
+        ['Vencidas', `${venc.length} (${gs(sum(venc, (x) => fvState(x).saldo))})`, 'exclamation-circle', venc.length ? 'rojo' : 'verde'],
+      ];
+    }
+    if (key === 'ventas/pedidos') {
+      const p = c.pedidos.filter((x) => x.branch === b);
+      const ap = p.filter((x) => x.estado === 'aprobado');
+      return [
+        ['Pedidos activos', String(p.length), 'clipboard-check', 'cian'],
+        ['Listos para facturar', String(ap.length), 'file-earmark-check', ap.length ? 'ambar' : 'verde'],
+        ['Monto pendiente', gs(sum(ap, totalOf)), 'cash-coin', 'verde'],
+      ];
+    }
+    if (key === 'ventas/caja') {
+      const cj = cajaOf();
+      return [
+        ['Estado del turno', cj.estado === 'abierta' ? `Abierta (${cj.apertura})` : 'Caja cerrada', 'shop-window', cj.estado === 'abierta' ? 'verde' : 'ambar'],
+        ['Tickets del turno', String(cj.tickets.length), 'receipt', 'cian'],
+        ['Cobrado en caja', gs(sum(cj.tickets, (t) => t.total)), 'cash-coin', 'verde'],
+      ];
+    }
+    if (key === 'compras/ordenes') {
+      const oc = c.ordenes.filter((x) => x.branch === b);
+      const pend = oc.filter((x) => ocState(x).pend > 0);
+      return [
+        ['Órdenes activas', String(oc.length), 'cart3', 'cian'],
+        ['Pendientes de recibir', String(pend.length), 'truck', pend.length ? 'ambar' : 'verde'],
+        ['Unidades por ingresar', `${sum(oc, (x) => ocState(x).pend)} u.`, 'box-seam', 'cian'],
+      ];
+    }
+    if (key === 'stock/inventario') {
+      const inv = sum(c.productos, (p) => (p.stock[b] || 0) * p.costo);
+      const bajo = c.productos.filter((p) => (p.stock[b] || 0) < p.minimo).length;
+      return [
+        ['Artículos en catálogo', String(c.productos.length), 'boxes', 'cian'],
+        ['Bajo el mínimo', String(bajo), 'exclamation-triangle', bajo ? 'ambar' : 'verde'],
+        ['Valoración a costo', gs(inv), 'cash-coin', 'verde'],
+      ];
+    }
+    if (key === 'finanzas/cobros') {
+      const f = c.facturas.filter((x) => x.branch === b);
+      const saldo = sum(f, (x) => fvState(x).saldo);
+      const venc = f.filter((x) => fvState(x).code === 'vencida');
+      return [
+        ['Saldo por cobrar', gs(saldo), 'cash-coin', 'cian'],
+        ['Facturas vencidas', String(venc.length), 'exclamation-circle', venc.length ? 'rojo' : 'verde'],
+        ['Monto vencido', gs(sum(venc, (x) => fvState(x).saldo)), 'hourglass-split', venc.length ? 'rojo' : 'verde'],
+      ];
+    }
+    if (key === 'finanzas/pagos') {
+      const fp = c.fprov.filter((x) => x.branch === b);
+      const dif = fp.filter((x) => fpState(x).code === 'diferencia').length;
+      const tot = sum(fp, (x) => { const s = fpState(x); return s.total - s.paid; });
+      return [
+        ['Comprobantes', String(fp.length), 'file-earmark-text', 'cian'],
+        ['Con diferencia', String(dif), 'exclamation-circle', dif ? 'rojo' : 'verde'],
+        ['Saldo a proveedores', gs(tot), 'credit-card', 'ambar'],
+      ];
+    }
+    return [];
+  }
   function pageHub(areaId, slug) {
     const a = NAV.AREA[areaId];
     const s = a && a.sections.find((x) => x.slug === slug);
@@ -607,12 +770,31 @@
     const screens = (NAV.SCREENS[areaId + '/' + slug] || []).filter((d) => canDest(d.id));
     const ops = screens.filter((d) => d.level !== 'N3');
     const cfg = screens.filter((d) => d.level === 'N3');
-    const li = (d, i) => { const st = destStatus(d.id); const sid = `hs-${i}-${d.id.replace(/\W/g, '')}`; return `<li>${contentLink(d.id, { describedby: st ? sid : null })}${st ? `<span class="hub-status" id="${sid}">${esc(st)}</span>` : ''}</li>`; };
+    const metrics = hubSummaryMetrics(areaId, slug);
+    const li = (d, i, isCfg = false) => {
+      const st = destStatus(d.id);
+      const [glyph, desc] = screenMeta(d);
+      const tone = isCfg ? '' : (d.kind === 'work' ? 'verde' : (AREA_TONE[areaId] || 'cian'));
+      const sid = `hs-${i}-${d.id.replace(/\W/g, '')}`;
+      return `<li class="n360-acceso hub-card${d.kind === 'work' ? ' hub-card--work' : ''}${isCfg ? ' hub-card--cfg' : ''}">
+        <span class="n360-acceso__icono${tone ? ` n360-tono-${tone}` : ''}">${icon(glyph)}</span>
+        <div class="hub-card__body">
+          ${contentLink(d.id, { cls: 'hub-card__link', describedby: st ? sid : null })}
+          <small class="hub-desc">${esc(desc)}</small>
+          ${st ? `<span class="hub-status" id="${sid}">${esc(st)}</span>` : ''}
+        </div>
+        <span class="n360-acceso__flecha" aria-hidden="true">${icon('chevron-right')}</span>
+      </li>`;
+    };
     return {
       kind: 'hub', area: areaId, section: slug, title: s.label,
-      html: `<div class="page"><header class="page-head"><h1 tabindex="-1">${esc(s.label)}</h1><p class="page-sub">${esc(a.label)}</p></header>
-        ${ops.length ? `<section aria-labelledby="hub-op"><h2 id="hub-op" class="h-sub">Operación</h2><ul class="hub-list">${ops.map(li).join('')}</ul></section>` : ''}
-        ${cfg.length ? `<section aria-labelledby="hub-cfg"><h2 id="hub-cfg" class="h-sub">Ajustes</h2><ul class="hub-list hub-list--cfg">${cfg.map((d, i) => li(d, i + 100)).join('')}</ul></section>` : ''}
+      html: `<div class="page">
+        <header class="page-head page-head--hub">
+          <div class="hub-head-id">${iconTile(areaIcon(areaId), AREA_TONE[areaId] || 'cian')}<div><h1 tabindex="-1">${esc(s.label)}</h1><p class="page-sub">${esc(a.label)}${AREA_DESC[areaId] ? ` · ${esc(AREA_DESC[areaId])}` : ''}</p></div></div>
+        </header>
+        ${metrics.length ? `<dl class="hub-summary">${metrics.map(([l, v, g, t]) => `<div class="hub-metric">${iconTile(g, t)}<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div></div>`).join('')}</dl>` : ''}
+        ${ops.length ? `<section aria-labelledby="hub-op"><h2 id="hub-op" class="h-sub">Operación</h2><ul class="hub-list">${ops.map((d, i) => li(d, i, false)).join('')}</ul></section>` : ''}
+        ${cfg.length ? `<section aria-labelledby="hub-cfg"><h2 id="hub-cfg" class="h-sub">Ajustes</h2><ul class="hub-list hub-list--cfg">${cfg.map((d, i) => li(d, i + 100, true)).join('')}</ul></section>` : ''}
         ${!screens.length ? '<p class="empty">No hay pantallas disponibles para tu acceso en esta sección.</p>' : ''}</div>`,
     };
   }
