@@ -13,7 +13,7 @@ python3 -m http.server 8087 --directory maqueta-panel-v7
 ```
 Abrir **http://localhost:8087/**. No necesita compilación ni dependencias.
 
-La franja oscura superior es el **simulador**, que no forma parte del producto. Permite:
+El botón **Configurar demo**, en el pie de página, abre los controles del simulador. Desde ahí podés:
 - elegir el **rol**;
 - marcar **Empresa en puesta en marcha**;
 - usar **Persona nueva en el puesto**, que borra recientes, favoritos y ayudas vistas;
@@ -22,6 +22,8 @@ La franja oscura superior es el **simulador**, que no forma parte del producto. 
 - abrir el **Mapa técnico** con las 277 rutas.
 
 Los datos de demostración se guardan en `localStorage`, así que el flujo continúa entre pantallas, recargas y pestañas.
+
+La maqueta usa localmente el tema, la marca y las fuentes del [ERP original (`2a456d3`)](https://github.com/alanduartee/negocio360/tree/2a456d3be477f0231ae37b123dfdf08e5651559a), junto con las mismas versiones de Bootstrap (5.3.3) y Bootstrap Icons (1.11.3). `styles.css` adapta ese tema a la navegación V6. La maqueta se puede usar sin cargar recursos de Internet.
 
 ## 2. Recorridos para probar
 
@@ -73,6 +75,7 @@ Cada destino se declara **una vez**, con nombre, área, sección, URL y permiso.
 | **Flujos de punta a punta** (clics reales, 3 recorridos más contexto y permisos) | **35/35** controles correctos, incluidos Atrás sin entradas duplicadas, restauración del filtro y del foco, validaciones y cambio de responsable |
 | **Barra superior** de 390 a 1920 px, 14 combinaciones de rol y empresa | Sin encimamientos ni desborde horizontal (también a 320 px) |
 | **Lighthouse, accesibilidad** | **100** en Inicio, ficha, formulario, Áreas, lista, caja y móvil |
+| **axe-core tras aplicar el tema original** | **0** infracciones automatizadas en Inicio, Áreas, lista, ficha, formulario, caja, Buscar, simulador e Inicio y ficha en móvil |
 | **Teclado** | Ctrl K abre Buscar con el foco en el campo; las flechas y Enter navegan; Escape cierra y devuelve el foco; los desplegables siguen el patrón *disclosure* de APG |
 
 Para repetir la verificación, en la consola del navegador ejecutá `await N360_VERIFY()` (o `N360_VERIFY({detalle:true})`). El verificador guarda y restaura el estado de la maqueta.
@@ -89,7 +92,8 @@ Para repetir la verificación, en la consola del navegador ejecutá `await N360_
 ```text
 maqueta-panel-v7/
 ├── index.html        Shell: simulador, barra, secciones, contenido, barra inferior, diálogo Buscar
-├── styles.css        Tokens --n360-*, container queries (320 → 1920 px), estados con texto
+├── assets/           Tema Negocio360, Inter, marca, Bootstrap y Bootstrap Icons
+├── styles.css        Adaptación del tema a V6 y al marco de ancho simulado
 ├── catalog-data.js   Inventario de las 277 rutas (copiado de V5, sin cambios)
 ├── nav-catalog.js    Fuente única: áreas, secciones, nombres, roles, empresas, permisos
 ├── demo-data.js      Datos ficticios persistentes (facturas, pedidos, órdenes, caja)

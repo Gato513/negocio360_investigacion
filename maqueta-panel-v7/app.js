@@ -133,7 +133,8 @@
     return { ...base, code: 'diferencia', tag: 'Diferencia con lo recibido', tone: 'danger', payable: 0 };
   }
   const cajaOf = () => cdata().cajas[prefs.branch];
-  const tag = (st) => `<strong class="tag tag--${st.tone}">${esc(st.tag)}</strong>`;
+  const statusBadge = { ok: 'exito', warn: 'aviso', danger: 'peligro', info: 'info', neutral: 'secundario' };
+  const tag = (st) => `<strong class="tag badge badge-${statusBadge[st.tone]}">${esc(st.tag)}</strong>`;
 
   /* ---------------------------------------------------------------------- */
   /* Enlaces: siempre desde el catálogo (un destino, un nombre)             */
@@ -161,17 +162,14 @@
   }
   const disclosure = (pid, html, cls = '', extra = '') => `<button type="button" class="${cls}" aria-expanded="false" aria-controls="${pid}" data-disclosure ${extra}>${html}</button>`;
 
-  /* Íconos (SVG en línea, decorativos) */
-  const ICON = {
-    grid: '<path d="M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z"/>',
-    search: '<path d="M11.7 10.3a6 6 0 1 0-1.4 1.4l3.9 3.9 1.4-1.4-3.9-3.9zM6.9 11a4.1 4.1 0 1 1 0-8.2 4.1 4.1 0 0 1 0 8.2z"/>',
-    plus: '<path d="M7 1h2v6h6v2H9v6H7V9H1V7h6z"/>',
-    star: '<path d="M8 .8l2.2 4.6 5 .7-3.6 3.5.9 5L8 12.3l-4.5 2.3.9-5L.8 6.1l5-.7z"/>',
-    home: '<path d="M8 1l7 6v8h-5v-5H6v5H1V7z"/>',
-    caret: '<path d="M3 6l5 5 5-5z"/>',
-    store: '<path d="M1 2h14l-1 5H2zM2 8h12v7H2zm3 2v3h2v-3z"/>',
+  const icon = (name) => `<i class="bi bi-${name}" aria-hidden="true"></i>`;
+  const AREA_ICON = {
+    ventas: 'receipt', catalogo: 'tags', compras: 'cart3', stock: 'box-seam',
+    finanzas: 'bank', contabilidad: 'journal-text', produccion: 'diagram-3',
+    rrhh: 'people', configuracion: 'gear', tienda: 'bag',
   };
-  const icon = (n, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false">${ICON[n]}</svg>`;
+  const areaIcon = (id) => AREA_ICON[id] || 'grid';
+  const iconTile = (name, tone = '') => `<span class="n360-kpi__icono${tone ? ` n360-tono-${tone}` : ''}">${icon(name)}</span>`;
 
   /* ---------------------------------------------------------------------- */
   /* Router                                                                  */
@@ -240,7 +238,7 @@
     localSlot.innerHTML = renderLocalNav(page);
     bottombar.innerHTML = renderBottom(page);
     const flash = takeFlash();
-    main.innerHTML = (flash ? `<div class="flash" role="note">${esc(flash)}</div>` : '') + page.html;
+    main.innerHTML = (flash ? `<div class="flash n360-aviso n360-aviso--exito" role="note">${icon('check-circle-fill')}<span>${esc(flash)}</span></div>` : '') + page.html;
     document.title = `${page.title} · Negocio360`;
     if (page.after) page.after();
     if (page.track) trackRecent(page.track);
@@ -291,7 +289,7 @@
   }
   function favButton(item) {
     const on = userData().favs.some((f) => f.key === item.key && f.company === prefs.company);
-    return `<button type="button" class="fav-btn" aria-pressed="${on}" data-fav='${esc(JSON.stringify(item))}'>${icon('star')}<span>Favorito</span></button>`;
+    return `<button type="button" class="btn btn-outline-secondary btn-sm fav-btn" aria-pressed="${on}" data-fav='${esc(JSON.stringify(item))}'>${icon('star')}${icon('star-fill')}<span>Favorito</span></button>`;
   }
 
   /* ---------------------------------------------------------------------- */
@@ -304,42 +302,47 @@
     const rubros = NAV.AREAS.filter((a) => a.group === 'rubros' && canArea(a.id));
     const cur = (id) => (page.area === id ? 'true' : null);
     let rubrosHtml = '';
-    if (rubros.length === 1) rubrosHtml = `<li>${link('area:' + rubros[0].id, { cls: 'tb-link', current: cur(rubros[0].id) })}</li>`;
+    const areaLink = (a) => link('area:' + a.id, {
+      cls: 'tb-link n360-navegacion__modulo' + (cur(a.id) ? ' activo' : ''),
+      current: cur(a.id), html: `${icon(areaIcon(a.id))}<span>${esc(a.label)}</span>`,
+    });
+    if (rubros.length === 1) rubrosHtml = `<li>${areaLink(rubros[0])}</li>`;
     else if (rubros.length > 1) {
       const active = rubros.some((a) => a.id === page.area);
-      rubrosHtml = `<li class="dd">${disclosure('pnl-rubros', `Rubros ${icon('caret', 12)}`, 'tb-link tb-dd' + (active ? ' is-current' : ''))}
+      rubrosHtml = `<li class="dd">${disclosure('pnl-rubros', `${icon('layers')}<span>Rubros</span>${icon('chevron-down')}`, 'tb-link n360-navegacion__modulo' + (active ? ' activo' : ''))}
         <div class="popover" id="pnl-rubros" hidden><ul class="pop-list">${rubros.map((a) => `<li>${link('area:' + a.id, { current: cur(a.id) })}</li>`).join('')}</ul></div></li>`;
     }
     const creates = NAV.CREATE.filter(canDest);
     const favs = userData().favs.filter((f) => f.company === prefs.company);
+    const brand = `<span class="n360-marca__logo">${icon('hexagon-fill')}</span><span class="brand-name">Negocio360</span>`;
 
     return `
       <button type="button" class="skip" data-skip>Saltar al contenido</button>
       <div class="tb-left">
-        ${link('areas', { cls: 'tb-areas', html: `${icon('grid')}<span>Áreas</span>`, current: page.kind === 'directory' ? 'page' : null })}
-        ${link('home', { cls: 'brand', html: `<span class="hex" aria-hidden="true"></span><span class="brand-name">Negocio360</span><span class="sr-only"> · </span>`, current: page.kind === 'home' ? 'page' : null, variant: true })}
-        <span class="brand brand--static"><span class="hex" aria-hidden="true"></span><span class="brand-name">Negocio360</span></span>
+        ${link('areas', { cls: 'tb-areas n360-navegacion__modulo', html: `${icon('grid')}<span>Áreas</span>`, current: page.kind === 'directory' ? 'page' : null })}
+        ${link('home', { cls: 'brand n360-marca', html: `${brand}<span class="sr-only"> · Inicio</span>`, current: page.kind === 'home' ? 'page' : null, variant: true })}
+        <span class="brand brand--static n360-marca">${brand}</span>
       </div>
       <nav class="tb-nav" aria-label="Áreas frecuentes">
-        <ul>${cores.map((a) => `<li>${link('area:' + a.id, { cls: 'tb-link', current: cur(a.id) })}</li>`).join('')}${rubrosHtml}</ul>
+        <ul>${cores.map((a) => `<li>${areaLink(a)}</li>`).join('')}${rubrosHtml}</ul>
       </nav>
       <div class="tb-tools">
-        <button type="button" class="tb-search" data-open-palette aria-keyshortcuts="Control+K Meta+K">${icon('search')}<span class="tb-search-text">Buscar</span><kbd>Ctrl K</kbd></button>
-        ${creates.length ? `<div class="dd">${disclosure('pnl-crear', `${icon('plus', 12)}<span>Crear</span>`, 'tb-create')}
+        <button type="button" class="tb-search n360-buscador__entrada" data-open-palette aria-label="Buscar" aria-keyshortcuts="Control+K Meta+K">${icon('search')}<span class="tb-search-text">Buscar</span><kbd class="n360-kbd" aria-hidden="true">Ctrl K</kbd></button>
+        ${creates.length ? `<div class="dd">${disclosure('pnl-crear', `${icon('plus-lg')}<span>Crear</span>${icon('chevron-down')}`, 'tb-create btn btn-secondary', 'aria-label="Crear"')}
           <div class="popover popover--right" id="pnl-crear" hidden><ul class="pop-list">${creates.map((id) => `<li>${link(id, { text: NAV.DEST[id].fullLabel })}</li>`).join('')}</ul></div></div>` : ''}
-        <div class="dd">${disclosure('pnl-favs', `${icon('star')}<span class="tb-hide-narrow">Favoritos</span>${favs.length ? `<span class="badge" aria-hidden="true">${favs.length}</span>` : ''}`, 'tb-icon', `aria-label="Favoritos${favs.length ? ` (${favs.length})` : ''}"`)}
+        <div class="dd">${disclosure('pnl-favs', `${icon('star')}${favs.length ? `<span class="tb-count" aria-hidden="true">${favs.length}</span>` : ''}`, 'tb-icon n360-icono-btn', `aria-label="Favoritos${favs.length ? ` (${favs.length})` : ''}" title="Favoritos"`)}
           <div class="popover popover--right" id="pnl-favs" hidden>
             ${favs.length ? `<ul class="pop-list">${favs.map((f) => `<li><a href="${esc(f.href)}" data-dest="${esc(f.dest || f.key)}" data-label-variant>${esc(f.label)}</a><span class="pop-sub">${esc(f.sub || '')}</span></li>`).join('')}</ul>`
               : '<p class="pop-empty">Todavía no marcaste favoritos. Usá ☆ Favorito en cualquier pantalla o documento.</p>'}
           </div></div>
-        <div class="dd">${disclosure('pnl-ctx', `<span class="sr-only">Empresa y sucursal: </span><span class="ctx-co">${esc(co.short)}</span><span class="ctx-sep" aria-hidden="true">·</span><span class="ctx-br">${esc(branch().name)}</span>${icon('caret', 12)}`, 'tb-ctx')}
+        <div class="dd">${disclosure('pnl-ctx', `${icon('building')}<span class="tb-scope"><span class="sr-only">Empresa y sucursal: </span><strong class="ctx-co">${esc(co.short)}</strong><small class="ctx-br">${esc(branch().name)}</small></span>${icon('chevron-down')}`, 'tb-ctx')}
           <div class="popover popover--right" id="pnl-ctx" hidden>
             ${NAV.COMPANIES.map((c) => `<p class="pop-group">${esc(c.name)}</p><ul class="pop-list">${c.branches.map((b) => {
               const on = c.id === prefs.company && b.id === prefs.branch;
               return `<li><button type="button" class="pop-btn" data-set-context="${c.id}|${b.id}" aria-current="${on}">${esc(b.name)}${on ? ' <span class="pop-sub">(actual)</span>' : ''}</button></li>`;
             }).join('')}</ul>`).join('')}
           </div></div>
-        <div class="dd">${disclosure('pnl-cuenta', `<span class="avatar">${esc(r.initials)}</span><span class="sr-only"> · cuenta de ${esc(r.name)}</span>`, 'tb-avatar')}
+        <div class="dd">${disclosure('pnl-cuenta', `<span class="n360-avatar" aria-hidden="true">${esc(r.initials)}</span>`, 'tb-avatar n360-usuario', `aria-label="Cuenta de ${esc(r.name)}"`)}
           <div class="popover popover--right" id="pnl-cuenta" hidden>
             <p class="pop-strong">${esc(r.name)}</p><p class="pop-sub">${esc(r.label)} · ${esc(scopeText())}</p>
             <ul class="pop-list">${canArea('configuracion') ? `<li>${link('area:configuracion')}</li>` : ''}
@@ -354,17 +357,17 @@
     const a = NAV.AREA[page.area];
     const secs = a.sections.filter((s) => canSection(a.id, s.slug));
     const isHub = page.kind === 'hub';
-    const item = (s) => link('sec:' + a.id + '/' + s.slug, { cls: 'ln-link', current: page.section === s.slug ? (isHub ? 'page' : 'true') : null });
+    const item = (s) => link('sec:' + a.id + '/' + s.slug, { cls: 'ln-link tab-btn', current: page.section === s.slug ? (isHub ? 'page' : 'true') : null });
     const cur = secs.find((s) => s.slug === page.section);
     let body = '';
     if (secs.length > 1) {
       body = `<ul class="ln-list">${secs.map((s) => `<li>${item(s)}</li>`).join('')}</ul>
-        <div class="dd ln-mobile">${disclosure('pnl-secciones', `Sección: ${esc(cur ? cur.label : 'elegir')} ${icon('caret', 12)}`, 'ln-toggle')}
+        <div class="dd ln-mobile">${disclosure('pnl-secciones', `<span>Sección: ${esc(cur ? cur.label : 'elegir')}</span>${icon('chevron-down')}`, 'ln-toggle btn btn-outline-secondary')}
           <div class="popover" id="pnl-secciones" hidden><ul class="pop-list">${secs.map((s) => `<li>${item(s)}</li>`).join('')}</ul></div></div>`;
     } else if (secs.length === 1 && !isHub) {
       body = `<ul class="ln-list ln-list--single"><li>${item(secs[0])}</li></ul>`;
     }
-    return `<nav class="localnav" aria-label="Secciones de ${esc(a.label)}"><span class="ln-area">${esc(a.label)}</span>${body}</nav>`;
+    return `<nav class="localnav" aria-label="Secciones de ${esc(a.label)}"><div class="ln-inner"><span class="ln-area">${icon(areaIcon(a.id))}${esc(a.label)}</span>${body}</div></nav>`;
   }
 
   /* Barra inferior (solo en anchos chicos): Inicio · Áreas · acción del rol · Buscar */
@@ -372,9 +375,9 @@
     const act = role().mobileAction;
     const ok = act && canDest(act);
     return `<ul>
-      <li>${link('home', { cls: 'bb-item', html: `${icon('home')}<span>Inicio</span>`, current: page.kind === 'home' ? 'page' : null })}</li>
+      <li>${link('home', { cls: 'bb-item', html: `${icon('house')}<span>Inicio</span>`, current: page.kind === 'home' ? 'page' : null })}</li>
       <li>${link('areas', { cls: 'bb-item', html: `${icon('grid')}<span>Áreas</span>`, current: page.kind === 'directory' ? 'page' : null })}</li>
-      ${ok ? `<li>${link(act, { cls: 'bb-item bb-item--role', html: `${icon('store')}<span>${esc(NAV.DEST[act].label)}</span>` })}</li>` : ''}
+      ${ok ? `<li>${link(act, { cls: 'bb-item bb-item--role', html: `${icon(areaIcon(NAV.DEST[act].area))}<span>${esc(NAV.DEST[act].label)}</span>` })}</li>` : ''}
       <li><button type="button" class="bb-item" data-open-palette>${icon('search')}<span>Buscar</span></button></li>
     </ul>`;
   }
@@ -460,13 +463,13 @@
     const porPagar = sum(c.fprov.filter((fp) => fp.branch === b), (fp) => { const s = fpState(fp); return s.total - s.paid; });
     const inv = sum(c.productos, (p) => (p.stock[b] || 0) * p.costo);
     switch (prefs.role) {
-      case 'dueno': return { list: [['Ventas de diciembre', gs(ventasMes)], ['Por cobrar', gs(porCobrar)], ['Por pagar a proveedores', gs(porPagar)], ['Inventario a costo', gs(inv)]], foot: '/finanzas/estados-financieros' };
-      case 'cajero': return { list: caja.estado === 'abierta' ? [['Ventas de tu turno', gs(ticketsTotal)], ['Tickets emitidos', String(caja.tickets.length)]] : [['Último cierre', caja.ultimoCierre ? `${gs(caja.ultimoCierre.total)} · ${caja.ultimoCierre.tickets} tickets` : 'Sin cierres hoy']] };
-      case 'vendedor': return { list: [['Pedidos por facturar', String(c.pedidos.filter((p) => p.branch === b && p.estado === 'aprobado').length)], ['Facturado en diciembre', gs(sum(facturas.filter((f) => f.fecha >= '2026-12-01'), totalOf))]] };
-      case 'deposito': return { list: [['Unidades por recibir', String(sum(c.ordenes.filter((o) => o.branch === b), (o) => ocState(o).pend))], ['Inventario a costo', gs(inv)]] };
-      case 'finanzas': return { list: [['Por cobrar', gs(porCobrar)], ['Vencido', gs(vencido)], ['Por pagar', gs(porPagar)]], foot: '/finanzas/flujo-mensual' };
-      case 'contador': return { list: [['IVA débito estimado', gs(Math.round(ventasMes / 11))], ['IVA crédito estimado', gs(Math.round(sum(c.fprov.filter((fp) => fp.fecha >= '2026-12-01'), (fp) => fp.cant * fp.precio) / 11))]], foot: '/contabilidad/libro-ventas' };
-      case 'rrhh': return { list: [['Personal activo', '18'], ['Horas extra del mes', '42 h']] };
+      case 'dueno': return { list: [['Ventas de diciembre', gs(ventasMes), 'receipt', 'verde'], ['Por cobrar', gs(porCobrar), 'cash-coin', 'ambar'], ['Por pagar a proveedores', gs(porPagar), 'credit-card', 'rojo'], ['Inventario a costo', gs(inv), 'box-seam', 'cian']], foot: '/finanzas/estados-financieros' };
+      case 'cajero': return { list: caja.estado === 'abierta' ? [['Ventas de tu turno', gs(ticketsTotal), 'cash-coin', 'verde'], ['Tickets emitidos', String(caja.tickets.length), 'receipt', 'cian']] : [['Último cierre', caja.ultimoCierre ? `${gs(caja.ultimoCierre.total)} · ${caja.ultimoCierre.tickets} tickets` : 'Sin cierres hoy', 'door-closed', 'cian']] };
+      case 'vendedor': return { list: [['Pedidos por facturar', String(c.pedidos.filter((p) => p.branch === b && p.estado === 'aprobado').length), 'clipboard-check', 'ambar'], ['Facturado en diciembre', gs(sum(facturas.filter((f) => f.fecha >= '2026-12-01'), totalOf)), 'receipt', 'verde']] };
+      case 'deposito': return { list: [['Unidades por recibir', String(sum(c.ordenes.filter((o) => o.branch === b), (o) => ocState(o).pend)), 'truck', 'ambar'], ['Inventario a costo', gs(inv), 'box-seam', 'cian']] };
+      case 'finanzas': return { list: [['Por cobrar', gs(porCobrar), 'cash-coin', 'cian'], ['Vencido', gs(vencido), 'hourglass-split', 'rojo'], ['Por pagar', gs(porPagar), 'credit-card', 'ambar']], foot: '/finanzas/flujo-mensual' };
+      case 'contador': return { list: [['IVA débito estimado', gs(Math.round(ventasMes / 11)), 'journal-minus', 'ambar'], ['IVA crédito estimado', gs(Math.round(sum(c.fprov.filter((fp) => fp.fecha >= '2026-12-01'), (fp) => fp.cant * fp.precio) / 11)), 'journal-plus', 'verde']], foot: '/contabilidad/libro-ventas' };
+      case 'rrhh': return { list: [['Personal activo', '18', 'people', 'cian'], ['Horas extra del mes', '42 h', 'clock-history', 'ambar']] };
       default: return { list: [] };
     }
   }
@@ -490,17 +493,19 @@
     const queue = setup ? [] : queueItems();
     const k = kpisFor();
     const u = userData();
+    const heading = (id, name, glyph) => `<header class="tarjeta-cabecera"><h2 class="tarjeta-titulo" id="${id}">${icon(glyph)}${name}</h2></header>`;
 
     let block1;
     if (setup) {
       const t = (dest, label, status, cls = '') => `<li class="tl-item ${cls}">${dest && canDest(dest) ? link(dest, { text: label, variant: true, describedby: 'st-' + dest.replace(/\W/g, '') }) : `<span>${esc(label)}</span>`}<span class="tl-status ${cls}" id="st-${(dest || label).replace(/\W/g, '')}">${esc(status)}</span></li>`;
-      block1 = `<section class="card card--queue" aria-labelledby="h-setup"><h2 id="h-setup">Puesta en marcha</h2>
-        <p class="card-sub">2 de 5 completadas. Podés hacerlas en el orden que te convenga.</p>
+      block1 = `<section class="tarjeta card--queue" aria-labelledby="h-setup">${heading('h-setup', 'Puesta en marcha', 'list-check')}
+        <div class="tarjeta-cuerpo"><p class="card-sub">2 de 5 completadas. Podés hacerlas en el orden que te convenga.</p>
         <ul class="tasklist">${t('/empresas', 'Datos de la empresa', 'Completada', 'is-done')}${t('/timbrados', 'Timbrado y numeración', 'Completada', 'is-done')}
         ${t('/productos', 'Cargar productos y precios', 'En curso')}${t('/puntos-venta', 'Configurar la caja de la sucursal', 'Sin empezar')}
-        ${t(null, 'Registrar la primera venta', 'Se habilita al configurar la caja', 'is-blocked')}</ul></section>`;
+        ${t(null, 'Registrar la primera venta', 'Se habilita al configurar la caja', 'is-blocked')}</ul></div></section>`;
     } else {
-      block1 = `<section class="card card--queue" aria-labelledby="h-queue"><h2 id="h-queue">Para hacer ahora</h2>
+      const queueIcons = { danger: ['exclamation-circle', 'rojo'], warn: ['clock-history', 'ambar'], info: ['clipboard-check', 'cian'] };
+      block1 = `<section class="tarjeta card--queue" aria-labelledby="h-queue">${heading('h-queue', 'Para hacer ahora', 'list-check')}
         ${queue.length ? `<ol class="queue">${queue.map((q, i) => {
           /* Si el pendiente lleva al mismo destino que la acción fija del rol en la
              barra inferior (móvil), en móvil se describe sin repetir el enlace. */
@@ -508,32 +513,36 @@
           const mob = role().mobileAction;
           const narrow = dest && dest === mob
             ? `<span class="q-main only-narrow"><span class="q-text">${q.html.replace(/<[^>]+>/g, '')}</span> <span class="q-hint">Abrilo con «${esc(NAV.DEST[mob].label)}», en la barra de abajo.</span></span>` : '';
-          return `<li class="q-item q-item--${q.tone}">${i === 0 ? '<span class="q-flag">Prioridad</span>' : ''}<span class="q-main${narrow ? ' only-wide' : ''}">${q.html}</span>${narrow}<span class="q-meta">${esc(q.meta)}</span></li>`;
+          return `<li class="q-item">${iconTile(...queueIcons[q.tone])}<div class="q-content">${i === 0 ? '<span class="q-flag">Prioridad</span>' : ''}<span class="q-main${narrow ? ' only-wide' : ''}">${q.html}</span>${narrow}<span class="q-meta">${esc(q.meta)}</span></div>${icon('chevron-right')}</li>`;
         }).join('')}</ol>`
-          : `<p class="empty">Estás al día en ${esc(branch().name)}. No hay pendientes para tu puesto.</p>`}
+          : `<p class="tarjeta-cuerpo empty mb-0">Estás al día en ${esc(branch().name)}. No hay pendientes para tu puesto.</p>`}
       </section>`;
     }
 
-    const block2 = setup
-      ? `<section class="card" aria-labelledby="h-kpi"><h2 id="h-kpi">Cómo va el negocio</h2><p class="empty">Los indicadores aparecen cuando registres las primeras ventas.</p></section>`
-      : `<section class="card" aria-labelledby="h-kpi"><h2 id="h-kpi">Cómo va el negocio</h2><p class="card-sub">Diciembre 2026 · ${esc(branch().name)}</p>
-        <dl class="kpis">${k.list.map(([l, v]) => `<div class="kpi"><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-        ${k.foot && canDest(k.foot) ? `<p class="card-foot">${link(k.foot)}</p>` : ''}</section>`;
+    const block2 = `<section class="home-metrics" aria-labelledby="h-kpi">
+      <header class="home-section-head"><div><h2 class="n360-seccion-titulo" id="h-kpi">Cómo va el negocio</h2><p class="card-sub">Diciembre 2026 · ${esc(branch().name)}</p></div>
+        ${!setup && k.foot && canDest(k.foot) ? link(k.foot, { cls: 'btn btn-outline-secondary btn-sm' }) : ''}</header>
+      ${setup ? '<p class="tarjeta empty">Los indicadores aparecen cuando registres las primeras ventas.</p>'
+        : `<dl class="n360-kpis">${k.list.map(([l, v, glyph, tone]) => `<div class="n360-kpi"><dt class="metrica-etiqueta">${iconTile(glyph, tone)}${esc(l)}</dt><dd class="n360-kpi__valor">${esc(v)}</dd></div>`).join('')}</dl>`}
+      </section>`;
 
     const queueHrefs = queue.map((q) => (q.html.match(/href="([^"]+)"/) || [])[1]);
     const seen = new Set();
     const resume = [...u.favs.filter((f) => f.company === prefs.company).map((f) => ({ ...f, fav: true })), ...u.recents.filter((x) => x.company === prefs.company)]
       .filter((x) => { if (seen.has(x.key) || queueHrefs.includes(esc(x.href)) || (x.dest && x.dest === r.mobileAction)) return false; seen.add(x.key); return true; })
       .slice(0, 6);
-    const block3 = `<section class="card" aria-labelledby="h-resume"><h2 id="h-resume">Retomar</h2>
-      ${resume.length ? `<ul class="resume">${resume.map((x) => `<li><a href="${esc(x.href)}" data-dest="${esc(x.dest || x.key)}" data-label-variant>${esc(x.label)}</a><span class="r-meta">${esc(x.sub || '')}${x.fav ? ' · ★ favorito' : ''}</span></li>`).join('')}</ul>`
-        : `<p class="first-task">${firstTaskText(queue)}</p>`}
+    const block3 = `<section class="tarjeta" aria-labelledby="h-resume">${heading('h-resume', 'Retomar', 'clock-history')}
+      <div class="tarjeta-cuerpo">${resume.length ? `<ul class="resume lista-elementos">${resume.map((x) => `<li><a href="${esc(x.href)}" data-dest="${esc(x.dest || x.key)}" data-label-variant>${esc(x.label)}</a><span class="r-meta">${esc(x.sub || '')}${x.fav ? ' · ★ favorito' : ''}</span></li>`).join('')}</ul>`
+        : `<p class="first-task mb-0">${firstTaskText(queue)}</p>`}</div>
       </section>`;
 
     return {
       kind: 'home', title: 'Inicio',
       html: `<div class="page page--home">
-        <header class="page-head"><h1 tabindex="-1">${saludo}, ${esc(r.first)}</h1><p class="page-sub">${esc(fecha)} · ${esc(r.label)} · ${esc(scopeText())}</p></header>
+        <header class="n360-inicio-portada">
+          <div class="n360-inicio-portada__contenido"><h1 tabindex="-1">${saludo}, ${esc(r.first)}</h1><p>${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))}</p></div>
+          <div class="home-context">${icon('person-badge')}<div><strong>${esc(r.label)}</strong><span>${esc(scopeText())}</span></div></div>
+        </header>
         <div class="home-grid">${block1}${block2}${block3}</div></div>`,
     };
   }
@@ -549,8 +558,8 @@
       return `<section class="dir-group" aria-labelledby="g-${g.id}"><h2 id="g-${g.id}">${esc(g.label)}</h2>
         ${areas.map((a) => {
           const secs = a.sections.filter((s) => canSection(a.id, s.slug));
-          return `<details class="dir-area" id="dir-${a.id}"${open === a.id ? ' open' : ''}>
-            <summary><span class="dir-name">${esc(a.label)}</span><span class="dir-secs">${secs.map((s) => esc(s.label)).join(' · ')}</span></summary>
+          return `<details class="dir-area tarjeta" id="dir-${a.id}"${open === a.id ? ' open' : ''}>
+            <summary>${iconTile(areaIcon(a.id), 'cian')}<span class="dir-name">${esc(a.label)}</span>${icon('chevron-down')}</summary>
             <div class="dir-body">${secs.map((s) => {
               const screens = (NAV.SCREENS[a.id + '/' + s.slug] || []).filter((d) => canDest(d.id));
               return `<div class="dir-sec"><h3>${link('sec:' + a.id + '/' + s.slug)}</h3>
@@ -564,9 +573,9 @@
       kind: 'directory', title: 'Áreas',
       html: `<div class="page page--dir">
         <header class="page-head"><div class="ph-row"><h1 tabindex="-1">Áreas</h1>
-          <button type="button" class="btn btn-ghost btn-small" data-toggle-all>Abrir todas</button></div>
+          <button type="button" class="btn btn-outline-secondary ph-cta" data-toggle-all>Abrir todas</button></div>
           <p class="page-sub">Todo lo que tu acceso permite usar en ${esc(company().name)}, ordenado por área y sección.</p></header>
-        ${groups}
+        <div class="dir-grid">${groups}</div>
         ${off.length ? `<section class="dir-group dir-group--muted" aria-labelledby="g-off"><h2 id="g-off">Rubros no activados en esta empresa</h2>
           <p>${off.map((a) => esc(a.label)).join(', ')}. Se activan desde Tienda Negocio360+ (en Herramientas).</p></section>` : ''}
         ${noRole.length ? `<p class="dir-note">Tu rol no incluye: ${noRole.map((a) => esc(a.label)).join(', ')}. Si las necesitás, pedí acceso a quien administra la empresa.</p>` : ''}
@@ -627,7 +636,8 @@
       track: { key: route, dest: route, href: d.href, label: d.fullLabel, sub: `${NAV.AREA[d.area].label} › ${sec.label}` },
       html: `<div class="page"><header class="page-head"><div class="ph-row"><h1 tabindex="-1">${esc(d.label)}</h1>${favButton({ key: route, dest: route, href: d.href, label: d.fullLabel, sub: `${NAV.AREA[d.area].label} › ${sec.label}` })}</div>
         <p class="page-sub">${esc(NAV.AREA[d.area].label)} › ${esc(sec.label)}</p></header>
-        <div class="placeholder" role="note"><p><strong>Pantalla de producción.</strong> En Negocio360 esta función abre su vista real (<code>${esc(route)}</code>). La maqueta V7 muestra cómo se llega a ella y con qué nombre; las pantallas interactivas son las del flujo de ventas, compras y caja.</p></div></div>`,
+        <div class="tarjeta n360-vacio" role="note"><span class="n360-vacio__icono">${icon(areaIcon(d.area))}</span><h2>Vista de referencia</h2>
+          <p class="mb-0">Esta función está disponible en el ERP. En la maqueta podés explorar dónde se encuentra.</p></div></div>`,
     };
   }
 
@@ -645,15 +655,16 @@
       kind: 'work', area: d.area, section: d.section, title: d.label,
       html: `<div class="page"><header class="page-head"><div class="ph-row"><h1 tabindex="-1">${esc(d.label)}</h1>${favButton(fav)}${cfg.cta && canDest(cfg.cta) ? link(cfg.cta, { cls: 'btn btn-primary ph-cta' }) : ''}</div>
         <p class="page-sub">${esc(branch().name)}</p></header>
-        <div class="filters">
-          <div class="field field--grow"><label for="f-q">${esc(cfg.filterLabel)}</label><input id="f-q" type="search" value="${esc(q)}" placeholder="${esc(cfg.placeholder)}" autocomplete="off"></div>
-          ${cfg.estados ? `<div class="field"><label for="f-estado">Estado</label><select id="f-estado">${cfg.estados.map(([v, l]) => `<option value="${v}"${v === est ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>` : ''}
+        <div class="tarjeta list-panel">
+        <div class="filters tarjeta-cabecera">
+          <div class="field field--grow"><label class="form-label" for="f-q">${esc(cfg.filterLabel)}</label><input class="form-control" id="f-q" type="search" value="${esc(q)}" placeholder="${esc(cfg.placeholder)}" autocomplete="off"></div>
+          ${cfg.estados ? `<div class="field"><label class="form-label" for="f-estado">Estado</label><select class="form-select" id="f-estado">${cfg.estados.map(([v, l]) => `<option value="${v}"${v === est ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></div>` : ''}
           <p class="f-count" id="f-count" aria-live="polite"></p>
         </div>
         <div class="table-wrap" role="region" aria-labelledby="tbl-cap" tabindex="0">
-          <table class="tbl"><caption id="tbl-cap" class="sr-only">${esc(d.label)}</caption>
+           <table class="tbl tabla"><caption id="tbl-cap" class="sr-only">${esc(d.label)}</caption>
           <thead><tr>${cfg.cols.map((c) => `<th scope="col"${c.num ? ' class="num"' : ''}>${c.h}</th>`).join('')}</tr></thead><tbody id="lst-body"></tbody></table>
-        </div></div>`,
+         </div></div></div>`,
       after() {
         const qi = byId('f-q');
         const se = byId('f-estado');
@@ -749,25 +760,27 @@
     return {
       kind: 'doc', area, section, title: `${DOC_TYPE[kind]} ${doc.folio}`, track: item,
       html: `<div class="page page--doc">
-        <header class="obj-head">
-          <p class="obj-kind">${esc(DOC_TYPE[kind])}</p>
-          <div class="ph-row"><h1 tabindex="-1">${esc(doc.folio)}</h1>${favButton(item)}</div>
-          <p class="obj-party">${esc(docParty(doc))} · RUC ${esc(doc.ruc)}</p>
+        <header class="obj-head tarjeta">
+          <div class="obj-top"><div class="obj-identity">
+            ${iconTile(areaIcon(area), 'cian')}
+            <div><p class="obj-kind">${esc(DOC_TYPE[kind])}</p><h1 tabindex="-1">${esc(doc.folio)}</h1>
+              <p class="obj-party">${esc(docParty(doc))} · RUC ${esc(doc.ruc)}</p></div>
+          </div>
+          <div class="obj-actions">${v.primary || ''}${favButton(item)}${v.more.length ? `<div class="dd">${disclosure('pnl-mas', `Más acciones ${icon('chevron-down')}`, 'btn btn-outline-secondary')}
+            <div class="popover popover--right" id="pnl-mas" hidden><ul class="pop-list">${v.more.map((m) => `<li>${m}</li>`).join('')}</ul></div></div>` : ''}</div></div>
           <div class="obj-status">${tag(v.st)}<span class="obj-fact">${v.fact}</span></div>
-          ${v.exception ? `<p class="obj-note obj-note--exception"><span class="sr-only">Atención: </span>${v.exception}</p>` : ''}
-          ${v.owner ? `<p class="obj-note">${v.owner}</p>` : ''}
-          ${v.done ? `<p class="obj-note obj-note--done">${v.done}</p>` : ''}
-          ${v.primary || v.more.length ? `<div class="obj-actions">${v.primary || ''}${v.more.length ? `<div class="dd">${disclosure('pnl-mas', `Más acciones ${icon('caret', 12)}`, 'btn btn-ghost')}
-            <div class="popover" id="pnl-mas" hidden><ul class="pop-list">${v.more.map((m) => `<li>${m}</li>`).join('')}</ul></div></div>` : ''}</div>` : ''}
-          <p class="obj-scope">${esc(scopeText(prefs.company, doc.branch))}${otherBranch ? ` · <span class="obj-scope-warn">documento de otra sucursal (estás en ${esc(branch().name)})</span>` : ''}</p>
+          ${v.exception ? `<p class="obj-note obj-note--exception n360-aviso n360-aviso--peligro">${icon('exclamation-circle-fill')}<span><span class="sr-only">Atención: </span>${v.exception}</span></p>` : ''}
+          ${v.owner ? `<p class="obj-note n360-aviso n360-aviso--info">${icon('info-circle-fill')}<span>${v.owner}</span></p>` : ''}
+          ${v.done ? `<p class="obj-note obj-note--done n360-aviso n360-aviso--exito">${icon('check-circle-fill')}<span>${v.done}</span></p>` : ''}
+          <p class="obj-scope">${icon('building')} ${esc(scopeText(prefs.company, doc.branch))}${otherBranch ? ` · <span class="obj-scope-warn">documento de otra sucursal (estás en ${esc(branch().name)})</span>` : ''}</p>
         </header>
         <div class="obj-body">${v.body}${historial(doc)}</div></div>`,
     };
   }
   const kv = (rows) => `<dl class="kv">${rows.map(([k, val]) => `<div><dt>${esc(k)}</dt><dd>${val}</dd></div>`).join('')}</dl>`;
-  const section = (title, html, id) => `<section class="obj-sec" aria-labelledby="${id}"><h2 id="${id}">${esc(title)}</h2>${html}</section>`;
+  const section = (title, html, id) => `<section class="obj-sec tarjeta" aria-labelledby="${id}"><header class="tarjeta-cabecera"><h2 class="tarjeta-titulo" id="${id}">${esc(title)}</h2></header>${html}</section>`;
   const historial = (doc) => section('Historial', `<ol class="timeline">${doc.eventos.slice().reverse().map((e) => `<li><span class="tl-date">${fdate(e.fecha)}</span> ${esc(e.texto)} <span class="tl-who">· ${esc(e.quien)}</span></li>`).join('')}</ol>`, 'h-hist');
-  const linesTable = (doc, extra = null) => `<div class="table-wrap" role="region" aria-label="Líneas" tabindex="0"><table class="tbl"><thead><tr><th scope="col">Producto</th><th scope="col" class="num">Cantidad</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Subtotal</th>${extra ? extra.head : ''}</tr></thead>
+  const linesTable = (doc, extra = null) => `<div class="table-wrap" role="region" aria-label="Líneas" tabindex="0"><table class="tbl tabla"><thead><tr><th scope="col">Producto</th><th scope="col" class="num">Cantidad</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Subtotal</th>${extra ? extra.head : ''}</tr></thead>
     <tbody>${doc.lineas.map((l) => `<tr><td>${esc(productName(l.sku))}</td><td class="num">${fmt(l.cant)}</td><td class="num">${fmt(l.precio)}</td><td class="num">${fmt(l.cant * l.precio)}</td>${extra ? extra.cell(l) : ''}</tr>`).join('')}</tbody></table></div>`;
   const nextBy = (op, verb) => `<strong>Siguiente paso:</strong> ${verb}. Lo hace ${esc(whoHas(op))}.`;
 
@@ -849,7 +862,7 @@
         st, fact: `Total ${gs(st.total)} · Pagado ${gs(st.paid)}${st.payable > 0 ? ` · A pagar ahora ${gs(st.payable)}` : ''}`,
         primary, owner, exception, more,
         done: st.code === 'pagada' ? 'Pagada completa. No quedan pasos pendientes.' : '',
-        body: section('Pedido, recibido y facturado', `<div class="table-wrap" role="region" aria-label="Comparación" tabindex="0"><table class="tbl tbl--compare"><thead><tr><th scope="col">${esc(productName(fp.sku))}</th><th scope="col" class="num">Unidades</th><th scope="col" class="num">Monto (Gs.)</th></tr></thead><tbody>
+        body: section('Pedido, recibido y facturado', `<div class="table-wrap" role="region" aria-label="Comparación" tabindex="0"><table class="tbl tabla tbl--compare"><thead><tr><th scope="col">${esc(productName(fp.sku))}</th><th scope="col" class="num">Unidades</th><th scope="col" class="num">Monto (Gs.)</th></tr></thead><tbody>
             ${row('Pedido', st.oc ? sum(st.oc.lineas, (l) => l.cant) : st.cant, (st.oc ? sum(st.oc.lineas, (l) => l.cant) : st.cant) * fp.precio)}${row('Recibido', st.recv, st.recv * fp.precio)}${row('Facturado', st.cant, st.total)}</tbody></table></div>`, 'h-cmp')
           + section('Detalle', kv([['Proveedor', esc(fp.proveedor)], ['RUC', esc(fp.ruc)], ['Fecha', fdate(fp.fecha)], ['Vencimiento', fdate(fp.vence)], ['Precio unitario', gs(fp.precio)]]), 'h-det')
           + (fp.pagos.length ? section('Pagos', `<ul class="plain">${fp.pagos.map((p) => `<li>${fdate(p.fecha)} · ${gs(p.monto)} · ${esc(p.cuenta)}</li>`).join('')}</ul>`, 'h-pag') : '')
@@ -864,12 +877,12 @@
   const usedTokens = new Set();
   const token = () => Math.random().toString(36).slice(2);
   function fieldHtml({ id, label, input, hint }) {
-    return `<div class="field">${label ? `<label for="${id}">${label}</label>` : ''}${hint ? `<p class="hint" id="h-${id}">${hint}</p>` : ''}${input}<p class="field-error" id="e-${id}" hidden></p></div>`;
+    return `<div class="field">${label ? `<label class="form-label" for="${id}">${label}</label>` : ''}${hint ? `<p class="hint" id="h-${id}">${hint}</p>` : ''}${input}<p class="form-error field-error" id="e-${id}" hidden></p></div>`;
   }
   const describedby = (id, hint) => `aria-describedby="${hint ? `h-${id} ` : ''}e-${id}"`;
   function tip(key, text, focusId) {
     if (userData().tips[key]) return '';
-    return `<div class="tip" role="note" data-tip="${key}"><p>${text}</p><button type="button" class="btn btn-small btn-ghost" data-tip-dismiss="${key}" data-tip-focus="${focusId}">Entendido</button></div>`;
+    return `<div class="tip n360-aviso n360-aviso--info" role="note" data-tip="${key}">${icon('info-circle-fill')}<p>${text}</p><button type="button" class="btn btn-sm btn-outline-secondary" data-tip-dismiss="${key}" data-tip-focus="${focusId}">Entendido</button></div>`;
   }
   function markTip(key) { const u = userData(); u.tips[key] = TODAY; saveUser(u); }
   function showErrors(form, errs) {
@@ -886,10 +899,10 @@
     return false;
   }
   function formHtml({ formId, body, submit, scope }) {
-    return `<form class="form" data-form="${formId}" novalidate><input type="hidden" name="token" value="${token()}">
+    return `<form class="form tarjeta" data-form="${formId}" novalidate><input type="hidden" name="token" value="${token()}">
           ${body}
           <p class="scope">Se registra en <strong>${esc(scope || scopeText())}</strong>.</p>
-          <div class="form-actions"><button type="submit" class="btn btn-primary">${esc(submit)}</button><button type="button" class="btn btn-ghost" data-cancel>Cancelar</button></div>
+           <div class="formulario-acciones"><button type="button" class="btn btn-outline-secondary" data-cancel>Cancelar</button><button type="submit" class="btn btn-primary">${esc(submit)}</button></div>
         </form>`;
   }
   function formShell(o) {
@@ -935,15 +948,15 @@
       const st = fvState(f);
       if (st.saldo <= 0) return inArea(pageMessage('Registrar cobro', `La factura ${docLink('fv', f)} ya está cobrada. No hay saldo pendiente.`), 'finanzas', 'cobros');
       body += docSummary('fv', f, `saldo ${gs(st.saldo)}`) + `<input type="hidden" name="factura" value="${f.id}">`;
-      body += fieldHtml({ id: 'monto', label: 'Monto a cobrar (Gs.)', hint: `Hasta ${gs(st.saldo)}.`, input: `<input id="monto" name="monto" inputmode="numeric" autocomplete="off" value="${fmt(st.saldo)}" ${describedby('monto', true)} data-max="${st.saldo}" required>` });
+      body += fieldHtml({ id: 'monto', label: 'Monto a cobrar (Gs.)', hint: `Hasta ${gs(st.saldo)}.`, input: `<input class="form-control" id="monto" name="monto" inputmode="numeric" autocomplete="off" value="${fmt(st.saldo)}" ${describedby('monto', true)} data-max="${st.saldo}" required>` });
     } else {
       const pend = inBranch(cdata().facturas).filter((x) => fvState(x).saldo > 0);
-      body += fieldHtml({ id: 'factura', label: 'Factura', input: `<select id="factura" name="factura" ${describedby('factura')} required><option value="">Elegí una factura</option>${pend.map((x) => `<option value="${x.id}">${esc(x.folio)} · ${esc(x.cliente)} · saldo ${gs(fvState(x).saldo)}</option>`).join('')}</select>` });
-      body += fieldHtml({ id: 'monto', label: 'Monto a cobrar (Gs.)', input: `<input id="monto" name="monto" inputmode="numeric" autocomplete="off" ${describedby('monto')} required>` });
+      body += fieldHtml({ id: 'factura', label: 'Factura', input: `<select class="form-select" id="factura" name="factura" ${describedby('factura')} required><option value="">Elegí una factura</option>${pend.map((x) => `<option value="${x.id}">${esc(x.folio)} · ${esc(x.cliente)} · saldo ${gs(fvState(x).saldo)}</option>`).join('')}</select>` });
+      body += fieldHtml({ id: 'monto', label: 'Monto a cobrar (Gs.)', input: `<input class="form-control" id="monto" name="monto" inputmode="numeric" autocomplete="off" ${describedby('monto')} required>` });
     }
     body += tip('cobro-parcial', 'Podés cobrar solo una parte. El saldo que falte queda pendiente en la factura y la podés volver a cobrar después.', 'medio');
-    body += fieldHtml({ id: 'medio', label: 'Medio de pago', input: `<select id="medio" name="medio"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Cheque</option></select>` });
-    body += fieldHtml({ id: 'cuenta', label: 'Cuenta de destino', input: `<select id="cuenta" name="cuenta"><option>Caja ${esc(branch().name)}</option><option>Banco Itaú · Cta. cte.</option></select>` });
+    body += fieldHtml({ id: 'medio', label: 'Medio de pago', input: `<select class="form-select" id="medio" name="medio"><option>Efectivo</option><option>Transferencia</option><option>Tarjeta</option><option>Cheque</option></select>` });
+    body += fieldHtml({ id: 'cuenta', label: 'Cuenta de destino', input: `<select class="form-select" id="cuenta" name="cuenta"><option>Caja ${esc(branch().name)}</option><option>Banco Itaú · Cta. cte.</option></select>` });
     body += `<details class="help"><summary>Ayuda sobre cobros</summary><p>Un cobro reduce el saldo de la factura. Si cobrás menos que el saldo, la factura sigue en «Cuentas a cobrar» con lo que falte. Para devolver mercadería usá una nota de crédito, no un cobro negativo.</p></details>`;
     return formShell({ area: 'finanzas', sectionSlug: 'cobros', title: 'Registrar cobro', formId: 'cobro', body, submit: 'Registrar cobro', scope: f ? scopeText(prefs.company, f.branch) : null });
   }
@@ -958,13 +971,13 @@
       const st = fpState(fp);
       if (st.payable <= 0) return pageMessage('Registrar pago', `La factura ${docLink('fp', fp)} no tiene montos aprobados para pagar ahora (${esc(st.tag.toLowerCase())}).`);
       body += docSummary('fp', fp, `a pagar ${gs(st.payable)}`) + `<input type="hidden" name="factura" value="${fp.id}">`;
-      body += fieldHtml({ id: 'monto', label: 'Monto a pagar (Gs.)', hint: `Hasta ${gs(st.payable)}.`, input: `<input id="monto" name="monto" inputmode="numeric" autocomplete="off" value="${fmt(st.payable)}" ${describedby('monto', true)} required>` });
+      body += fieldHtml({ id: 'monto', label: 'Monto a pagar (Gs.)', hint: `Hasta ${gs(st.payable)}.`, input: `<input class="form-control" id="monto" name="monto" inputmode="numeric" autocomplete="off" value="${fmt(st.payable)}" ${describedby('monto', true)} required>` });
     } else {
       const pend = inBranch(cdata().fprov).filter((x) => fpState(x).payable > 0);
-      body += fieldHtml({ id: 'factura', label: 'Factura de proveedor', input: `<select id="factura" name="factura" ${describedby('factura')} required><option value="">Elegí una factura</option>${pend.map((x) => `<option value="${x.id}">${esc(x.folio)} · ${esc(x.proveedor)} · ${gs(fpState(x).payable)}</option>`).join('')}</select>` });
-      body += fieldHtml({ id: 'monto', label: 'Monto a pagar (Gs.)', input: `<input id="monto" name="monto" inputmode="numeric" autocomplete="off" ${describedby('monto')} required>` });
+      body += fieldHtml({ id: 'factura', label: 'Factura de proveedor', input: `<select class="form-select" id="factura" name="factura" ${describedby('factura')} required><option value="">Elegí una factura</option>${pend.map((x) => `<option value="${x.id}">${esc(x.folio)} · ${esc(x.proveedor)} · ${gs(fpState(x).payable)}</option>`).join('')}</select>` });
+      body += fieldHtml({ id: 'monto', label: 'Monto a pagar (Gs.)', input: `<input class="form-control" id="monto" name="monto" inputmode="numeric" autocomplete="off" ${describedby('monto')} required>` });
     }
-    body += fieldHtml({ id: 'cuenta', label: 'Cuenta de origen', input: `<select id="cuenta" name="cuenta"><option>Banco Itaú · Cta. cte.</option><option>Caja ${esc(branch().name)}</option></select>` });
+    body += fieldHtml({ id: 'cuenta', label: 'Cuenta de origen', input: `<select class="form-select" id="cuenta" name="cuenta"><option>Banco Itaú · Cta. cte.</option><option>Caja ${esc(branch().name)}</option></select>` });
     return formShell({ area: 'finanzas', sectionSlug: 'pagos', title: 'Registrar pago', formId: 'pago', body, submit: 'Registrar pago' });
   }
 
@@ -986,7 +999,7 @@
     let body = docSummary('oc', o, `${st.pend} u. pendientes`) + `<input type="hidden" name="orden" value="${o.id}">`;
     body += `<fieldset class="fs"><legend>Cantidades recibidas hoy</legend>${o.lineas.map((l, i) => l.cant - l.recibido <= 0 ? '' : fieldHtml({
       id: 'q' + i, label: `${esc(productName(l.sku))}`, hint: `Pedido ${fmt(l.cant)} · ya recibido ${fmt(l.recibido)} · pendiente ${fmt(l.cant - l.recibido)}`,
-      input: `<input id="q${i}" name="q${i}" inputmode="numeric" autocomplete="off" value="${l.cant - l.recibido}" ${describedby('q' + i, true)} data-max="${l.cant - l.recibido}">`,
+      input: `<input class="form-control" id="q${i}" name="q${i}" inputmode="numeric" autocomplete="off" value="${l.cant - l.recibido}" ${describedby('q' + i, true)} data-max="${l.cant - l.recibido}">`,
     })).join('')}${tip('recepcion-parcial', 'Podés guardar solo lo que llegó hoy. Lo que falte seguirá pendiente en esta orden y la factura del proveedor lo va a mostrar.', 'q0')}</fieldset>`;
     body += `<details class="help"><summary>Ayuda sobre recepciones</summary><p>La recepción suma existencias en el depósito de la orden. Si llega menos de lo pedido, registrá lo recibido: la orden queda en «Recepción parcial» y el pago del proveedor se puede retener hasta que llegue el resto.</p></details>`;
     return formShell({ area: 'stock', sectionSlug: 'recepciones', title: 'Registrar recepción', formId: 'recepcion', body, submit: 'Registrar recepción', scope: scopeText(prefs.company, o.branch) });
@@ -1016,7 +1029,7 @@
     const ped = p.doc;
     if (ped.estado !== 'aprobado') return pageMessage('Facturar pedido', `El pedido ${docLink('ped', ped)} ya está facturado.`);
     const body = docSummary('ped', ped, gs(totalOf(ped))) + `<input type="hidden" name="pedido" value="${ped.id}">` + linesTable(ped)
-      + fieldHtml({ id: 'condicion', label: 'Condición de venta', input: `<select id="condicion" name="condicion"><option>Crédito 30 días</option><option>Contado</option></select>` })
+      + fieldHtml({ id: 'condicion', label: 'Condición de venta', input: `<select class="form-select" id="condicion" name="condicion"><option>Crédito 30 días</option><option>Contado</option></select>` })
       + `<p class="hint">Timbrado 15845123 · punto de expedición 001-001.</p>`;
     return formShell({ area: 'ventas', sectionSlug: 'facturacion', title: 'Facturar pedido', formId: 'facturar', body, submit: 'Emitir factura' });
   }
@@ -1147,12 +1160,16 @@
   function posTicketHtml() {
     const items = Object.entries(pos).filter(([, q]) => q > 0);
     const total = sum(items, ([sku, q]) => q * cdata().productos.find((p) => p.sku === sku).precio);
-    return `<h2 id="h-ticket">Ticket</h2>
-      ${items.length ? `<ul class="ticket">${items.map(([sku, q]) => { const p = cdata().productos.find((x) => x.sku === sku); return `<li><span>${q} × ${esc(p.nombre)}</span><span class="num">${fmt(q * p.precio)}</span><button type="button" class="btn btn-small btn-ghost" data-pos-remove="${sku}">Quitar<span class="sr-only"> ${esc(p.nombre)}</span></button></li>`; }).join('')}</ul>`
-        : '<p class="empty">Tocá un producto para agregarlo.</p>'}
-      <p class="ticket-total">Total <strong>${gs(total)}</strong></p>
-      <div class="field"><label for="pos-medio">Medio de pago</label><select id="pos-medio"><option>Efectivo</option><option>Tarjeta</option><option>QR</option></select></div>
-      <button type="button" class="btn btn-primary btn-block" data-pos-charge${items.length ? '' : ' disabled'}>Cobrar ${gs(total)}</button>`;
+    return `<header class="pos-panel__cabecera"><h2 id="h-ticket">${icon('receipt')} Ticket</h2></header>
+      <div class="pos-panel__cuerpo">
+        ${items.length ? `<ul class="ticket pos-carrito">${items.map(([sku, q]) => { const p = cdata().productos.find((x) => x.sku === sku); return `<li class="pos-linea"><span class="pos-linea__articulo">${q} × ${esc(p.nombre)}</span><span class="num">${fmt(q * p.precio)}</span><button type="button" class="btn btn-sm btn-outline-secondary" data-pos-remove="${sku}">Quitar<span class="sr-only"> ${esc(p.nombre)}</span></button></li>`; }).join('')}</ul>`
+          : '<p class="pos-carrito-vacio">Tocá un producto para agregarlo.</p>'}
+      </div>
+      <p class="ticket-total pos-total">Total <strong>${gs(total)}</strong></p>
+      <div class="pos-panel__cuerpo pos-payment">
+        <div class="field"><label class="form-label" for="pos-medio">Medio de pago</label><select class="form-select" id="pos-medio"><option>Efectivo</option><option>Tarjeta</option><option>QR</option></select></div>
+        <button type="button" class="btn btn-primary w-100" data-pos-charge${items.length ? '' : ' disabled'}>${icon('credit-card')} Cobrar ${gs(total)}</button>
+      </div>`;
   }
   function pageCaja() {
     if (!canDest('/pos')) return noAccess('ventas');
@@ -1165,13 +1182,13 @@
       return { ...base, html: `<div class="page page--form">${head(`Caja cerrada · ${esc(branch().name)}`)}
         ${uc ? `<p class="lead">Último cierre hoy a las ${uc.hora}: ${uc.tickets} ${plural(uc.tickets, 'ticket', 'tickets')} · ${gs(uc.total)} · diferencia ${gs(uc.diferencia)}.</p>` : ''}
         <h2 class="h-sub">Abrir caja</h2>
-        ${formHtml({ formId: 'abrir-caja', submit: 'Abrir caja', body: fieldHtml({ id: 'fondo', label: 'Fondo inicial en efectivo (Gs.)', input: `<input id="fondo" name="fondo" inputmode="numeric" autocomplete="off" value="500.000">` }) })}</div>` };
+        ${formHtml({ formId: 'abrir-caja', submit: 'Abrir caja', body: fieldHtml({ id: 'fondo', label: 'Fondo inicial en efectivo (Gs.)', input: `<input class="form-control" id="fondo" name="fondo" inputmode="numeric" autocomplete="off" value="500.000">` }) })}</div>` };
     }
     if (paso === 'cierre') {
       const esperado = caja.fondo + sum(caja.tickets.filter((t) => t.medio === 'Efectivo'), (t) => t.total);
       const f = formShell({ area: 'ventas', sectionSlug: 'caja', title: 'Cerrar caja', formId: 'cerrar-caja', submit: 'Cerrar caja',
         body: kv([['Fondo inicial', gs(caja.fondo)], ['Ventas en efectivo', gs(esperado - caja.fondo)], ['Efectivo esperado', `<strong>${gs(esperado)}</strong>`], ['Otros medios', gs(sum(caja.tickets.filter((t) => t.medio !== 'Efectivo'), (t) => t.total))]])
-          + fieldHtml({ id: 'contado', label: 'Efectivo contado (Gs.)', input: `<input id="contado" name="contado" inputmode="numeric" autocomplete="off" ${describedby('contado')} data-esperado="${esperado}">` })
+          + fieldHtml({ id: 'contado', label: 'Efectivo contado (Gs.)', input: `<input class="form-control" id="contado" name="contado" inputmode="numeric" autocomplete="off" ${describedby('contado')} data-esperado="${esperado}">` })
           + '<p class="hint" id="dif-live" aria-live="polite"></p>'
           + tip('caja-cierre', 'Si el conteo no coincide, igual podés cerrar: la diferencia queda registrada en el cierre para revisarla.', 'contado') });
       return { ...f, ...base, title: 'Cerrar caja', after() { const i = byId('contado'); i.addEventListener('input', () => { const d = parseMoney(i.value) - Number(i.dataset.esperado); byId('dif-live').textContent = i.value.trim() ? (d === 0 ? 'Coincide con lo esperado.' : `Diferencia: ${gs(d)}`) : ''; }); } };
@@ -1179,13 +1196,14 @@
     const tot = sum(caja.tickets, (t) => t.total);
     return {
       ...base,
-      html: `<div class="page page--pos">${head(`Caja abierta desde las ${esc(caja.apertura)} · ${esc(caja.cajero)} · ${esc(branch().name)}`)}
-        <div class="pos-grid">
-          <section aria-labelledby="h-prod"><h2 id="h-prod">Productos</h2><ul class="pos-products">${cdata().productos.map((p) => `<li><button type="button" class="pos-prod" data-pos-add="${p.sku}"><span class="pp-name">${esc(p.nombre)}</span><span class="pp-price">${gs(p.precio)}</span></button></li>`).join('')}</ul></section>
-          <section class="pos-ticket" id="pos-ticket" aria-labelledby="h-ticket">${posTicketHtml()}</section>
+      html: `<div class="page page--pos pos-mostrador">${head(`Caja abierta desde las ${esc(caja.apertura)} · ${esc(caja.cajero)} · ${esc(branch().name)}`)}
+        <div class="pos-grid pos-columnas">
+          <section class="tarjeta pos-panel" aria-labelledby="h-prod"><header class="pos-panel__cabecera"><h2 id="h-prod">${icon('box-seam')} Productos</h2></header>
+            <div class="pos-panel__cuerpo"><ul class="pos-productos">${cdata().productos.map((p) => `<li><button type="button" class="pos-prod pos-producto" data-pos-add="${p.sku}"><span><strong>${esc(p.nombre)}</strong><small>${esc(p.sku)}</small></span><span class="pos-precio">${gs(p.precio)}</span></button></li>`).join('')}</ul></div></section>
+          <section class="tarjeta pos-panel pos-ticket" id="pos-ticket" aria-labelledby="h-ticket">${posTicketHtml()}</section>
         </div>
-        <section class="pos-turno" aria-labelledby="h-turno"><h2 id="h-turno">Tu turno</h2><p id="pos-turno-text">${caja.tickets.length} ${plural(caja.tickets.length, 'ticket', 'tickets')} · ${gs(tot)}</p>
-          ${link('/pos', { params: { paso: 'cierre' }, text: 'Cerrar caja', variant: true, cls: 'btn btn-ghost' })}</section></div>`,
+        <section class="turn-summary tarjeta" aria-labelledby="h-turno"><h2 class="tarjeta-titulo" id="h-turno">${icon('display')} Tu turno</h2><p id="pos-turno-text">${caja.tickets.length} ${plural(caja.tickets.length, 'ticket', 'tickets')} · ${gs(tot)}</p>
+          ${link('/pos', { params: { paso: 'cierre' }, text: 'Cerrar caja', variant: true, cls: 'btn btn-outline-secondary' })}</section></div>`,
     };
   }
 
@@ -1201,7 +1219,7 @@
     return {
       kind: 'tech', title: 'Mapa técnico de rutas',
       html: `<div class="page"><header class="page-head"><h1 tabindex="-1">Mapa técnico de rutas</h1><p class="page-sub">Vista de auditoría de la maqueta: no forma parte del producto. ${NAV.RAW.length} rutas del inventario y su ubicación en V7.</p></header>
-        <div class="table-wrap" role="region" aria-label="Rutas" tabindex="0"><table class="tbl tbl--dense"><thead><tr><th scope="col">Ruta</th><th scope="col">Nombre V7</th><th scope="col">Ubicación</th><th scope="col">Tipo</th><th scope="col">Nivel</th><th scope="col">Permiso</th><th scope="col">Capacidad</th></tr></thead><tbody>${rows}</tbody></table></div></div>`,
+        <div class="table-wrap tarjeta" role="region" aria-label="Rutas" tabindex="0"><table class="tbl tabla tabla-compacta"><thead><tr><th scope="col">Ruta</th><th scope="col">Nombre V7</th><th scope="col">Ubicación</th><th scope="col">Tipo</th><th scope="col">Nivel</th><th scope="col">Permiso</th><th scope="col">Capacidad</th></tr></thead><tbody>${rows}</tbody></table></div></div>`,
     };
   }
 
@@ -1242,12 +1260,12 @@
   function renderPalette() {
     const res = searchAll(palQ.value);
     const grp = (id, title, items) => (items.length ? `<div class="pal-group"><h3 id="${id}">${title}</h3><ul aria-labelledby="${id}">${items.join('')}</ul></div>` : '');
-    const item = (href, dest, label, path) => `<li><a class="pal-item" href="${esc(href)}" data-dest="${esc(dest)}" data-label-variant><span class="pal-name">${esc(label)}</span>${path ? `<span class="sr-only"> — </span><span class="pal-path">${esc(path)}</span>` : ''}</a></li>`;
-    const html = grp('pg-rec', 'Recientes', res.recents.map((x) => item(x.href, x.dest || x.key, x.label, x.sub)))
-      + grp('pg-acc', 'Acciones', res.acts.map((d) => item(d.href, d.id, d.fullLabel, pathOf(d))))
-      + grp('pg-pan', 'Pantallas', res.screens.map((d) => item(d.href, d.id, d.fullLabel, pathOf(d))))
-      + grp('pg-doc', 'Documentos', res.docs.map(({ kind, doc }) => item(docHref(kind, doc), `doc:${kind}:${doc.id}`, `${DOC_TYPE[kind]} ${doc.folio}`, `${docParty(doc)} · ${branch(prefs.company, doc.branch).name}`)))
-      + grp('pg-pro', 'Productos', res.prods.map((p) => item(hrefOf('/stock/inventario', { q: p.sku }), '/stock/inventario', `${p.nombre} (${p.sku})`, 'Stock › Inventario')));
+    const item = (href, dest, label, path, glyph) => `<li><a class="pal-item n360-buscador__item" href="${esc(href)}" data-dest="${esc(dest)}" data-label-variant>${icon(glyph)}<span><strong>${esc(label)}</strong>${path ? `<span class="sr-only"> — </span><small>${esc(path)}</small>` : ''}</span></a></li>`;
+    const html = grp('pg-rec', 'Recientes', res.recents.map((x) => item(x.href, x.dest || x.key, x.label, x.sub, 'clock-history')))
+      + grp('pg-acc', 'Acciones', res.acts.map((d) => item(d.href, d.id, d.fullLabel, pathOf(d), 'plus-lg')))
+      + grp('pg-pan', 'Pantallas', res.screens.map((d) => item(d.href, d.id, d.fullLabel, pathOf(d), areaIcon(d.area))))
+      + grp('pg-doc', 'Documentos', res.docs.map(({ kind, doc }) => item(docHref(kind, doc), `doc:${kind}:${doc.id}`, `${DOC_TYPE[kind]} ${doc.folio}`, `${docParty(doc)} · ${branch(prefs.company, doc.branch).name}`, 'file-earmark-text')))
+      + grp('pg-pro', 'Productos', res.prods.map((p) => item(hrefOf('/stock/inventario', { q: p.sku }), '/stock/inventario', `${p.nombre} (${p.sku})`, 'Stock › Inventario', 'box-seam')));
     byId('pal-results').innerHTML = html || `<p class="pal-empty">Sin resultados para «${esc(palQ.value)}». Probá con otra palabra o explorá «Áreas».</p>`;
     const n = res.acts.length + res.screens.length + res.docs.length + res.prods.length;
     byId('pal-status').textContent = palQ.value.trim() ? (n ? `${n} ${plural(n, 'resultado', 'resultados')}` : 'Sin resultados') : '';
@@ -1408,7 +1426,7 @@
   main.addEventListener('input', (e) => { const f = e.target.closest('form[data-form]'); if (f) f.dataset.dirty = '1'; });
 
   document.addEventListener('keydown', (e) => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    if (!byId('sim').open && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
       if (palette.open) palette.close(); else openPalette(document.activeElement);
       return;
@@ -1423,23 +1441,52 @@
   /* ---------------------------------------------------------------------- */
   /* Simulador (fuera del producto)                                          */
   /* ---------------------------------------------------------------------- */
+  const sim = byId('sim');
   const simRole = byId('sim-role');
+  const simFeedback = byId('sim-feedback');
+  byId('sim-open').addEventListener('click', () => {
+    simFeedback.textContent = '';
+    sim.showModal();
+  });
+  byId('sim-map').addEventListener('click', () => sim.close());
   simRole.innerHTML = Object.entries(NAV.ROLES).map(([id, r]) => `<option value="${id}"${id === prefs.role ? ' selected' : ''}>${esc(r.label)} — ${esc(r.name)}</option>`).join('');
-  simRole.addEventListener('change', () => { prefs.role = simRole.value; savePrefs(); pos = {}; go('#/'); });
+  simRole.addEventListener('change', () => {
+    sim.close();
+    prefs.role = simRole.value;
+    savePrefs();
+    pos = {};
+    go('#/');
+  });
   const simNueva = byId('sim-empresa-nueva');
   simNueva.checked = prefs.empresaNueva;
-  simNueva.addEventListener('change', () => { prefs.empresaNueva = simNueva.checked; savePrefs(); render(); });
+  simNueva.addEventListener('change', () => {
+    sim.close();
+    prefs.empresaNueva = simNueva.checked;
+    savePrefs();
+    render();
+  });
   const simWidth = byId('sim-width');
   const applyWidth = () => { byId('frame').dataset.width = prefs.width; simWidth.value = prefs.width; };
-  simWidth.addEventListener('change', () => { prefs.width = simWidth.value; savePrefs(); applyWidth(); });
-  byId('sim-persona').addEventListener('click', () => { localStorage.removeItem(UKEY(prefs.role)); render(); toast(`Persona nueva en el puesto: sin recientes, favoritos ni ayudas vistas (${role().label}).`); });
+  simWidth.addEventListener('change', () => {
+    sim.close();
+    prefs.width = simWidth.value;
+    savePrefs();
+    applyWidth();
+    window.scrollTo(0, 0);
+    focusHeading();
+  });
+  byId('sim-persona').addEventListener('click', () => {
+    localStorage.removeItem(UKEY(prefs.role));
+    render();
+    simFeedback.textContent = `Persona nueva en el puesto: sin recientes, favoritos ni ayudas vistas (${role().label}).`;
+  });
   byId('sim-reset').addEventListener('click', () => {
     data = DEMO.reset();
     Object.keys(NAV.ROLES).forEach((r) => localStorage.removeItem(UKEY(r)));
     Object.keys(sessionStorage).filter((k) => k.startsWith('ret:')).forEach((k) => sessionStorage.removeItem(k));
     pos = {};
     render();
-    toast('Datos de demostración reiniciados.');
+    simFeedback.textContent = 'Datos de demostración reiniciados.';
   });
   applyWidth();
 

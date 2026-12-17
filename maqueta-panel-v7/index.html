@@ -5,52 +5,75 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Maqueta UX V7 de Negocio360: navegación sin menú lateral, directorio completo y flujo guiado por el estado del documento." />
   <title>Negocio360 · Maqueta V7</title>
-  <link rel="icon" href="data:," />
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fuentes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/vendor/bootstrap/5.3.3/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/1.11.3/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/negocio360.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <aside class="sim" aria-label="Simulador de la maqueta (no forma parte del producto)">
-    <strong class="sim-title">Maqueta V7</strong>
-    <label class="sim-field">Rol <select id="sim-role"></select></label>
-    <label class="sim-field sim-check"><input type="checkbox" id="sim-empresa-nueva" /> Empresa en puesta en marcha</label>
-    <button type="button" class="sim-btn" id="sim-persona">Persona nueva en el puesto</button>
-    <label class="sim-field">Ancho
-      <select id="sim-width">
-        <option value="desktop">Pantalla completa</option>
-        <option value="1280">1280 px</option>
-        <option value="1127">1127 px</option>
-        <option value="390">Móvil 390 px</option>
-      </select>
-    </label>
-    <button type="button" class="sim-btn" id="sim-reset">Reiniciar datos</button>
-    <a class="sim-link" href="#/mapa-tecnico">Mapa técnico de rutas</a>
-  </aside>
-
   <div class="frame" id="frame">
     <div class="app" id="app">
       <header class="topbar" id="topbar"></header>
       <div id="localnav-slot"></div>
-      <main id="main" tabindex="-1"></main>
+      <main class="n360-contenido" id="main" tabindex="-1"></main>
+      <footer class="n360-pie">
+        <span>Negocio360 · ERP multiempresa · Tecnología de <strong>Terch</strong></span>
+        <button type="button" class="sim-toggle" id="sim-open"><i class="bi bi-sliders" aria-hidden="true"></i> Configurar demo</button>
+      </footer>
       <nav class="bottombar" id="bottombar" aria-label="Accesos rápidos"></nav>
     </div>
   </div>
 
-  <dialog class="palette" id="palette" aria-labelledby="pal-title">
-    <form method="dialog" class="pal-head">
-      <h2 id="pal-title" class="sr-only">Buscar en Negocio360</h2>
-      <label for="pal-q" class="pal-label">Buscar en Negocio360</label>
-      <div class="pal-row">
-        <input id="pal-q" type="search" autocomplete="off" placeholder="Pantalla, acción, folio, cliente o SKU" aria-describedby="pal-hint" />
-        <button type="submit" class="btn btn-ghost btn-small" value="close">Cerrar</button>
-      </div>
-      <p id="pal-hint" class="pal-hint">Flechas para moverte · Enter abre el primero · Esc cierra</p>
+  <dialog id="sim" aria-labelledby="sim-title">
+    <form method="dialog" class="n360-dialog__cabecera">
+      <h2 id="sim-title" class="n360-dialog__titulo">Configurar demo</h2>
+      <button type="submit" class="btn-close" aria-label="Cerrar"></button>
     </form>
+    <div class="n360-dialog__cuerpo">
+      <p class="mb-3">Controles de la maqueta V7. Los datos son ficticios.</p>
+      <div class="field">
+        <label class="form-label" for="sim-role">Rol</label>
+        <select class="form-select" id="sim-role"></select>
+      </div>
+      <div class="field">
+        <label class="form-label" for="sim-width">Ancho</label>
+        <select class="form-select" id="sim-width">
+          <option value="desktop">Pantalla completa</option>
+          <option value="1280">1280 px</option>
+          <option value="1127">1127 px</option>
+          <option value="390">Móvil 390 px</option>
+        </select>
+      </div>
+      <label class="campo-checkbox"><input type="checkbox" id="sim-empresa-nueva" /> Empresa en puesta en marcha</label>
+    </div>
+    <div class="n360-dialog__pie">
+      <a class="btn btn-link" id="sim-map" href="#/mapa-tecnico">Mapa técnico</a>
+      <button type="button" class="btn btn-outline-secondary" id="sim-persona">Persona nueva en el puesto</button>
+      <button type="button" class="btn btn-outline-secondary" id="sim-reset">Reiniciar datos</button>
+    </div>
+    <p class="sim-feedback" id="sim-feedback" role="status"></p>
+  </dialog>
+
+  <dialog class="palette" id="palette" aria-labelledby="pal-title">
+    <form method="dialog" class="n360-dialog__cabecera">
+      <h2 id="pal-title" class="n360-dialog__titulo">Buscar en Negocio360</h2>
+      <button type="submit" class="btn-close" aria-label="Cerrar"></button>
+    </form>
+    <div class="n360-dialog__cuerpo pal-head">
+      <label class="n360-buscador__entrada">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="pal-q" type="search" aria-label="Buscar en Negocio360" autocomplete="off" placeholder="Pantalla, acción, folio, cliente o SKU" aria-describedby="pal-hint" />
+      </label>
+    </div>
     <p id="pal-status" class="sr-only" role="status"></p>
-    <div id="pal-results" class="pal-results"></div>
+    <div id="pal-results" class="pal-results n360-dialog__cuerpo"></div>
+    <p id="pal-hint" class="n360-dialog__pie pal-hint">Flechas para moverte · Enter abre el primero · Esc cierra</p>
   </dialog>
 
   <div id="live" class="sr-only" role="status" aria-live="polite"></div>
-  <div id="toast" class="toast" aria-hidden="true"></div>
+  <div id="toast" class="demo-toast" aria-hidden="true"></div>
 
   <script src="catalog-data.js"></script>
   <script src="nav-catalog.js"></script>
