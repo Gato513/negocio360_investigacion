@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Maqueta UX V7 de Negocio360: navegación sin menú lateral, directorio completo y flujo guiado por el estado del documento." />
+  <title>Negocio360 · Maqueta V7</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <aside class="sim" aria-label="Simulador de la maqueta (no forma parte del producto)">
+    <strong class="sim-title">Maqueta V7</strong>
+    <label class="sim-field">Rol <select id="sim-role"></select></label>
+    <label class="sim-field sim-check"><input type="checkbox" id="sim-empresa-nueva" /> Empresa en puesta en marcha</label>
+    <button type="button" class="sim-btn" id="sim-persona">Persona nueva en el puesto</button>
+    <label class="sim-field">Ancho
+      <select id="sim-width">
+        <option value="desktop">Pantalla completa</option>
+        <option value="1280">1280 px</option>
+        <option value="1127">1127 px</option>
+        <option value="390">Móvil 390 px</option>
+      </select>
+    </label>
+    <button type="button" class="sim-btn" id="sim-reset">Reiniciar datos</button>
+    <a class="sim-link" href="#/mapa-tecnico">Mapa técnico de rutas</a>
+  </aside>
+
+  <div class="frame" id="frame">
+    <div class="app" id="app">
+      <header class="topbar" id="topbar"></header>
+      <div id="localnav-slot"></div>
+      <main id="main" tabindex="-1"></main>
+      <nav class="bottombar" id="bottombar" aria-label="Accesos rápidos"></nav>
+    </div>
+  </div>
+
+  <dialog class="palette" id="palette" aria-labelledby="pal-title">
+    <form method="dialog" class="pal-head">
+      <h2 id="pal-title" class="sr-only">Buscar en Negocio360</h2>
+      <label for="pal-q" class="pal-label">Buscar en Negocio360</label>
+      <div class="pal-row">
+        <input id="pal-q" type="search" autocomplete="off" placeholder="Pantalla, acción, folio, cliente o SKU" aria-describedby="pal-hint" />
+        <button type="submit" class="btn btn-ghost btn-small" value="close">Cerrar</button>
+      </div>
+      <p id="pal-hint" class="pal-hint">Flechas para moverte · Enter abre el primero · Esc cierra</p>
+    </form>
+    <p id="pal-status" class="sr-only" role="status"></p>
+    <div id="pal-results" class="pal-results"></div>
+  </dialog>
+
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" aria-hidden="true"></div>
+
+  <script src="catalog-data.js"></script>
+  <script src="nav-catalog.js"></script>
+  <script src="demo-data.js"></script>
+  <script src="app.js"></script>
+  <script src="verificar.js"></script>
+</body>
+</html>
