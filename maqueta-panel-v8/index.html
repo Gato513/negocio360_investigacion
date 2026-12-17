@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Maqueta UX V8 de Negocio360: arquitectura V7 enriquecida con modoPos inmersivo, Tienda+ viva, filtros en 2 niveles, asistentes lineales y vista rápida en hubs." />
+  <title>Negocio360 · Maqueta V8</title>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="assets/fuentes/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/vendor/bootstrap/5.3.3/bootstrap.min.css" />
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/1.11.3/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="assets/css/negocio360.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="frame" id="frame">
+    <div class="app" id="app">
+      <header class="topbar" id="topbar"></header>
+      <div id="localnav-slot"></div>
+      <main class="n360-contenido" id="main" tabindex="-1"></main>
+      <footer class="n360-pie">
+        <span>Negocio360 · ERP multiempresa · Tecnología de <strong>Terch</strong></span>
+        <div class="pie-actions">
+          <button type="button" class="sim-toggle" id="shortcuts-open"><i class="bi bi-keyboard" aria-hidden="true"></i> Atajos (?)</button>
+          <button type="button" class="sim-toggle" id="sim-open"><i class="bi bi-sliders" aria-hidden="true"></i> Configurar demo</button>
+        </div>
+      </footer>
+      <nav class="bottombar" id="bottombar" aria-label="Accesos rápidos"></nav>
+    </div>
+  </div>
+
+  <dialog id="sim" aria-labelledby="sim-title">
+    <form method="dialog" class="n360-dialog__cabecera">
+      <h2 id="sim-title" class="n360-dialog__titulo">Configurar demo V8</h2>
+      <button type="submit" class="btn-close" aria-label="Cerrar"></button>
+    </form>
+    <div class="n360-dialog__cuerpo">
+      <p class="mb-3">Controles de la maqueta V8. Los datos son ficticios y se guardan aislados de V7.</p>
+      <div class="field">
+        <label class="form-label" for="sim-role">Rol</label>
+        <select class="form-select" id="sim-role"></select>
+      </div>
+      <div class="field">
+        <label class="form-label" for="sim-width">Ancho</label>
+        <select class="form-select" id="sim-width">
+          <option value="desktop">Pantalla completa</option>
+          <option value="1280">1280 px</option>
+          <option value="1127">1127 px</option>
+          <option value="390">Móvil 390 px</option>
+        </select>
+      </div>
+      <label class="campo-checkbox"><input type="checkbox" id="sim-empresa-nueva" /> Empresa en puesta en marcha</label>
+    </div>
+    <div class="n360-dialog__pie">
+      <a class="btn btn-link" id="sim-map" href="#/mapa-tecnico">Mapa técnico</a>
+      <button type="button" class="btn btn-outline-secondary" id="sim-persona">Persona nueva en el puesto</button>
+      <button type="button" class="btn btn-outline-secondary" id="sim-reset">Reiniciar datos</button>
+    </div>
+    <p class="sim-feedback" id="sim-feedback" role="status"></p>
+  </dialog>
+
+  <dialog id="confirm-ctx" aria-labelledby="ctx-title">
+    <form method="dialog" class="n360-dialog__cabecera">
+      <h2 id="ctx-title" class="n360-dialog__titulo">Cambiar de empresa o sucursal</h2>
+      <button type="submit" class="btn-close" aria-label="Cerrar"></button>
+    </form>
+    <div class="n360-dialog__cuerpo">
+      <p id="ctx-msg" class="mb-0">Tenés cambios sin guardar en este formulario. Si cambiás de empresa o sucursal se descartarán para evitar mezclar ámbitos.</p>
+    </div>
+    <div class="n360-dialog__pie">
+      <button type="button" class="btn btn-outline-secondary" id="ctx-cancel">Seguir editando</button>
+      <button type="button" class="btn btn-primary" id="ctx-ok">Descartar y cambiar</button>
+    </div>
+  </dialog>
+
+  <dialog id="shortcuts" aria-labelledby="sc-title">
+    <form method="dialog" class="n360-dialog__cabecera">
+      <h2 id="sc-title" class="n360-dialog__titulo">Atajos de teclado</h2>
+      <button type="submit" class="btn-close" aria-label="Cerrar"></button>
+    </form>
+    <div class="n360-dialog__cuerpo">
+      <p class="card-sub mb-3">Seguros en Windows, Linux y macOS (no se disparan mientras escribís en un campo).</p>
+      <dl class="kbd-grid">
+        <div><dt><kbd class="n360-kbd">Ctrl K</kbd> / <kbd class="n360-kbd">⌘ K</kbd></dt><dd>Abrir buscador global (pantallas, acciones, folios y productos)</dd></div>
+        <div><dt><kbd class="n360-kbd">g</kbd> luego <kbd class="n360-kbd">i</kbd></dt><dd>Ir a Inicio</dd></div>
+        <div><dt><kbd class="n360-kbd">g</kbd> luego <kbd class="n360-kbd">a</kbd></dt><dd>Abrir directorio Áreas</dd></div>
+        <div><dt><kbd class="n360-kbd">g</kbd> luego <kbd class="n360-kbd">p</kbd></dt><dd>Abrir Punto de venta (si tu rol tiene acceso)</dd></div>
+        <div><dt><kbd class="n360-kbd">?</kbd></dt><dd>Mostrar u ocultar esta ayuda de atajos</dd></div>
+        <div><dt><kbd class="n360-kbd">Esc</kbd></dt><dd>Cerrar buscador, desplegables o diálogos</dd></div>
+      </dl>
+    </div>
+  </dialog>
+
+  <dialog class="palette" id="palette" aria-labelledby="pal-title">
+    <form method="dialog" class="n360-dialog__cabecera">
+      <h2 id="pal-title" class="n360-dialog__titulo">Buscar en Negocio360</h2>
+      <button type="submit" class="btn-close" aria-label="Cerrar"></button>
+    </form>
+    <div class="n360-dialog__cuerpo pal-head">
+      <label class="n360-buscador__entrada">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="pal-q" type="search" aria-label="Buscar en Negocio360" autocomplete="off" placeholder="Pantalla, acción, folio, cliente o SKU" aria-describedby="pal-hint" />
+      </label>
+    </div>
+    <p id="pal-status" class="sr-only" role="status"></p>
+    <div id="pal-results" class="pal-results n360-dialog__cuerpo"></div>
+    <p id="pal-hint" class="n360-dialog__pie pal-hint">Flechas para moverte · Enter abre el primero · Esc cierra</p>
+  </dialog>
+
+  <div id="live" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="toast" class="demo-toast" aria-hidden="true"></div>
+
+  <script src="catalog-data.js"></script>
+  <script src="nav-catalog.js"></script>
+  <script src="demo-data.js"></script>
+  <script src="app.js"></script>
+  <script src="verificar.js"></script>
+</body>
+</html>
